@@ -14,7 +14,7 @@ cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gra
 
 ## La rueda de la comunidad
 El mensaje que explica por qué compartir: **cuantos más seamos, mejores ventajas.**
-1. Compartes la web y el grupo. 2. La comunidad crece. 3. Más colectivos quieren estar. 4. Más listas y mejores descuentos. Y vuelta a empezar.
+1. Compartimos la web y el grupo. 2. Somos más en casa. 3. Más colectivos quieren venir. 4. Más listas y mejores descuentos. Y vuelta a empezar.
 Se dice como lo que buscamos, nunca como garantía: «mejores ventajas podremos pedirles», no «tendrás descuentos».
 
 ## Personalidad
