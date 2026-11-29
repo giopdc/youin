@@ -9,6 +9,7 @@ import { EventRows } from "./EventRows";
 import { Countdown } from "./Countdown";
 import { Poster } from "./Poster";
 import { WhatsAppButton } from "./WhatsAppJoin";
+import { StickyOffer } from "./StickyOffer";
 
 // Portada: calendario mensual (hora de Madrid, lunes a domingo), la próxima fiesta con
 // oferta y, debajo, el listado. Sin día elegido, el listado son los próximos eventos;
@@ -28,6 +29,10 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
   const [slide, setSlide] = useState<"next" | "prev" | null>(null);
   const [day, setDay] = useState<string | null>(initialDay);
   const [filter, setFilter] = useState<"todas" | "oferta" | "finde">("todas");
+  const [calPeek, setCalPeek] = useState<EventRow | null>(null);
+  const calPeekRef = useRef<HTMLDivElement>(null);
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
   const listRef = useRef<HTMLElement>(null);
   const userPicked = useRef(false);
   const touchX = useRef<number | null>(null);
@@ -48,6 +53,18 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
       el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
   }, [day]);
+
+  // Píldora de los filtros: se desliza hasta el filtro elegido.
+  useEffect(() => {
+    const measure = () => {
+      const box = filtersRef.current;
+      const btn = box?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (box && btn) setPill({ left: btn.offsetLeft, width: btn.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [filter, day]);
 
   // La fecha elegida queda en la dirección (?dia=…) para poder volver a ella desde una ficha.
   function select(next: string | null) {
@@ -124,7 +141,9 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
           <button type="button" className="cal-today" onClick={() => { setSlide(null); setMonth(monthOf(today)); select(null); }}>Hoy</button>
         </div>
 
-        <table className="cal-grid" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <table className="cal-grid" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+          onMouseMove={(e) => { const el = calPeekRef.current; if (el) el.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 18}px)`; }}
+          onMouseLeave={() => setCalPeek(null)}>
           <thead>
             <tr>{WEEKDAYS.map((d, i) => <th key={d} scope="col" abbr={WEEKDAYS_LONG[i]}>{d}</th>)}</tr>
           </thead>
@@ -139,7 +158,8 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
                   const label = `${dayLabel(c.key)}${c.key === today ? " (hoy)" : ""}${evs.length ? `: ${evs.length} ${evs.length === 1 ? "fiesta" : "fiestas"}${offers ? `, ${offers} con oferta` : ""}` : ""}`;
                   return (
                     <td key={c.key}>
-                      <button type="button" className={cls} onClick={() => pick(c.key)} aria-pressed={c.key === day} aria-label={label}>
+                      <button type="button" className={cls} onClick={() => pick(c.key)} aria-pressed={c.key === day} aria-label={label}
+                        onMouseEnter={() => setCalPeek(evs.find((e) => e.poster_url) ?? null)}>
                         <span className="cal-num" aria-hidden="true">{c.day}</span>
                         {evs.length > 0 && (
                           <>
@@ -171,13 +191,20 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
 
       {children}
 
+      <div ref={calPeekRef} className={`cal-peek${calPeek ? " on" : ""}`} aria-hidden="true">
+        {calPeek?.poster_url && <img src={calPeek.poster_url} alt="" />}
+        {calPeek && <span className="cal-peek-title">{shortTitle(calPeek.title)}</span>}
+        {calPeek && offerOf(calPeek) && <span className="cal-peek-offer">{offerOf(calPeek)!.text}</span>}
+      </div>
+
       <section className="cal-list" ref={listRef} aria-labelledby="cal-list-title" style={{ scrollMarginTop: 12 }}>
         <div className="cal-list-head">
           <h2 id="cal-list-title" className="section-title">{day ? dayLabel(day) : "Próximas fiestas"}</h2>
           {day ? (
             <button type="button" className="btn sm ghost" onClick={() => select(null)}>Ver todos los próximos eventos</button>
           ) : (
-            <div className="filters" role="group" aria-label="Filtrar fiestas">
+            <div className="filters" role="group" aria-label="Filtrar fiestas" ref={filtersRef}>
+              {pill && <span className="filter-pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width }} />}
               {FILTERS.map(([k, label]) => (
                 <button key={k} type="button" className="filter" aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>
               ))}
@@ -198,6 +225,10 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
           )}
         </div>
       </section>
+
+      {spotlight && spotOffer?.url && (
+        <StickyOffer title={shortTitle(spotlight.title)} offer={spotOffer.text} cta={spotOffer.cta} url={spotOffer.url} watch=".hero .spot-actions" end=".collab-cta" />
+      )}
 
       <aside className="collab-cta" aria-label="Para colectivos">
         <p><b>¿Tienes un colectivo de house en Valencia?</b> Publica tu fiesta gratis a cambio de una ventaja para la comunidad.</p>

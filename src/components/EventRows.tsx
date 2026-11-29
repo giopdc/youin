@@ -51,7 +51,8 @@ export function EventRows({ events, saved, today }: { events: EventRow[]; saved:
                 </span>
                 <span className="ev-toggle" aria-hidden="true" />
               </button>
-              <div id={`ev-${e.id}`} className="ev-panel" hidden={!isOpen}>
+              <div id={`ev-${e.id}`} className="ev-panel" inert={!isOpen} aria-hidden={!isOpen}>
+                <div className="ev-panel-in">
                 <Link href={`/eventos/${e.slug}`} className="ev-poster" tabIndex={-1} aria-hidden="true"><Poster event={e} /></Link>
                 <div className="ev-info">
                   <p className="ev-when">{formatEventDate(e.starts_at, e.ends_at)}</p>
@@ -61,6 +62,7 @@ export function EventRows({ events, saved, today }: { events: EventRow[]; saved:
                     {offer?.url && <a className="btn invite" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>}
                     <Link className="btn ghost" href={`/eventos/${e.slug}`}>Ver la fiesta</Link>
                   </div>
+                </div>
                 </div>
               </div>
             </li>

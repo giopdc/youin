@@ -82,6 +82,14 @@ Es la regla de la skill `you-in-diseno` (`.claude/skills/you-in-diseno/SKILL.md`
 - **Botones en píldora** que se hunden al pulsarlos (`scale(.97)`).
 - **Sin cartel:** bloque azul noche con el nombre de la fiesta en naranja, nunca un hueco vacío.
 
+## Interacción
+Sencilla y con intención: cada movimiento responde a algo que hace la persona, salvo una entrada al abrir la portada.
+- **Al abrir:** el lema y la fiesta destacada suben en cascada; el cartel cae sobre la pared. Una sola vez.
+- **Al tocar:** botones que se hunden; fiestas del listado que se despliegan y se pueden cerrar a mitad.
+- **Al elegir:** la píldora de los filtros se desliza; el mes del calendario se desliza hacia el lado al que vas.
+- **Al pasar y al bajar:** con ratón, el cartel asoma junto al cursor (listado y calendario); en el móvil, al dejar atrás la fiesta destacada aparece abajo una barra para apuntarse.
+- Movimientos de menos de 0,3 s con salida rápida y frenada suave. Nada late ni aparece al hacer scroll. Con «reducir movimiento», todo queda quieto.
+
 ## Lo que no hacemos
 - Inventar fechas, precios, artistas, ofertas, cupos o cifras.
 - Más de un color de acento en una misma acción.
