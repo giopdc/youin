@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Link>
             <nav aria-label="Principal">
               <Link href="/" className="nav-home">Fiestas</Link>
-              <Link href="/colectivos" className="nav-home">Colectivos</Link>
+              <Link href="/colectivos" className="nav-home">¿Eres un colectivo?</Link>
               {user ? (
                 <>
                   <Link href="/perfil">Mis planes</Link>

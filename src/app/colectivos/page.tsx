@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { CollectiveForm } from "./CollectiveForm";
 
 export const metadata: Metadata = {
-  title: "Para colectivos",
+  title: "¿Eres un colectivo?",
   description: "Publica tu fiesta house en You In: aparecer es gratis y a cambio ofreces una lista o un descuento para la comunidad.",
 };
 
 export default function Collectives() {
   return (
     <div className="wrap wide collab">
-      <h1 className="hero-title">Publica tu fiesta en You In.</h1>
-      <p className="collab-lead">You In junta a los colectivos house de Valencia en un solo calendario. Tú pones una ventaja para la comunidad y nosotros la llevamos a la gente que sale de house.</p>
+      <h1 className="hero-title">¿Eres un colectivo?</h1>
+      <p className="collab-lead">Publica tu fiesta en You In. Somos una comunidad de gente que sale de house en Valencia: tú pones una ventaja para la comunidad y nosotros se la hacemos llegar.</p>
 
       <div className="collab-cols">
         <section aria-labelledby="c-recibe">
