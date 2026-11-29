@@ -14,7 +14,7 @@ cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gra
 
 ## La rueda de la comunidad
 El mensaje que explica por qué compartir: **esta casa la hacemos entre todos.** Se habla a quien lee (tú) como parte de la comunidad (nuestra, nos).
-1. Compartes la web y el grupo. 2. Nuestra comunidad crece. 3. Más colectivos quieren entrar. 4. Nos ayudan con listas y descuentos. Y vuelta a empezar.
+1. Invitas a tu gente. 2. La casa se llena. 3. Más colectivos se suman. 4. Llegan más listas y descuentos. Y vuelta a empezar.
 Se dice como lo que buscamos, nunca como garantía: «mejores ventajas podremos pedirles», no «tendrás descuentos».
 
 ## Personalidad

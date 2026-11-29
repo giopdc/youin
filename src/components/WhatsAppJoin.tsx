@@ -17,10 +17,10 @@ export function WhatsAppButton({ className = "" }: { className?: string }) {
 // más crece la comunidad, más colectivos quieren estar y mejores ventajas se pueden pedir.
 // Sin enlace válido en src/config/site.ts, no se muestra.
 const LOOP = [
-  "Compartes la web y el grupo",
-  "Nuestra comunidad crece",
-  "Más colectivos quieren entrar",
-  "Nos ayudan con listas y descuentos",
+  "Invitas a tu gente",
+  "La casa se llena",
+  "Más colectivos se suman",
+  "Llegan más listas y descuentos",
 ];
 
 export function WhatsAppJoin() {
@@ -29,7 +29,7 @@ export function WhatsAppJoin() {
   return (
     <section className="card wa-join" aria-labelledby="wa-title">
       <h2 id="wa-title" className="wa-title">Esta casa la hacemos entre todos</h2>
-      <p>Tú también eres parte de esta comunidad. Cada vez que compartes la web o el grupo, la haces un poco más grande. Y cuanto más grande sea, más colectivos querrán entrar en casa y ayudarnos con listas, descuentos y ofertas.</p>
+      <p>Estás en casa, y esta comunidad también es tuya. Cada vez que compartes la web o el grupo, la haces un poco más grande. Y cuanto más grande sea, más colectivos querrán entrar en casa y ayudarnos con listas, descuentos y ofertas.</p>
       <ol className="loop" aria-label="Cómo crece la comunidad">
         {LOOP.map((t, i) => <li key={t}><span className="loop-n" aria-hidden="true">{i + 1}</span>{t}</li>)}
       </ol>
