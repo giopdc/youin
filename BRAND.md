@@ -13,8 +13,8 @@ cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gra
 - **Para quién:** dos lados. La comunidad (gente de la escena, gente que busca plan, Erasmus y extranjeros, turistas) y los colectivos house de Valencia que quieren llegar a ella.
 
 ## La rueda de la comunidad
-El mensaje que explica por qué compartir: **cuantos más seamos, mejores ventajas.**
-1. Compartimos la web y el grupo. 2. Somos más en casa. 3. Más colectivos quieren venir. 4. Más listas y mejores descuentos. Y vuelta a empezar.
+El mensaje que explica por qué compartir: **esta casa la hacemos entre todos.** Se habla a quien lee (tú) como parte de la comunidad (nuestra, nos).
+1. Compartes la web y el grupo. 2. Nuestra comunidad crece. 3. Más colectivos quieren entrar. 4. Nos ayudan con listas y descuentos. Y vuelta a empezar.
 Se dice como lo que buscamos, nunca como garantía: «mejores ventajas podremos pedirles», no «tendrás descuentos».
 
 ## Personalidad
