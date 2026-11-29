@@ -39,7 +39,7 @@ export function WhatsAppJoin() {
         <ShareGroup url={url} />
         <ShareLink url={siteUrl()} label="Compartir la web" text="You In: los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad." />
       </div>
-      <p className="wa-grow">En el grupo te contamos cada lista y cada descuento antes que nadie.</p>
+      <p className="wa-grow">Y si aún no estás en el grupo, te esperamos dentro.</p>
     </section>
   );
 }
