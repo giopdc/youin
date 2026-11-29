@@ -1,2 +1,2 @@
-Outfit, DM Sans y Jost se distribuyen con la licencia SIL Open Font License 1.1 (https://openfontlicense.org).
+Outfit, DM Sans, Jost y Archivo se distribuyen con la licencia SIL Open Font License 1.1 (https://openfontlicense.org).
 Archivos copiados de los paquetes @fontsource-variable correspondientes (subconjunto latino).

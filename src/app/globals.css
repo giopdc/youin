@@ -560,3 +560,33 @@ body:has(.home) { background: var(--night); color: var(--snow); }
 .home .cal-month { order: -1; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 420px) { .home .cal-month { font-size: 1.3rem; } .home .cal-bar { gap: 8px; } .home .cal-nav { width: 40px; height: 40px; } .home .cal-today { padding: 0 14px; } }
 @media (min-width: 760px) { .home .wa-join .btn.block { width: auto; } }
+
+/* ==========================================================================
+   Tipografía de marca: una sola familia, Archivo, en dos anchos.
+   Títulos en Archivo ancha (expanded), como el cartel de un club; texto en
+   Archivo fina (300) de ancho normal. Una voz única, sencilla y reconocible.
+   ========================================================================== */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --display: "Archivo", system-ui, sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--display);
+}
+body { font-weight: 300; font-stretch: 100%; letter-spacing: .003em; line-height: 1.55; }
+h1, h2, h3, legend, .brand, .lineup li, .stage-name, .sn, .poster-fallback, .datechip,
+.countdown-cells b, .kpi b, .offer-text, .when-big, .featured-title, .hype-title,
+.cal-num, .cal-month, .cal-title, .offer-strip-title, .offer-chip-date b, .offer-chip-title,
+.spot-offer, .spot-title, .wa-title, .section-title, .empty .big, .pick-title {
+  font-stretch: 125%;
+}
+h1, h2, h3 { letter-spacing: -.015em; }
+.home .cal-title { font-weight: 700; font-size: clamp(1.75rem, 7vw, 3.1rem); letter-spacing: -.02em; }
+.home .cal-month { font-weight: 600; font-size: clamp(1.1rem, 4.4vw, 1.6rem); }
+.spot-offer { font-weight: 700; font-size: clamp(1.6rem, 6vw, 2.6rem); letter-spacing: -.02em; }
+.spot-title, .offer-chip-title { letter-spacing: .06em; }
+.offer-block .offer-text { font-weight: 600; font-size: 1.4rem; }
+.lineup li { font-weight: 600; font-size: 1.05rem; letter-spacing: 0; }
+.kicker, .spot-kind, .block-title { font-stretch: 112%; letter-spacing: .08em; }
+.btn { font-stretch: 108%; font-weight: 600; letter-spacing: .01em; }
+@media (max-width: 480px) { .home .cal-month { font-stretch: 108%; font-size: 1.05rem; } }
+@media (max-width: 480px) { .event-card h3, .event-card h2 { font-stretch: 112%; font-size: 1.02rem; } }

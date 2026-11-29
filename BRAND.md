@@ -50,7 +50,7 @@ El ácido y el coral nunca van juntos en el mismo botón. Texto siempre en tinta
 Solo dos familias, simples y cercanas, porque somos una comunidad que une:
 
 - **Outfit** (títulos): redonda, clara y amable. Nombres de fiesta, salas y logotipo en **MAYÚSCULAS** con espaciado (+5 a +8 %), peso 600. Frases destacadas («Gratis hasta las 21:30») en minúsculas, peso 500.
-- **Jost** (texto): geométrica y fina, emparentada con las letras del logo. Párrafos en peso 300; botones y datos en 500 / 600.
+- **Archivo** (toda la marca): una sola familia en dos anchos. Títulos en Archivo ancha (expanded), como un cartel de club; texto en Archivo fina (300). Botones y datos en 600.
 
 Sin cursivas decorativas ni terceras fuentes. Ambas se sirven desde `public/fonts` (licencia OFL, subconjunto latino).
 
