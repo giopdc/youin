@@ -1,6 +1,7 @@
 import type { EventRow } from "@/lib/types";
 import { madridParts } from "@/lib/time";
 import { SubmitButton } from "@/components/SubmitButton";
+import { OFFER_TYPES } from "@/lib/offer";
 
 function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
@@ -21,7 +22,7 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
       <fieldset className="stack">
         <legend>Datos básicos</legend>
         <Field label="Título *"><input type="text" name="title" required defaultValue={event?.title} maxLength={160} /></Field>
-        <Field label="Promotora"><input type="text" name="promoter" defaultValue={event?.promoter ?? ""} placeholder="Elenco, The Basement…" /></Field>
+        <Field label="Colectivo" hint="Quién organiza la fiesta. Sale en el calendario, el listado y la ficha."><input type="text" name="promoter" defaultValue={event?.promoter ?? ""} placeholder="Elenco, theBasement…" /></Field>
         <div className="grid2">
           <Field label="Fecha" hint="Hora de Madrid. Obligatoria para publicar."><input type="date" name="date" defaultValue={s.date} /></Field>
           <div className="grid2">
@@ -56,6 +57,22 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
           <textarea name="videos" defaultValue={(event?.videos ?? []).map((v) => [v.src, v.poster].filter(Boolean).join(" ")).join("\n")} />
         </Field>
         <Field label="Condiciones de acceso"><textarea name="access_conditions" defaultValue={event?.access_conditions ?? ""} /></Field>
+      </fieldset>
+
+      <fieldset className="stack">
+        <legend>Oferta para la comunidad</legend>
+        <p className="small muted" style={{ margin: 0 }}>La ventaja que esta fiesta da a la gente de You In. Las fiestas con oferta se destacan en el calendario.</p>
+        <Field label="Tipo de oferta">
+          <select name="offer_type" defaultValue={event?.offer_type ?? ""}>
+            <option value="">Sin oferta</option>
+            {OFFER_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+          </select>
+        </Field>
+        <Field label="Texto de la oferta" hint="Se muestra tal cual lo escribas. Ej.: Lista gratis hasta la 01:00"><input type="text" name="offer_text" maxLength={120} defaultValue={event?.offer_text ?? ""} /></Field>
+        <Field label="Condiciones de la oferta"><textarea name="offer_conditions" defaultValue={event?.offer_conditions ?? ""} placeholder="+18 · Presenta tu DNI · Hasta completar aforo" /></Field>
+        <Field label="Enlace a la ticketera o a la lista" hint="La página de la fiesta en Xceed, Fourvenues… (https://). El botón dirá «Apuntarme a la lista», «Conseguir el descuento» o «Comprar entradas» según el tipo de oferta.">
+          <input type="url" name="offer_url" defaultValue={event?.offer_url ?? ""} placeholder="https://…" />
+        </Field>
       </fieldset>
 
       <fieldset className="stack">

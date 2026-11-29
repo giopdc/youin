@@ -29,6 +29,10 @@ export type EventRow = {
   genres: string[];
   videos: { src: string; poster?: string | null }[];
   recommendation: string | null;
+  offer_type: "lista" | "descuento" | "promocion" | "otra" | null;
+  offer_text: string | null;
+  offer_conditions: string | null;
+  offer_url: string | null;
   published_at: string | null;
   created_at: string;
   updated_at: string;

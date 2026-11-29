@@ -80,6 +80,18 @@ web. Nadie puede hacerse administrador editando su perfil.
 Un clic en un enlace nunca suma ventas. La app no se conecta a Xceed ni necesita credenciales de Xceed:
 solo guarda y valida destinos `https://…xceed.me/…`.
 
+## 3 bis. Portada: calendario de eventos y ofertas
+
+La portada es un calendario mensual (hora de Madrid, lunes a domingo) seguido del listado «Próximos eventos».
+Cada fiesta se introduce una sola vez en **Admin → Nueva fiesta** y ese mismo contenido alimenta el calendario,
+el listado y la ficha. Una fiesta aparece en la fecha en que empieza, aunque acabe de madrugada.
+
+- **Oferta para la comunidad** (Admin): tipo (lista, descuento, promoción u otra), texto exacto, condiciones y
+  enlace a la ticketera o a la lista (Xceed, Fourvenues… https). Los días con fiestas con oferta se destacan en naranja.
+  Las ventajas antiguas de la lista de la app y el programa «Comparte y gana» ya no se muestran en la web.
+- **Grupo de WhatsApp**: pega el enlace de invitación en `WHATSAPP_GROUP_URL` (`src/config/site.ts`).
+  Mientras esté vacío, el botón «Unirme al grupo de WhatsApp» no aparece.
+
 ## 4. Google Sheets (lista y mensajes)
 
 Cada persona que se apunta a una lista y cada invitación «¿Te vienes?» enviada con sesión iniciada se añade como fila a una hoja de Google

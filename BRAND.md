@@ -26,16 +26,19 @@ Cuidada como una marca de diseño, cercana como un amigo que te pasa el plan.
 - El enlace de promotor se nombra siempre como tal: «tu enlace personal de venta». Invitar a un amigo es otra cosa.
 
 ## Logotipo
-Palabra «YOU IN» en Outfit 600, en mayúsculas espaciadas, seguida de un punto ácido (●). Sobre papel, en tinta.
-El nombre se cambia en `src/config/site.ts`; el punto acompaña siempre al nombre.
+Logo oficial: `public/brand/you-in-logo.jpg` (símbolo de casa con ondas y letras «YOU IN» en naranja sobre azul noche).
+Se usa tal cual, completo y sin recortar, centrado en la cabecera. La cabecera lleva el mismo azul noche
+que el fondo de la imagen (`#03051E`) para que el borde del cuadrado se funda con la página.
+No se redibuja el símbolo ni se sustituyen las letras por texto.
 
 ## Color
 | Token | Hex | Uso | Proporción |
 |---|---|---|---|
 | `--paper` | `#F6F3EE` | Fondo general | 60 % |
 | `--card` | `#FFFFFF` | Tarjetas y formularios | 25 % |
-| `--ink` | `#141414` | Texto, botón principal, cabecera | 10 % |
-| `--acid` | `#C6F432` | Acento: invitar, punto del logo, estados positivos | 3 % |
+| `--ink` | `#03051E` | Texto y botón principal (azul noche del logo) | 10 % |
+| `--night` | `#03051E` | Azul noche del logo: cabecera, tinta, día elegido | — |
+| `--orange` | `#E55D0B` | Naranja del logo: ofertas, invitar, acento (sustituye al antiguo ácido `#C6F432`) | 3 % |
 | `--lilac` | `#CDBFFF` | Pegatina «Recomendada», «Por qué ir», programa de promotores | 1 % |
 | `--coral` | `#FF6A45` | «Comprar entrada», avisos importantes | 1 % |
 | `--muted` | `#6E6862` | Texto secundario | — |

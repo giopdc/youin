@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   description: APP_TAGLINE,
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f6f3ee" };
+// Mismo azul noche que el fondo del logo.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#03051e" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { user, isAdmin } = await getSession();
@@ -21,9 +22,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="skip" href="#contenido">Saltar al contenido</a>
         <header className="site">
           <div className="wrap wide">
-            <Link href="/" className="brand" aria-label={`${APP_NAME}, inicio`}>{APP_NAME}<span className="dot" aria-hidden="true" /></Link>
+            {/* Logo oficial, sin recortar: el fondo de la cabecera es el azul noche de la propia imagen. */}
+            <Link href="/" className="brand" aria-label={`${APP_NAME}, inicio`}>
+              <img src="/brand/you-in-logo.jpg" alt={APP_NAME} width={640} height={640} />
+            </Link>
             <nav aria-label="Principal">
-              <Link href="/">Fiestas</Link>
+              <Link href="/" className="nav-home">Fiestas</Link>
               {user ? (
                 <>
                   <Link href="/perfil">Mis planes</Link>

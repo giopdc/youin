@@ -1,6 +1,7 @@
 import type { EventRow } from "@/lib/types";
 import { formatEventDate } from "@/lib/time";
 import { lineupByStage } from "@/lib/event-text";
+import { offerOf } from "@/lib/offer";
 import { HypeVideos } from "./HypeVideos";
 import { Poster } from "./Poster";
 
@@ -11,6 +12,7 @@ export function EventDetail({
   const date = formatEventDate(event.starts_at, event.ends_at);
   const stages = lineupByStage(event);
   const access = (event.access_conditions ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const offer = offerOf(event);
   return (
     <article className="ficha">
       <div className="ficha-media desktop-only"><Poster event={event} size="hero" /></div>
@@ -25,6 +27,17 @@ export function EventDetail({
           </div>
           {event.address && <p className="muted small" style={{ margin: 0 }}>{[event.address, event.city].filter(Boolean).join(", ")}</p>}
         </header>
+
+        {offer && (
+          <section className="card offer-block" id="oferta" aria-labelledby="h-oferta">
+            <p className="kicker">{offer.label}</p>
+            <h2 id="h-oferta" className="offer-text">{offer.text}</h2>
+            {offer.conditions && <p className="small pre">{offer.conditions}</p>}
+            {offer.url && (
+              <a className="btn primary block big" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>
+            )}
+          </section>
+        )}
 
         <HypeVideos videos={event.videos ?? []} title={event.title} />
 
@@ -43,7 +56,7 @@ export function EventDetail({
                       {s.time && <span className="stage-time">{s.time}</span>}
                     </div>
                   )}
-                  <ul className="lineup">{s.artists.map((a) => <li key={a}>{a}</li>)}</ul>
+                  <ul className="lineup">{s.artists.map((a, j) => <li key={j}>{a}</li>)}</ul>
                 </div>
               ))}
             </div>

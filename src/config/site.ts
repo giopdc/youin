@@ -9,3 +9,14 @@ export const TIME_ZONE = "Europe/Madrid";
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }
+
+// Enlace de invitación al grupo de WhatsApp de la comunidad (donde se anuncian listas y descuentos).
+// Pégalo entre las comillas, por ejemplo: "https://chat.whatsapp.com/AbCdEf123456".
+// Mientras esté vacío o no sea un enlace de grupo válido, el botón no se muestra.
+export const WHATSAPP_GROUP_URL = "";
+
+/** Enlace del grupo si es válido (https://chat.whatsapp.com/…), o null. */
+export function whatsappGroupUrl(raw: string = WHATSAPP_GROUP_URL): string | null {
+  const url = raw.trim();
+  return /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,}\/?$/.test(url) ? url : null;
+}

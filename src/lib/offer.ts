@@ -1,0 +1,60 @@
+import type { EventRow } from "@/lib/types";
+
+export type OfferType = NonNullable<EventRow["offer_type"]>;
+
+export const OFFER_TYPES: { value: OfferType; label: string }[] = [
+  { value: "lista", label: "Lista" },
+  { value: "descuento", label: "Descuento" },
+  { value: "promocion", label: "Promoción" },
+  { value: "otra", label: "Otra ventaja" },
+];
+
+const CTA: Record<OfferType, string> = {
+  lista: "Apuntarme a la lista",
+  descuento: "Conseguir el descuento",
+  promocion: "Ver la promoción",
+  otra: "Ver la oferta",
+};
+
+export type Offer = {
+  type: OfferType;
+  label: string;
+  /** Texto exacto, tal como se introdujo. */
+  text: string;
+  conditions: string | null;
+  url: string | null;
+  cta: string;
+};
+
+type OfferFields = Pick<EventRow, "offer_type" | "offer_text" | "offer_conditions" | "offer_url" | "ticket_url">;
+
+/** Enlace de la fiesta en su ticketera (Xceed, Fourvenues…) o de su lista. */
+export function ticketLink(e: Pick<EventRow, "offer_url" | "ticket_url">): string | null {
+  const url = e.offer_url || e.ticket_url;
+  return url && /^https:\/\//i.test(url) ? url : null;
+}
+
+/** Texto del botón que lleva a la ticketera. */
+export function ticketCta(e: OfferFields): string {
+  return offerOf(e)?.cta ?? "Comprar entradas";
+}
+
+/**
+ * Oferta para la comunidad, o null si no tiene. Solo cuenta lo que se escribe en
+ * «Oferta para la comunidad»: las ventajas antiguas de la lista de la app no se muestran.
+ */
+export function offerOf(e: OfferFields): Offer | null {
+  const text = e.offer_text?.trim();
+  if (text) {
+    const type = e.offer_type ?? "otra";
+    return {
+      type,
+      label: OFFER_TYPES.find((t) => t.value === type)!.label,
+      text,
+      conditions: e.offer_conditions?.trim() || null,
+      url: ticketLink(e),
+      cta: CTA[type],
+    };
+  }
+  return null;
+}

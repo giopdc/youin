@@ -64,9 +64,21 @@ function parseEvent(fd: FormData): Parsed {
   });
   if (videos.some((v) => !/^https:\/\//i.test(v.src) || (v.poster && !/^https:\/\//i.test(v.poster)))) return { error: "Los vídeos y sus imágenes deben ser direcciones https." };
 
+  const offerType = str(fd, "offer_type");
+  if (offerType && !["lista", "descuento", "promocion", "otra"].includes(offerType)) return { error: "Tipo de oferta no válido." };
+  const offerText = str(fd, "offer_text");
+  if (offerType && !offerText) return { error: "Escribe el texto de la oferta tal como quieres que se vea." };
+  if (offerText.length > 120) return { error: "El texto de la oferta no puede pasar de 120 caracteres." };
+  const offerUrl = str(fd, "offer_url");
+  if (offerUrl && !/^https:\/\/[^\s]+$/i.test(offerUrl)) return { error: "El enlace a la ticketera debe empezar por https://" };
+
   return {
     values: {
       videos,
+      offer_type: offerText ? offerType || "otra" : null,
+      offer_text: offerText || null,
+      offer_conditions: offerText ? opt(fd, "offer_conditions") : null,
+      offer_url: offerUrl || null,
       title,
       promoter: opt(fd, "promoter"),
       starts_at,

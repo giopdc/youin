@@ -1,5 +1,6 @@
 import type { EventRow } from "@/lib/types";
 import { formatEventDate } from "@/lib/time";
+import { offerOf } from "@/lib/offer";
 
 const lines = (t: string | null) => (t ?? "").split("\n").map((a) => a.trim()).filter(Boolean);
 
@@ -64,13 +65,14 @@ export function placeLine(e: Pick<EventRow, "venue" | "city">): string {
 }
 
 const dayOf = (e: EventRow) => formatEventDate(e.starts_at, e.ends_at)?.split(" · ")[0]?.toLowerCase() ?? null;
-const perkOpen = (e: EventRow) => (e.guestlist_enabled && e.guestlist_open && e.guestlist_perk ? e.guestlist_perk : null);
+// Solo la oferta para la comunidad (las ventajas antiguas de la lista de la app ya no se anuncian).
+const perkOpen = (e: EventRow) => offerOf(e)?.text ?? null;
 
 /** Texto que se propone al invitar a un amigo (editable antes de enviar). */
 export function inviteText(e: EventRow): string {
   const day = dayOf(e);
   const perk = perkOpen(e);
-  return `¿Te vienes a ${e.title}${day ? ` el ${day}` : ""}${e.venue ? ` en ${e.venue}` : ""}?${perk ? ` Apuntándote a la lista: ${perk.toLowerCase()}.` : ""}`;
+  return `¿Te vienes a ${e.title}${day ? ` el ${day}` : ""}${e.venue ? ` en ${e.venue}` : ""}?${perk ? ` Con You In: ${perk}.` : ""}`;
 }
 
 /** Mensajes rápidos para invitar, construidos solo con datos de la fiesta. */
@@ -80,7 +82,7 @@ export function invitePresets(e: EventRow): string[] {
   const first = withArtists(e, 1);
   const list = [
     inviteText(e),
-    perk ? `Me he apuntado a la lista de ${e.title}: ${perk.toLowerCase()}. ¿Te apuntas conmigo?` : `Yo voy a ${e.title}. ¿Te vienes?`,
+    perk ? `${e.title} tiene oferta para la comunidad: ${perk}. ¿Te apuntas conmigo?` : `Yo voy a ${e.title}. ¿Te vienes?`,
     day ? `Plan para el ${day}: ${e.title}${first ? ` con ${first}` : ""}. ¿You in?` : null,
   ];
   return list.filter((x): x is string => Boolean(x));
@@ -89,6 +91,6 @@ export function invitePresets(e: EventRow): string[] {
 /** Descripción corta para la vista previa al compartir (WhatsApp, etc.). */
 export function shareDescription(e: EventRow): string {
   const perk = perkOpen(e);
-  const parts = [perk ? `Lista: ${perk.toLowerCase()}` : null, formatEventDate(e.starts_at, e.ends_at), placeLine(e), withArtists(e, 4)];
+  const parts = [perk ? `Oferta: ${perk}` : null, formatEventDate(e.starts_at, e.ends_at), placeLine(e), withArtists(e, 4)];
   return parts.filter(Boolean).join(" · ");
 }
