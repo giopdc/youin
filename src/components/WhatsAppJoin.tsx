@@ -37,7 +37,7 @@ export function WhatsAppJoin() {
       <div className="wa-actions">
         <WhatsAppButton className="block" />
         <ShareGroup url={url} />
-        <ShareLink url={siteUrl()} label="Compartir la web" text="You In: los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad." />
+        <ShareLink url={siteUrl()} label="Compartir la web" text="You In: las fiestas house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad." />
       </div>
       <p className="wa-grow">En el grupo de WhatsApp promocionamos todo antes que en ningún otro sitio. Si quieres enterarte antes que nadie, únete.</p>
     </section>

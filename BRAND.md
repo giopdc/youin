@@ -8,7 +8,7 @@ Esta guía describe la marca **tal como está publicada** en la web. Si cambias 
 cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gratis, descuento o promoción).
 
 - **Lema:** «Estás en casa.» Familiar a propósito: juega con la casa del logo y con «estar dentro» (you in).
-- **Frase de apoyo** (la que diferencia): «Los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.» Nunca dar a entender que todas las fiestas tienen ventaja.
+- **Frase de apoyo** (la que diferencia): «Las fiestas house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.» Nunca dar a entender que todas las fiestas tienen ventaja.
 - **Gesto de marca:** decir «yo voy». Toda pantalla acaba en una acción: apuntarse a la lista, comprar la entrada o entrar en el grupo de WhatsApp.
 - **Para quién:** dos lados. La comunidad (gente de la escena, gente que busca plan, Erasmus y extranjeros, turistas) y los colectivos house de Valencia que quieren llegar a ella.
 

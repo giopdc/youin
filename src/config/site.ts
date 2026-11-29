@@ -2,7 +2,7 @@
 // Puedes cambiarlo aquí o con la variable NEXT_PUBLIC_APP_NAME.
 export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME?.trim() || "You In";
 
-export const APP_TAGLINE = "Los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.";
+export const APP_TAGLINE = "Las fiestas house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.";
 
 export const TIME_ZONE = "Europe/Madrid";
 
