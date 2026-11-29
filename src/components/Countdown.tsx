@@ -7,7 +7,7 @@ function parts(ms: number) {
 }
 
 // Cuenta atrás en directo hasta el inicio de la fiesta.
-export function Countdown({ to, label = "Empieza en" }: { to: string; label?: string }) {
+export function Countdown({ to, label = "Empieza en", inline = false }: { to: string; label?: string; inline?: boolean }) {
   const target = new Date(to).getTime();
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -17,6 +17,14 @@ export function Countdown({ to, label = "Empieza en" }: { to: string; label?: st
   }, []);
   const p = parts(target - (now ?? target - 0));
   if (now !== null && target - now <= 0) return <p className="countdown-live">¡Está pasando ahora!</p>;
+  if (inline) {
+    const n = (v: number) => (now === null ? "··" : String(v).padStart(2, "0"));
+    return (
+      <p className="countdown-inline" role="timer" aria-label={`${label} ${p.d} días y ${p.h} horas`}>
+        <span aria-hidden="true">{label} <b>{p.d}</b> d <b>{n(p.h)}</b> h <b>{n(p.m)}</b> min <b>{n(p.s)}</b> s</span>
+      </p>
+    );
+  }
   const cells: [number, string][] = [[p.d, "días"], [p.h, "h"], [p.m, "min"], [p.s, "s"]];
   return (
     <div className="countdown" role="timer" aria-label={`${label} ${p.d} días y ${p.h} horas`}>

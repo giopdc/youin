@@ -81,4 +81,17 @@ export function shortTitle(title: string): string {
   return title.split(/\s+[·|]\s+/)[0].trim();
 }
 
+/** Fechas del fin de semana (viernes a domingo) que quedan desde «today», incluido. */
+export function weekendKeys(today: string): string[] {
+  const base = new Date(`${today}T12:00:00Z`);
+  const wd = (base.getUTCDay() + 6) % 7; // lunes = 0
+  const out: string[] = [];
+  for (let i = 4; i <= 6; i++) {
+    const off = i - wd;
+    if (off < 0) continue;
+    out.push(new Date(base.getTime() + off * 86400_000).toISOString().slice(0, 10));
+  }
+  return out;
+}
+
 export { TIME_ZONE };

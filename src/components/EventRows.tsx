@@ -1,0 +1,73 @@
+"use client";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import type { EventRow } from "@/lib/types";
+import { dateBadge, formatEventDate } from "@/lib/time";
+import { withArtists } from "@/lib/event-text";
+import { offerOf } from "@/lib/offer";
+import { Poster } from "./Poster";
+
+const weekdayFmt = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", weekday: "short" });
+
+// Listado de la portada como un flyer de club: una línea por fiesta.
+// Al tocar una línea se abre ahí mismo (cartel, line-up y botones); con ratón,
+// el cartel asoma junto al cursor al pasar por encima.
+export function EventRows({ events, saved }: { events: EventRow[]; saved: Set<string> }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [peek, setPeek] = useState<EventRow | null>(null);
+  const peekRef = useRef<HTMLDivElement>(null);
+
+  function move(e: React.MouseEvent) {
+    const el = peekRef.current;
+    if (el) el.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 120}px)`;
+  }
+
+  return (
+    <>
+      <ul className="rows" onMouseMove={move} onMouseLeave={() => setPeek(null)}>
+        {events.map((e) => {
+          const b = dateBadge(e.starts_at);
+          const offer = offerOf(e);
+          const isOpen = open === e.id;
+          const artists = withArtists(e, 4);
+          const wd = e.starts_at ? weekdayFmt.format(new Date(e.starts_at)).replace(".", "") : "";
+          return (
+            <li key={e.id} className={`ev${offer ? " has-offer" : ""}${isOpen ? " open" : ""}`}
+              onMouseEnter={() => setPeek(e.poster_url && !isOpen ? e : null)}>
+              <button type="button" className="ev-head" aria-expanded={isOpen} aria-controls={`ev-${e.id}`}
+                onClick={() => { setOpen(isOpen ? null : e.id); setPeek(null); }}>
+                {b && (
+                  <span className="ev-date" aria-hidden="true">
+                    <b>{b.day}</b><span>{wd} {b.month}</span>
+                  </span>
+                )}
+                <span className="ev-main">
+                  <span className="ev-title">{e.title}</span>
+                  <span className="ev-sub">{[e.venue, e.promoter].filter(Boolean).join(", ")}</span>
+                  {offer && <span className="ev-offer"><span className="sr-only">{offer.label}: </span>{offer.text}</span>}
+                  {saved.has(e.id) && <span className="ev-saved">En tus planes</span>}
+                </span>
+                <span className="ev-toggle" aria-hidden="true" />
+              </button>
+              <div id={`ev-${e.id}`} className="ev-panel" hidden={!isOpen}>
+                <Link href={`/eventos/${e.slug}`} className="ev-poster" tabIndex={-1} aria-hidden="true"><Poster event={e} /></Link>
+                <div className="ev-info">
+                  <p className="ev-when">{formatEventDate(e.starts_at, e.ends_at)}</p>
+                  {artists && <p className="ev-artists">{artists}</p>}
+                  {offer?.conditions && <p className="ev-cond">{offer.conditions}</p>}
+                  <div className="ev-actions">
+                    {offer?.url && <a className="btn invite" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>}
+                    <Link className="btn ghost" href={`/eventos/${e.slug}`}>Ver la fiesta</Link>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <div ref={peekRef} className={`peek${peek ? " on" : ""}`} aria-hidden="true">
+        {peek?.poster_url && <img src={peek.poster_url} alt="" />}
+      </div>
+    </>
+  );
+}

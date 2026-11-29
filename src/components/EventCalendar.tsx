@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EventRow } from "@/lib/types";
-import { addMonths, byStartDate, dayLabel, monthLabel, monthOf, monthWeeks, shortTitle, startDateKey, WEEKDAYS, WEEKDAYS_LONG, type YearMonth } from "@/lib/calendar";
+import { addMonths, byStartDate, dayLabel, monthLabel, monthOf, monthWeeks, shortTitle, startDateKey, weekendKeys, WEEKDAYS, WEEKDAYS_LONG, type YearMonth } from "@/lib/calendar";
 import { offerOf } from "@/lib/offer";
-import { dateBadge, formatEventDate, hasEnded } from "@/lib/time";
-import { EventCard } from "./EventCard";
+import { formatEventDate, hasEnded } from "@/lib/time";
+import { EventRows } from "./EventRows";
 import { Countdown } from "./Countdown";
 import { Poster } from "./Poster";
 
@@ -20,6 +20,7 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
   const [month, setMonth] = useState<YearMonth>(monthOf(initialDay ?? today));
   const [slide, setSlide] = useState<"next" | "prev" | null>(null);
   const [day, setDay] = useState<string | null>(initialDay);
+  const [filter, setFilter] = useState<"todas" | "oferta" | "finde">("todas");
   const listRef = useRef<HTMLElement>(null);
   const userPicked = useRef(false);
   const touchX = useRef<number | null>(null);
@@ -70,14 +71,18 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
     if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
   };
 
-  const list = day ? byDay.get(day) ?? [] : upcoming;
+  const weekend = useMemo(() => new Set(weekendKeys(today)), [today]);
+  const filtered = filter === "oferta" ? withOffer
+    : filter === "finde" ? upcoming.filter((e) => weekend.has(startDateKey(e.starts_at) ?? ""))
+    : upcoming;
+  const list = day ? byDay.get(day) ?? [] : filtered;
+  const FILTERS = [["todas", "Todas"], ["oferta", "Con oferta"], ["finde", "Este finde"]] as const;
   const spotOffer = spotlight ? offerOf(spotlight) : null;
 
   return (
     <>
       <section className="cal" aria-labelledby="cal-title">
-        <h1 id="cal-title" className="cal-title">Calendario de eventos</h1>
-        <p className="cal-lede">Fiestas house en Valencia. Las que brillan en naranja tienen oferta para la comunidad.</p>
+        <h1 id="cal-title" className="cal-title">Tu casa del house en Valencia.</h1>
 
         <div className="cal-bar">
           <button type="button" className="cal-nav" onClick={() => go(-1)} aria-label="Mes anterior">‹</button>
@@ -129,28 +134,6 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
           <span className="cal-hint">Desliza para cambiar de mes</span>
         </p>
 
-        {withOffer.length > 0 && (
-          <div className="offer-strip" aria-labelledby="offer-strip-title">
-            <h2 id="offer-strip-title" className="offer-strip-title">Próximas con oferta</h2>
-            <ul>
-              {withOffer.map((e) => {
-                const b = dateBadge(e.starts_at);
-                const key = startDateKey(e.starts_at)!;
-                return (
-                  <li key={e.id}>
-                    <button type="button" className={`offer-chip${key === day ? " on" : ""}`} onClick={() => pick(key, false)}>
-                      {b && <span className="offer-chip-date"><b>{b.day}</b>{b.month}</span>}
-                      <span className="offer-chip-body">
-                        <span className="offer-chip-title">{shortTitle(e.title)}</span>
-                        <span className="offer-chip-text">{offerOf(e)!.text}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
       </section>
 
       {spotlight && spotOffer && (
@@ -159,11 +142,11 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
             <Poster event={spotlight} />
           </Link>
           <div className="spot-body">
-            <p className="spot-kind">{spotOffer.label} para la comunidad</p>
+            <p className="spot-kind">Lo próximo con ventaja</p>
             <h2 id="spot-title" className="spot-offer">{spotOffer.text}</h2>
             <p className="spot-title"><Link href={`/eventos/${spotlight.slug}`}>{spotlight.title}</Link></p>
             <p className="spot-when">{formatEventDate(spotlight.starts_at, spotlight.ends_at)}{spotlight.venue ? `, ${spotlight.venue}` : ""}</p>
-            {spotlight.starts_at && <Countdown to={spotlight.starts_at} label="Empieza en" />}
+            {spotlight.starts_at && <Countdown to={spotlight.starts_at} label="Empieza en" inline />}
             <div className="spot-actions">
               {spotOffer.url && <a className="btn invite big" href={spotOffer.url} target="_blank" rel="noopener noreferrer">{spotOffer.cta}</a>}
               <Link className="btn ghost" href={`/eventos/${spotlight.slug}`}>Ver la fiesta</Link>
@@ -176,16 +159,28 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
 
       <section className="cal-list" ref={listRef} aria-labelledby="cal-list-title" style={{ scrollMarginTop: 12 }}>
         <div className="cal-list-head">
-          <h2 id="cal-list-title" className="section-title">{day ? dayLabel(day) : "Próximos eventos"}</h2>
-          {day && <button type="button" className="btn sm ghost" onClick={() => select(null)}>Ver todos los próximos eventos</button>}
-        </div>
-        <div key={day ?? "todos"} className="cal-list-body">
-          {list.length > 0 ? (
-            <div className="grid">
-              {list.map((e) => <EventCard key={e.id} event={e} saved={savedSet.has(e.id)} />)}
-            </div>
+          <h2 id="cal-list-title" className="section-title">{day ? dayLabel(day) : "Próximas fiestas"}</h2>
+          {day ? (
+            <button type="button" className="btn sm ghost" onClick={() => select(null)}>Ver todos los próximos eventos</button>
           ) : (
-            <p className="cal-empty">{day ? "No hay fiestas este día." : "Pronto anunciaremos los próximos eventos."}</p>
+            <div className="filters" role="group" aria-label="Filtrar fiestas">
+              {FILTERS.map(([k, label]) => (
+                <button key={k} type="button" className="filter" aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div key={`${day ?? "todos"}-${filter}`} className="cal-list-body">
+          {list.length > 0 ? (
+            <EventRows events={list} saved={savedSet} />
+          ) : (
+            <p className="cal-empty">
+              {day ? "No hay fiestas este día."
+                : filter === "finde" ? "Este finde no hay fiestas anunciadas todavía."
+                : filter === "oferta" ? "Ahora mismo no hay ofertas abiertas. Las anunciamos primero en el grupo."
+                : "Pronto anunciaremos los próximos eventos."}
+              {!day && filter !== "todas" && <> <button type="button" className="linkish" onClick={() => setFilter("todas")}>Ver todas</button></>}
+            </p>
           )}
         </div>
       </section>

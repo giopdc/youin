@@ -88,3 +88,15 @@ describe("nombre de la ticketera", () => {
     expect(ticketerName("https://www.ejemplo.com/z")).toBe("ejemplo.com");
   });
 });
+
+import { weekendKeys } from "./calendar";
+describe("weekendKeys", () => {
+  it("de lunes a jueves, el viernes, sábado y domingo siguientes", () => {
+    expect(weekendKeys("2026-11-30")).toEqual(["2026-12-04", "2026-12-05", "2026-12-06"]);
+    expect(weekendKeys("2026-12-03")).toEqual(["2026-12-04", "2026-12-05", "2026-12-06"]);
+  });
+  it("en fin de semana, lo que queda de él", () => {
+    expect(weekendKeys("2026-12-05")).toEqual(["2026-12-05", "2026-12-06"]);
+    expect(weekendKeys("2026-11-29")).toEqual(["2026-11-29"]);
+  });
+});
