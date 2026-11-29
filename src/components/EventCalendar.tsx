@@ -8,6 +8,7 @@ import { formatEventDate, hasEnded } from "@/lib/time";
 import { EventRows } from "./EventRows";
 import { Countdown } from "./Countdown";
 import { Poster } from "./Poster";
+import { WhatsAppButton } from "./WhatsAppJoin";
 
 // Portada: calendario mensual (hora de Madrid, lunes a domingo), la próxima fiesta con
 // oferta y, debajo, el listado. Sin día elegido, el listado son los próximos eventos;
@@ -17,7 +18,13 @@ type Props = { events: EventRow[]; today: string; initialDay?: string | null; sa
 
 // children: lo que va entre la fiesta destacada y el listado (el acceso al grupo de WhatsApp).
 export function EventCalendar({ events, today, initialDay = null, saved = [], children }: Props) {
-  const [month, setMonth] = useState<YearMonth>(monthOf(initialDay ?? today));
+  // Sin día elegido, el calendario abre en el mes actual si tiene fiestas por delante;
+  // si no, en el mes de la próxima fiesta (nunca una cuadrícula vacía).
+  const [month, setMonth] = useState<YearMonth>(() => {
+    if (initialDay) return monthOf(initialDay);
+    const next = events.map((e) => startDateKey(e.starts_at)).filter((k): k is string => !!k && k >= today).sort()[0];
+    return monthOf(next && next.slice(0, 7) !== today.slice(0, 7) ? next : today);
+  });
   const [slide, setSlide] = useState<"next" | "prev" | null>(null);
   const [day, setDay] = useState<string | null>(initialDay);
   const [filter, setFilter] = useState<"todas" | "oferta" | "finde">("todas");
@@ -81,8 +88,33 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
 
   return (
     <>
+      <section className="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="hero-title">Tu casa del house en Valencia.</h1>
+        {spotlight && spotOffer ? (
+          <div className="spot">
+            <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">
+              <Poster event={spotlight} />
+            </Link>
+            <div className="spot-body">
+              <p className="spot-kind">Lo próximo con ventaja</p>
+              <h2 className="spot-offer">{spotOffer.text}</h2>
+              <p className="spot-title"><Link href={`/eventos/${spotlight.slug}`}>{spotlight.title}</Link></p>
+              <p className="spot-when">{formatEventDate(spotlight.starts_at, spotlight.ends_at)}{spotlight.venue ? `, ${spotlight.venue}` : ""}</p>
+              {spotlight.starts_at && <Countdown to={spotlight.starts_at} label="Empieza en" inline />}
+              <div className="spot-actions">
+                {spotOffer.url && <a className="btn invite big" href={spotOffer.url} target="_blank" rel="noopener noreferrer">{spotOffer.cta}</a>}
+                <WhatsAppButton className="big" />
+              </div>
+              <Link className="spot-more" href={`/eventos/${spotlight.slug}`}>Ver la fiesta</Link>
+            </div>
+          </div>
+        ) : (
+          <div className="spot-actions"><WhatsAppButton className="big" /></div>
+        )}
+      </section>
+
       <section className="cal" aria-labelledby="cal-title">
-        <h1 id="cal-title" className="cal-title">Tu casa del house en Valencia.</h1>
+        <h2 id="cal-title" className="cal-title">Calendario</h2>
 
         <div className="cal-bar">
           <button type="button" className="cal-nav" onClick={() => go(-1)} aria-label="Mes anterior">‹</button>
@@ -135,25 +167,6 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
         </p>
 
       </section>
-
-      {spotlight && spotOffer && (
-        <section className="spot" aria-labelledby="spot-title">
-          <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">
-            <Poster event={spotlight} />
-          </Link>
-          <div className="spot-body">
-            <p className="spot-kind">Lo próximo con ventaja</p>
-            <h2 id="spot-title" className="spot-offer">{spotOffer.text}</h2>
-            <p className="spot-title"><Link href={`/eventos/${spotlight.slug}`}>{spotlight.title}</Link></p>
-            <p className="spot-when">{formatEventDate(spotlight.starts_at, spotlight.ends_at)}{spotlight.venue ? `, ${spotlight.venue}` : ""}</p>
-            {spotlight.starts_at && <Countdown to={spotlight.starts_at} label="Empieza en" inline />}
-            <div className="spot-actions">
-              {spotOffer.url && <a className="btn invite big" href={spotOffer.url} target="_blank" rel="noopener noreferrer">{spotOffer.cta}</a>}
-              <Link className="btn ghost" href={`/eventos/${spotlight.slug}`}>Ver la fiesta</Link>
-            </div>
-          </div>
-        </section>
-      )}
 
       {children}
 

@@ -669,3 +669,44 @@ h1, h2, h3 { letter-spacing: -.015em; }
   .ev-panel { animation: none; }
 }
 .home .wa-join { border: 0; border-radius: 0; border-top: 1px solid rgba(237,235,245,.14); border-bottom: 1px solid rgba(237,235,245,.14); padding: 26px 0; margin-top: 48px; background: none; }
+
+/* ==========================================================================
+   Portada v4: primera pantalla con el lema, la próxima fiesta con ventaja y
+   el grupo de WhatsApp; el calendario justo debajo.
+   ========================================================================== */
+:root { --wa: #25d366; --wa-hi: #4be08a; }
+.hero { padding-top: 4px; }
+.hero-title { font-stretch: 125%; font-weight: 700; font-size: clamp(2rem, 8.6vw, 4.2rem); line-height: .95; letter-spacing: -.03em; max-width: 14ch; margin: 6px 0 22px; color: var(--snow); }
+.hero .spot { margin-top: 0; }
+.hero .spot-media { width: min(100%, 44vh); }
+@media (min-width: 760px) { .hero .spot-media { width: auto; } }
+.spot-more { display: inline-block; margin-top: 12px; color: var(--lavender); font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+.spot-more:hover { color: var(--snow); }
+
+/* Botón del grupo: verde WhatsApp, el único verde de la web */
+.btn.wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--wa); border-color: var(--wa); color: var(--night); font-weight: 700; animation: llamada 3.2s ease-out infinite; }
+.btn.wa-btn:hover { background: var(--wa-hi); border-color: var(--wa-hi); color: var(--night); }
+.btn.wa-btn svg { flex: none; }
+@keyframes llamada { 0%, 60% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); } 90%, 100% { box-shadow: 0 0 0 12px rgba(37,211,102,0); } }
+.home .wa-join .wa-title { color: var(--snow); }
+
+/* Calendario, ahora segundo */
+.home .cal { margin-top: 52px; }
+.home .cal-title { font-size: clamp(1.5rem, 5.5vw, 2.2rem); max-width: none; margin: 0 0 16px; }
+@media (max-width: 520px) { .spot-actions .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .btn.wa-btn { animation: none; } }
+/* Móvil: cartel pequeño al lado de la oferta, botones a todo el ancho; todo en la primera pantalla */
+@media (max-width: 759px) {
+  .hero-title { font-size: clamp(1.8rem, 8vw, 2.4rem); margin-bottom: 18px; }
+  .hero .spot { grid-template-columns: 38% minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: start; }
+  .hero .spot-body { display: contents; }
+  .hero .spot-media { width: auto; grid-column: 1; grid-row: 1 / span 4; transform: rotate(-2deg); }
+  .hero .spot-kind, .hero .spot-offer, .hero .spot-title, .hero .spot-when { grid-column: 2; }
+  .hero .spot-offer { font-size: 1.3rem; margin: 2px 0 6px; }
+  .hero .spot-title { font-size: .92rem; }
+  .hero .spot-when { font-size: .88rem; margin: 0; }
+  .hero .countdown-inline, .hero .spot-actions, .hero .spot-more { grid-column: 1 / -1; }
+  .hero .countdown-inline { margin-top: 14px; }
+  .hero .spot-actions { margin-top: 12px; gap: 8px; }
+  .hero .spot-more { margin-top: 10px; }
+}
