@@ -84,7 +84,8 @@ Es la regla de la skill `you-in-diseno` (`.claude/skills/you-in-diseno/SKILL.md`
 
 ## Interacción
 Sencilla y con intención: cada movimiento responde a algo que hace la persona, salvo una entrada al abrir la portada.
-- **Al abrir:** el lema y la fiesta destacada suben en cascada; el cartel cae sobre la pared. Una sola vez.
+- **Entrada a la web:** pantalla azul noche con el logo real, sus ondas abriéndose como surcos de vinilo y «Estás en casa.»; sube como una cortina a los 2 segundos. Una vez por visita, se salta tocando, con «Entrar» o Esc, y no aparece con «reducir movimiento».
+- **Al abrir la portada:** el lema y la fiesta destacada suben en cascada mientras sube la cortina; el cartel cae sobre la pared.
 - **Al tocar:** botones que se hunden; fiestas del listado que se despliegan y se pueden cerrar a mitad.
 - **Al elegir:** la píldora de los filtros se desliza; el mes del calendario se desliza hacia el lado al que vas.
 - **Al pasar y al bajar:** con ratón, el cartel asoma junto al cursor (listado y calendario); en el móvil, al dejar atrás la fiesta destacada aparece abajo una barra para apuntarse.

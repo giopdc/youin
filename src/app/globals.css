@@ -919,3 +919,33 @@ h1, h2, h3, legend, .brand, .hero-title, .cal-title, .cal-month, .cal-num, .spot
   .hero .countdown-inline, .hero .spot-actions, .hero .spot-note, .hero .spot-more { animation: none; }
   .ev-panel, .ev .ev-poster img, .filter-pill, .sticky-offer { transition: opacity 150ms ease; }
 }
+
+/* ==========================================================================
+   Entrada a la web: la identidad en dos segundos.
+   Azul noche, el logo real, sus ondas abriéndose como surcos de vinilo y el lema.
+   Solo se ve con html.intro-play (primera carga de la visita, sin «reducir movimiento»).
+   ========================================================================== */
+.intro { display: none; }
+html.intro-play .intro {
+  display: grid; place-items: center; align-content: center; gap: 22px;
+  position: fixed; inset: 0; z-index: 100; background: var(--night); cursor: pointer;
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px));
+  transition: transform 620ms var(--ease-in-out), opacity 620ms var(--ease-in-out);
+}
+html.intro-play { overflow: hidden; }
+.intro.leave { transform: translateY(-100%); }
+.intro-stage { position: relative; width: min(56vw, 240px); aspect-ratio: 1; display: grid; place-items: center; }
+.intro-logo { width: 100%; height: auto; position: relative; z-index: 1; mix-blend-mode: lighten; animation: intro-logo 900ms var(--ease-out) backwards; }
+.intro-ring { position: absolute; inset: 22%; border-radius: 50%; border: 2px solid var(--orange); opacity: 0; animation: intro-ring 1900ms var(--ease-out) forwards; }
+.intro-ring.r2 { animation-delay: 220ms; }
+.intro-ring.r3 { animation-delay: 440ms; }
+.intro-ring.r4 { animation-delay: 660ms; }
+.intro-lema { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.03em; font-size: clamp(1.9rem, 8vw, 3rem); color: var(--snow); animation: sube 700ms var(--ease-out) 650ms backwards; }
+.intro-skip { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(237,235,245,.3); background: transparent; color: var(--snow); font: 600 .92rem var(--body); cursor: pointer; animation: sube 500ms var(--ease-out) 900ms backwards; }
+.intro-skip:hover { border-color: var(--orange-hi); color: var(--orange-hi); }
+@keyframes intro-logo { from { transform: scale(.86); opacity: .01; } }
+@keyframes intro-ring { 0% { transform: scale(.7); opacity: 0; } 25% { opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+/* La portada entra justo cuando sube la cortina */
+html.intro-hold .hero-title, html.intro-hold .hero-sub, html.intro-hold .hero .spot-media, html.intro-hold .hero .spot-offer,
+html.intro-hold .hero .spot-title, html.intro-hold .hero .spot-when, html.intro-hold .hero .countdown-inline,
+html.intro-hold .hero .spot-actions, html.intro-hold .hero .spot-note, html.intro-hold .hero .spot-more { animation-play-state: paused; }
