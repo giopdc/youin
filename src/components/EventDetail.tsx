@@ -18,8 +18,8 @@ export function EventDetail({
       <div className="ficha-media desktop-only"><Poster event={event} size="hero" /></div>
       <div className="ficha-body">
         <header className="ficha-head">
-          {event.promoter && <p className="kicker">{event.promoter}</p>}
           <h1>{event.title}</h1>
+          {event.promoter && <p className="ficha-promoter">{event.promoter}</p>}
           <div className="facts-row">
             {date && <span>{date}</span>}
             {event.venue && <span>{event.venue}</span>}
@@ -30,7 +30,6 @@ export function EventDetail({
 
         {offer && (
           <section className="card offer-block" id="oferta" aria-labelledby="h-oferta">
-            <p className="kicker">{offer.label} para la comunidad</p>
             <h2 id="h-oferta" className="offer-text">{offer.text}</h2>
             {offer.conditions && <p className="small pre">{offer.conditions}</p>}
             {offer.url && (
@@ -68,7 +67,7 @@ export function EventDetail({
 
         {event.recommendation && (
           <aside className="gio-note" aria-label="Por qué ir">
-            <p className="kicker">Por qué ir</p>
+            <h2 className="block-title">Por qué ir</h2>
             <p className="pre">{event.recommendation}</p>
           </aside>
         )}

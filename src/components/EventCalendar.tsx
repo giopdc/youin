@@ -96,7 +96,6 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
               <Poster event={spotlight} />
             </Link>
             <div className="spot-body">
-              <p className="spot-kind">Lo próximo con ventaja</p>
               <h2 className="spot-offer">{spotOffer.text}</h2>
               <p className="spot-title"><Link href={`/eventos/${spotlight.slug}`}>{spotlight.title}</Link></p>
               <p className="spot-when">{formatEventDate(spotlight.starts_at, spotlight.ends_at)}{spotlight.venue ? `, ${spotlight.venue}` : ""}</p>

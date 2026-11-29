@@ -700,7 +700,7 @@ h1, h2, h3 { letter-spacing: -.015em; }
   .hero-title { font-size: clamp(1.8rem, 8vw, 2.4rem); margin-bottom: 18px; }
   .hero .spot { grid-template-columns: 38% minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: start; }
   .hero .spot-body { display: contents; }
-  .hero .spot-media { width: auto; grid-column: 1; grid-row: 1 / span 4; transform: rotate(-2deg); }
+  .hero .spot-media { width: auto; grid-column: 1; grid-row: 1 / span 3; transform: rotate(-2deg); }
   .hero .spot-kind, .hero .spot-offer, .hero .spot-title, .hero .spot-when { grid-column: 2; }
   .hero .spot-offer { font-size: 1.3rem; margin: 2px 0 6px; }
   .hero .spot-title { font-size: .92rem; }
@@ -710,3 +710,71 @@ h1, h2, h3 { letter-spacing: -.015em; }
   .hero .spot-actions { margin-top: 12px; gap: 8px; }
   .hero .spot-more { margin-top: 10px; }
 }
+
+/* ==========================================================================
+   Pulido con criterios de Impeccable, Emil Kowalski y taste-skill
+   ========================================================================== */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1); }
+
+/* Partes del navegador con el color de la marca */
+::selection { background: var(--orange); color: var(--night); }
+html { accent-color: var(--orange); caret-color: var(--orange); }
+:focus-visible { outline: 2px solid var(--orange-hi); outline-offset: 3px; }
+body:has(.home) { scrollbar-color: var(--night-3) var(--night); }
+a { text-underline-offset: 3px; }
+
+/* Sin etiquetas sobre los títulos: el colectivo va debajo del nombre */
+.ficha-promoter { margin: -2px 0 8px; font-size: 1rem; font-weight: 500; }
+
+/* Respuesta al pulsar: todo lo que se toca se hunde un poco */
+.btn, .filter, .cal-nav, .cal-today, .ev-head, .linkish {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.btn:active, .filter:active, .cal-nav:active, .cal-today:active { transform: scale(.97); }
+.ev-head:active { transform: scale(.99); }
+.home .cal-day { transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease; }
+.home .cal-day:active { transform: scale(.94); }
+
+/* Movimiento al pasar el ratón, solo con ratón */
+.home .cal-day:hover, .spot-media:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home .cal-day:hover { transform: translateY(-1px); }
+  .spot-media:hover { transform: rotate(0) scale(1.01); }
+}
+.home .cal-day.selected { transform: scale(1.04); }
+.spot-media { transition: transform 300ms var(--ease-out); }
+.ev-toggle, .ev-toggle::after { transition-timing-function: var(--ease-out); }
+.slide-next, .slide-prev { animation-timing-function: var(--ease-out); animation-duration: .22s; }
+.ev-panel, .cal-list-body { animation-timing-function: var(--ease-out); animation-duration: .2s; }
+
+/* Sin halos que laten sin parar: los días con oferta ya se distinguen por el naranja y las ondas.
+   El botón del grupo llama la atención tres veces al llegar y luego se queda quieto. */
+.home .cal-day.has-offer:not(.selected) { animation: none; }
+.btn.wa-btn { animation: llamada 1.6s var(--ease-out) .8s 3 both; }
+
+/* Zonas táctiles de 44 px */
+.filter { min-height: 44px; }
+.spot-more { padding: 12px 0; margin-top: 0; }
+header.site nav a, header.site nav button { min-height: 44px; display: inline-flex; align-items: center; }
+.home .cal-nav { width: 44px; height: 44px; }
+.lost { padding-top: 24px; padding-bottom: 64px; }
+.lost-text { color: var(--lavender); max-width: 46ch; font-size: 1.05rem; margin: 0 0 8px; }
+.lost .spot-actions .btn.invite { color: var(--night); }
+
+/* Ficha en azul noche, como la portada: un solo sistema en toda la web pública */
+body:has(.ficha) {
+  --paper: var(--night); --card: var(--night-2); --ink: var(--snow); --muted: var(--lavender);
+  --line: rgba(237,235,245,.14); --orange-soft: rgba(229,93,11,.12); --lilac: var(--night-3);
+  color-scheme: dark; background: var(--night); color: var(--snow);
+}
+body:has(.ficha) .offer-block { border-color: var(--orange); }
+body:has(.ficha) .btn.primary { background: var(--orange); border-color: var(--orange); color: var(--night); }
+body:has(.ficha) .btn.sun, body:has(.ficha) .btn.invite { color: var(--night); }
+body:has(.ficha) .stage:nth-child(2) { background: var(--orange); color: var(--night); border-color: var(--orange); }
+body:has(.ficha) .btn.sun { background: var(--orange); border-color: var(--orange); }
+/* Elevación al pasar el ratón, solo con ratón */
+.btn:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
+.btn:active { transform: scale(.97); }
+/* En «Tu plan», un solo botón naranja: invitar va en contorno */
+body:has(.ficha) .plan .btn.invite { background: transparent; color: var(--orange-hi); border-color: var(--orange); }
