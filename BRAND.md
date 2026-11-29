@@ -1,70 +1,85 @@
 # You In · Brandbook
 
-## Idea
-**You In** es la respuesta a «¿te vienes?». Somos la agenda seleccionada de música electrónica en Valencia:
-pocas fiestas, bien elegidas, y una forma sencilla de decir «yo voy» y de llevar a alguien contigo.
+Contexto del producto (público, propósito, datos disponibles): ver [PRODUCT.md](PRODUCT.md).
+Esta guía describe la marca **tal como está publicada** en la web. Si cambias la web, cambia esta guía.
 
-- **Promesa:** tu próxima noche, seleccionada.
-- **Gesto de marca:** la invitación. Todo en la interfaz lleva a guardar un plan o a preguntarle a alguien «¿te vienes?».
-- **Para quién:** quien viene por primera vez, quien ya conoce la escena y quien trae gente. Los tres caben.
+## Idea
+**You In** es la respuesta a «¿te vienes?». Es la agenda de fiestas house en Valencia: pocas fiestas,
+bien elegidas, y en las que la tienen, una ventaja para la comunidad (lista gratis, descuento o promoción).
+
+- **Lema:** «Tu casa del house en Valencia.» (juega con el símbolo del logo: una casa con ondas de sonido).
+- **Gesto de marca:** decir «yo voy». Toda pantalla acaba en una acción: apuntarse a la lista, comprar la entrada o entrar en el grupo de WhatsApp.
+- **Para quién:** gente de la escena, gente que busca plan, Erasmus y extranjeros que viven en Valencia, y turistas.
 
 ## Personalidad
-Cuidada como una marca de diseño, cercana como un amigo que te pasa el plan.
-**Seria en lo práctico** (fechas, precios, entradas, ventas) y **cercana en los detalles** (pegatinas, puntos de color, el «?» de «¿te vienes?»).
+Nocturna y cuidada, como el cartel de un buen club. Cercana como un amigo que te pasa el plan.
+**Seria en lo práctico** (fecha, hora, sala, oferta, enlace) y **cercana en el tono**.
 
 | Somos | No somos |
 |---|---|
-| Seleccionados, claros, seguros, con ganas de que vengas | Ruidosos, saturados, de flyer |
-| Cálidos, con humor ligero | Infantiles o con chistes forzados |
+| Seleccionados, claros, con ganas de que vengas | Ruidosos, saturados, de flyer genérico |
 | Música primero | Precio primero |
+| Urgencia cuando es verdad | Prisas inventadas, «últimas plazas» sin dato |
 
 ## Voz
-- Tuteo, frases cortas, verbos al principio: «Guarda el plan», «Invita a alguien», «Compra tu entrada».
-- Una sola frase con chispa por pantalla, como mucho. Signos de exclamación con moderación.
-- Datos exactos y sin adornos: fecha, hora, sala, precio, edad.
-- Nunca prometemos acceso: «Solicitud recibida» no es «estás dentro».
-- El enlace de promotor se nombra siempre como tal: «tu enlace personal de venta». Invitar a un amigo es otra cosa.
+Perfil sacado de los textos publicados en la web (portada, ficha y grupo):
+
+- **Ritmo:** frases cortas, una idea por frase. Tuteo siempre.
+- **Botones:** verbo + objeto, en primera persona cuando es una decisión del usuario: «Apuntarme a la lista», «Unirme al grupo de WhatsApp», «Comprar entradas», «Ver la fiesta».
+- **Datos:** exactos y sin adornos: «Lista gratis, LIMITADA hasta las 22:00», «Lunes, 7 de diciembre · 20:00 – 06:00, Palau Alameda».
+- **Ofertas:** se copian tal cual las da el organizador, sin reescribirlas ni exagerarlas.
+- **Urgencia:** solo con un hecho detrás («Esta noche», «Mañana», una hora límite real).
+- **Quitar miedo:** decir lo que es verdad y tranquiliza («Entrar en el grupo es gratis y puedes salir cuando quieras», «Te llevamos a Fourvenues para completarlo»).
+
+Nunca:
+- prometer acceso («estás dentro») cuando la lista la gestiona la ticketera;
+- inventar cifras, opiniones, asistentes o miembros del grupo;
+- etiquetas pequeñas en mayúsculas encima de los títulos;
+- exclamaciones en serie, emojis en la interfaz o preguntas gancho.
 
 ## Logotipo
 Logo oficial: `public/brand/you-in-logo.jpg` (símbolo de casa con ondas y letras «YOU IN» en naranja sobre azul noche).
-Se usa tal cual, completo y sin recortar, centrado en la cabecera. La cabecera lleva el mismo azul noche
-que el fondo de la imagen (`#03051E`) para que el borde del cuadrado se funda con la página.
-No se redibuja el símbolo ni se sustituyen las letras por texto.
+Se usa tal cual, completo y sin recortar, centrado en la cabecera, sobre el mismo azul noche (`#03051E`) para que el
+borde de la imagen se funda con la página. No se redibuja el símbolo ni se sustituyen las letras por texto.
 
 ## Color
-| Token | Hex | Uso | Proporción |
-|---|---|---|---|
-| `--paper` | `#F6F3EE` | Fondo general | 60 % |
-| `--card` | `#FFFFFF` | Tarjetas y formularios | 25 % |
-| `--ink` | `#03051E` | Texto y botón principal (azul noche del logo) | 10 % |
-| `--night` | `#03051E` | Azul noche del logo: cabecera, tinta, día elegido | — |
-| `--orange` | `#E55D0B` | Naranja del logo: ofertas, invitar, acento (sustituye al antiguo ácido `#C6F432`) | 3 % |
-| `--lilac` | `#CDBFFF` | Pegatina «Recomendada», «Por qué ir», programa de promotores | 1 % |
-| `--coral` | `#FF6A45` | «Comprar entrada», avisos importantes | 1 % |
-| `--muted` | `#6E6862` | Texto secundario | — |
-| `--line` | `#E4DED4` | Bordes finos | — |
+La web pública es azul noche de principio a fin (portada, ficha y página de error).
 
-El ácido y el coral nunca van juntos en el mismo botón. Texto siempre en tinta sobre ácido, lila y coral.
+| Token | Hex | Uso |
+|---|---|---|
+| `--night` | `#03051E` | Fondo de toda la web pública (el del logo) |
+| `--night-2` | `#0C1033` | Superficies: días del calendario, bloques de la ficha |
+| `--night-3` | `#161B4A` | Superficie al pasar el ratón |
+| `--snow` | `#EDEBF5` | Texto principal y día elegido |
+| `--lavender` | `#8E90B3` | Texto secundario (contraste ≥ 4,5:1 sobre la noche) |
+| `--orange` | `#E55D0B` | Naranja del logo: ofertas, botón principal («Apuntarme a la lista») |
+| `--orange-hi` | `#FF8A3D` | Naranja sobre fondo oscuro para texto: oferta en el listado, cuenta atrás |
+| `--wa` | `#25D366` | **Solo** el botón «Unirme al grupo de WhatsApp». Es el único verde de la web |
+
+Reglas:
+- Un solo botón naranja por bloque; el resto, en contorno.
+- Sobre naranja y verde, el texto va en azul noche.
+- Las ondas del logo (anillos) solo marcan los días con oferta en el calendario.
+- Sin halos de color ni degradados decorativos. Sombras neutras con desplazamiento.
+
+El panel de administración conserva los colores claros antiguos (`--paper`, `--card`, `--ink`); no es parte de la web pública.
 
 ## Tipografía
-Solo dos familias, simples y cercanas, porque somos una comunidad que une:
+Una sola familia, **Archivo**, en dos anchos (archivo variable en `public/fonts`, licencia OFL):
 
-- **Outfit** (títulos): redonda, clara y amable. Nombres de fiesta, salas y logotipo en **MAYÚSCULAS** con espaciado (+5 a +8 %), peso 600. Frases destacadas («Gratis hasta las 21:30») en minúsculas, peso 500.
-- **Archivo** (toda la marca): una sola familia en dos anchos. Títulos en Archivo ancha (expanded), como un cartel de club; texto en Archivo fina (300). Botones y datos en 600.
-
-Sin cursivas decorativas ni terceras fuentes. Ambas se sirven desde `public/fonts` (licencia OFL, subconjunto latino).
+- **Títulos:** Archivo ancha (`font-stretch: 125%`), peso 600–700, como un cartel de club. Nombres de fiesta en mayúsculas con algo de espaciado.
+- **Texto:** Archivo de ancho normal, peso 300. Botones y datos en 600.
 
 ## Componentes
-- **Botones en píldora.** Principal: tinta con texto blanco. Invitar: ácido. Comprar: coral. Secundario: blanco con borde de tinta.
-- **Tarjeta de fiesta.** Cartel cuadrado con esquinas de 18 px, fecha en bloque («07 DIC»), pegatina de la lista y «con …» para los artistas.
-- **Pegatinas.** Etiquetas ligeramente giradas (−2°): «Lista: gratis hasta…», «En tus planes», «Recomendada». Máximo una por tarjeta.
-- **Entrada (ticket).** «Tu plan» lleva un borde perforado superior: es lo que te llevas.
-- **Sin cartel.** Bloque lila con el nombre de la fiesta en mayúsculas, nunca un hueco vacío.
-- **Lista por impulso.** La ventaja de la lista en grande, cuenta atrás en directo, «N personas ya se han apuntado» con puntos de color, un solo formulario y un pase «Estás dentro» con confeti al terminar.
-- **Invitar.** Mensajes rápidos para elegir con un toque y contador de invitaciones enviadas.
-- **Sin nombres propios del equipo.** La marca habla en nombre de You In, nunca de una persona.
+- **Portada:** lema, la próxima fiesta con ventaja (cartel ligeramente inclinado, oferta, cuenta atrás, botones naranja y verde) y, debajo, el calendario.
+- **Calendario:** lunes a domingo, hora de Madrid. Día con oferta en naranja con las ondas del logo; día elegido en blanco nieve; hoy con aro naranja.
+- **Listado tipo flyer:** una línea por fiesta (fecha grande, nombre, sala y colectivo, oferta en naranja). Se abre al tocarla con cartel, line-up y botones. Filtros «Todas», «Con oferta», «Este finde».
+- **Ficha:** nombre, colectivo debajo, datos en píldoras, bloque de oferta con un botón naranja, line-up por salas, «Tu plan», «Antes de ir» y el grupo.
+- **Botones en píldora** que se hunden al pulsarlos (`scale(.97)`).
+- **Sin cartel:** bloque azul noche con el nombre de la fiesta en naranja, nunca un hueco vacío.
 
 ## Lo que no hacemos
-- Degradados arcoíris, neones o fondos oscuros saturados.
+- Inventar fechas, precios, artistas, ofertas, cupos o cifras.
 - Más de un color de acento en una misma acción.
-- Inventar fechas, precios, artistas o cupos: si no está confirmado, va en borrador.
+- Animaciones que laten sin parar o aparecen al hacer scroll.
+- Fotos de banco de imágenes en lugar del material real de las fiestas.
