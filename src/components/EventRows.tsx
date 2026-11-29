@@ -5,6 +5,7 @@ import type { EventRow } from "@/lib/types";
 import { dateBadge, formatEventDate } from "@/lib/time";
 import { withArtists } from "@/lib/event-text";
 import { offerOf } from "@/lib/offer";
+import { soonLabel } from "@/lib/calendar";
 import { Poster } from "./Poster";
 
 const weekdayFmt = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", weekday: "short" });
@@ -12,7 +13,7 @@ const weekdayFmt = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid",
 // Listado de la portada como un flyer de club: una línea por fiesta.
 // Al tocar una línea se abre ahí mismo (cartel, line-up y botones); con ratón,
 // el cartel asoma junto al cursor al pasar por encima.
-export function EventRows({ events, saved }: { events: EventRow[]; saved: Set<string> }) {
+export function EventRows({ events, saved, today }: { events: EventRow[]; saved: Set<string>; today: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [peek, setPeek] = useState<EventRow | null>(null);
   const peekRef = useRef<HTMLDivElement>(null);
@@ -30,6 +31,7 @@ export function EventRows({ events, saved }: { events: EventRow[]; saved: Set<st
           const offer = offerOf(e);
           const isOpen = open === e.id;
           const artists = withArtists(e, 4);
+          const soon = soonLabel(e.starts_at, today);
           const wd = e.starts_at ? weekdayFmt.format(new Date(e.starts_at)).replace(".", "") : "";
           return (
             <li key={e.id} className={`ev${offer ? " has-offer" : ""}${isOpen ? " open" : ""}`}
@@ -38,7 +40,7 @@ export function EventRows({ events, saved }: { events: EventRow[]; saved: Set<st
                 onClick={() => { setOpen(isOpen ? null : e.id); setPeek(null); }}>
                 {b && (
                   <span className="ev-date" aria-hidden="true">
-                    <b>{b.day}</b><span>{wd} {b.month}</span>
+                    <b>{b.day}</b><span className={soon ? "ev-soon" : undefined}>{soon ? soon.toLowerCase() : `${wd} ${b.month}`}</span>
                   </span>
                 )}
                 <span className="ev-main">

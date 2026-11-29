@@ -778,3 +778,6 @@ body:has(.ficha) .btn.sun { background: var(--orange); border-color: var(--orang
 .btn:active { transform: scale(.97); }
 /* En «Tu plan», un solo botón naranja: invitar va en contorno */
 body:has(.ficha) .plan .btn.invite { background: transparent; color: var(--orange-hi); border-color: var(--orange); }
+.spot-note { margin: 10px 0 0; color: var(--lavender); font-size: .88rem; }
+.ev-date .ev-soon { color: var(--orange-hi); font-weight: 600; }
+@media (max-width: 759px) { .hero .spot-note { grid-column: 1 / -1; } }

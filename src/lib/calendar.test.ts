@@ -100,3 +100,14 @@ describe("weekendKeys", () => {
     expect(weekendKeys("2026-11-29")).toEqual(["2026-11-29"]);
   });
 });
+
+import { soonLabel } from "./calendar";
+describe("soonLabel", () => {
+  it("solo avisa cuando la fiesta es hoy o mañana en Madrid", () => {
+    expect(soonLabel("2026-12-07T19:00:00Z", "2026-12-07")).toBe("Esta noche");
+    expect(soonLabel("2026-12-07T19:00:00Z", "2026-12-06")).toBe("Mañana");
+    expect(soonLabel("2026-12-31T23:30:00Z", "2026-12-31")).toBe("Mañana"); // 00:30 del 1 de enero en Madrid
+    expect(soonLabel("2026-12-07T19:00:00Z", "2026-12-01")).toBeNull();
+    expect(soonLabel(null, "2026-12-01")).toBeNull();
+  });
+});

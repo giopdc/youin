@@ -94,4 +94,13 @@ export function weekendKeys(today: string): string[] {
   return out;
 }
 
+/** «Esta noche» o «Mañana» si la fiesta empieza hoy o mañana (hora de Madrid); si no, null. */
+export function soonLabel(startsAt: string | null, today: string): "Esta noche" | "Mañana" | null {
+  const k = startDateKey(startsAt);
+  if (!k) return null;
+  if (k === today) return "Esta noche";
+  const tomorrow = new Date(Date.parse(`${today}T12:00:00Z`) + 86400_000).toISOString().slice(0, 10);
+  return k === tomorrow ? "Mañana" : null;
+}
+
 export { TIME_ZONE };

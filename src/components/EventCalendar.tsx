@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EventRow } from "@/lib/types";
-import { addMonths, byStartDate, dayLabel, monthLabel, monthOf, monthWeeks, shortTitle, startDateKey, weekendKeys, WEEKDAYS, WEEKDAYS_LONG, type YearMonth } from "@/lib/calendar";
+import { addMonths, byStartDate, dayLabel, monthLabel, monthOf, monthWeeks, shortTitle, soonLabel, startDateKey, weekendKeys, WEEKDAYS, WEEKDAYS_LONG, type YearMonth } from "@/lib/calendar";
 import { offerOf } from "@/lib/offer";
 import { formatEventDate, hasEnded } from "@/lib/time";
 import { EventRows } from "./EventRows";
@@ -99,11 +99,12 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
               <h2 className="spot-offer">{spotOffer.text}</h2>
               <p className="spot-title"><Link href={`/eventos/${spotlight.slug}`}>{spotlight.title}</Link></p>
               <p className="spot-when">{formatEventDate(spotlight.starts_at, spotlight.ends_at)}{spotlight.venue ? `, ${spotlight.venue}` : ""}</p>
-              {spotlight.starts_at && <Countdown to={spotlight.starts_at} label="Empieza en" inline />}
+              {spotlight.starts_at && <Countdown to={spotlight.starts_at} label={soonLabel(spotlight.starts_at, today) ? `${soonLabel(spotlight.starts_at, today)}. Empieza en` : "Empieza en"} inline />}
               <div className="spot-actions">
                 {spotOffer.url && <a className="btn invite big" href={spotOffer.url} target="_blank" rel="noopener noreferrer">{spotOffer.cta}</a>}
                 <WhatsAppButton className="big" />
               </div>
+              <p className="spot-note">Entrar en el grupo es gratis y puedes salir cuando quieras.</p>
               <Link className="spot-more" href={`/eventos/${spotlight.slug}`}>Ver la fiesta</Link>
             </div>
           </div>
@@ -184,7 +185,7 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
         </div>
         <div key={`${day ?? "todos"}-${filter}`} className="cal-list-body">
           {list.length > 0 ? (
-            <EventRows events={list} saved={savedSet} />
+            <EventRows events={list} saved={savedSet} today={today} />
           ) : (
             <p className="cal-empty">
               {day ? "No hay fiestas este día."
