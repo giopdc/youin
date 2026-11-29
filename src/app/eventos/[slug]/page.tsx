@@ -81,6 +81,10 @@ export default async function EventPage({ params, searchParams }: Props) {
           {ticketCta(event)}
         </a>
       )}
+      {/* Si la oferta lleva a una lista y además hay venta de entradas, ambas opciones. */}
+      {event.ticket_url && link !== event.ticket_url && (
+        <a className="btn block" href={event.ticket_url} target="_blank" rel="noopener noreferrer">Comprar entradas</a>
+      )}
       <InviteFriend url={url} title={event.title} defaultText={inviteText(event)} presets={invitePresets(event)} compact
         eventId={event.id} loggedIn={Boolean(user)} sent={invites} />
       <div className="row">

@@ -75,4 +75,7 @@ describe("enlace del grupo de WhatsApp", () => {
     expect(whatsappGroupUrl("http://chat.whatsapp.com/AbCdEf123456")).toBeNull();
   });
   it("enlace de grupo válido", () => expect(whatsappGroupUrl(" https://chat.whatsapp.com/AbCdEf123456 ")).toBe("https://chat.whatsapp.com/AbCdEf123456"));
+  it("quita parámetros como ?mode=gi_t", () =>
+    expect(whatsappGroupUrl("https://chat.whatsapp.com/ByWnquCiJxPC4Aorcvg28e?mode=gi_t")).toBe("https://chat.whatsapp.com/ByWnquCiJxPC4Aorcvg28e"));
+  it("el enlace configurado es válido", () => expect(whatsappGroupUrl()).toBe("https://chat.whatsapp.com/ByWnquCiJxPC4Aorcvg28e"));
 });
