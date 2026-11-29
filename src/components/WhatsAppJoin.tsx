@@ -6,8 +6,8 @@ export function WhatsAppJoin() {
   if (!url) return null;
   return (
     <section className="card wa-join" aria-labelledby="wa-title">
-      <h2 id="wa-title" className="block-title">Únete a la comunidad</h2>
-      <p className="small">En el grupo de WhatsApp anunciamos las listas y los descuentos de cada fiesta.</p>
+      <h2 id="wa-title" className="wa-title">Entra en el grupo</h2>
+      <p>Cada lista gratis y cada descuento los anunciamos primero en el grupo de WhatsApp. Si estás dentro, no te los pierdes.</p>
       <a className="btn invite block" href={url} target="_blank" rel="noopener noreferrer">Unirme al grupo de WhatsApp</a>
     </section>
   );

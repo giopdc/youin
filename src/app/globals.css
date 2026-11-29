@@ -410,3 +410,153 @@ main { padding-top: 14px; }
 @media (max-width: 699px) { .thumb.poster-fallback { font-size: .78rem; padding: 8px; } }
 /* Sin cartel: el nombre de la fiesta en naranja sobre azul noche, como el logo (antes quedaba tinta sobre tinta) */
 .poster-fallback, .poster.poster-fallback { background: var(--night); color: var(--orange); }
+
+/* ===================================================================
+   Rediseño: Jost fina para el texto y portada «la casa que suena».
+   El calendario es la pieza protagonista; lo demás, sobrio.
+   =================================================================== */
+@font-face { font-family: "Jost"; src: url("/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --night-2: #0c1033;
+  --night-3: #161b4a;
+  --orange-hi: #ff8a3d;
+  --snow: #edebf5;
+  --lavender: #8e90b3;
+}
+body { font-weight: 300; letter-spacing: .005em; }
+b, strong { font-weight: 500; }
+.small { font-size: .9rem; }
+.btn { letter-spacing: .01em; }
+
+/* ---------- Portada en azul noche, continuación de la cabecera ---------- */
+body:has(.home) { background: var(--night); color: var(--snow); }
+.home { color: var(--snow); }
+.home a { color: inherit; }
+.btn.ghost { background: transparent; color: var(--snow); border-color: rgba(237,235,245,.45); }
+.btn.ghost:hover { border-color: var(--orange-hi); color: var(--orange-hi); }
+
+.home .cal { padding-top: 4px; }
+.home .cal-title { font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 8.5vw, 3.6rem); line-height: .98; letter-spacing: -.025em; color: var(--snow); margin: 0; }
+.home .cal-lede { color: var(--lavender); font-size: 1.02rem; max-width: 46ch; margin: 8px 0 18px; }
+
+.home .cal-bar { gap: 10px; margin-bottom: 10px; }
+.home .cal-month { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 5vw, 1.9rem); color: var(--snow); text-align: left; letter-spacing: -.01em; }
+.home .cal-bar .cal-nav:first-child { order: 0; }
+.home .cal-nav { background: transparent; color: var(--snow); border: 1.5px solid rgba(237,235,245,.28); }
+.home .cal-nav:hover { background: transparent; border-color: var(--orange-hi); color: var(--orange-hi); }
+.home .cal-today { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--orange); background: transparent; color: var(--orange-hi); font: 600 .95rem var(--body); cursor: pointer; }
+.home .cal-today:hover { background: var(--orange); color: var(--night); }
+
+.home .cal-grid { border-spacing: 5px; width: calc(100% + 10px); margin: 0 -5px; touch-action: pan-y; }
+.home .cal-grid th { color: var(--lavender); font: 500 .78rem var(--body); letter-spacing: .04em; padding-bottom: 4px; }
+.home .cal-day { background: var(--night-2); color: var(--snow); border: 1px solid transparent; border-radius: 14px; min-height: 50px; transition: transform .15s ease, border-color .15s ease, background-color .15s ease; }
+.home .cal-day:hover { border-color: var(--orange-hi); transform: translateY(-1px); }
+.home .cal-day.out { background: transparent; color: rgba(237,235,245,.26); }
+.home .cal-num { font-family: var(--display); font-weight: 500; font-size: 1.02rem; }
+.home .cal-day.has-events { border-color: rgba(229,93,11,.55); }
+.home .cal-count { background: rgba(237,235,245,.14); color: var(--snow); }
+
+/* Día con oferta: naranja con las ondas del logo, latiendo */
+.home .cal-day.has-offer { background: var(--orange); color: var(--night); border-color: var(--orange); overflow: hidden; }
+.home .cal-day.has-offer::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28;
+  background: repeating-radial-gradient(circle at 50% 120%, transparent 0 7px, var(--night) 7px 9px);
+}
+.home .cal-day.has-offer > * { position: relative; }
+.home .cal-day.has-offer .cal-count { background: var(--night); color: var(--orange-hi); }
+.home .cal-day.has-offer:not(.selected) { animation: latido 2.6s ease-out infinite; }
+@keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(255,138,61,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(255,138,61,0); } }
+
+.home .cal-day.today .cal-num { box-shadow: 0 0 0 2px var(--orange-hi); }
+.home .cal-day.has-offer.today .cal-num { box-shadow: 0 0 0 2px var(--night); }
+.home .cal-day.selected { background: var(--snow); color: var(--night); border-color: var(--snow); transform: scale(1.04); z-index: 1; }
+.home .cal-day.selected.has-offer { box-shadow: inset 0 0 0 3px var(--orange); }
+.home .cal-day.selected .cal-count { background: var(--night); color: var(--snow); }
+.home .cal-day.selected.has-offer::before { opacity: .12; }
+
+@media (min-width: 820px) {
+  .home .cal-day { min-height: 104px; border-radius: 16px; }
+  .home .cal-name, .home .cal-more { background: rgba(237,235,245,.09); color: var(--snow); font-family: var(--body); font-weight: 500; }
+  .home .has-offer .cal-name { background: rgba(3,5,30,.16); color: var(--night); }
+  .home .has-offer .cal-name.offer { background: var(--night); color: var(--orange-hi); }
+  .home .selected .cal-name { background: rgba(3,5,30,.08); color: var(--night); }
+  .home .selected .cal-name.offer { background: var(--orange); color: var(--night); }
+}
+
+.home .cal-legend { color: var(--lavender); font-size: .88rem; margin-top: 10px; }
+.home .cal-legend .key { border-color: rgba(229,93,11,.55); background: var(--night-2); }
+.home .cal-legend .key.offer { background: var(--orange); border-color: var(--orange); }
+.home .cal-legend .key.today { border-color: var(--orange-hi); background: transparent; }
+.cal-hint { display: none; }
+@media (hover: none) { .home .cal-hint { display: inline; margin-left: auto; } }
+
+/* Cambio de mes y de listado: un desplazamiento corto que muestra qué cambió */
+.slide-next { animation: mesNext .26s ease-out; }
+.slide-prev { animation: mesPrev .26s ease-out; }
+@keyframes mesNext { from { opacity: .2; transform: translateX(18px); } }
+@keyframes mesPrev { from { opacity: .2; transform: translateX(-18px); } }
+.cal-list-body { animation: aparece .25s ease-out; }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } }
+
+/* Próximas con oferta: acceso directo a cada fecha */
+.offer-strip { margin-top: 22px; }
+.offer-strip-title { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--snow); margin: 0 0 10px; }
+.offer-strip ul { list-style: none; margin: 0 -16px; padding: 2px 16px 8px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.offer-strip ul::-webkit-scrollbar { display: none; }
+.offer-strip li { scroll-snap-align: start; flex: none; }
+.offer-chip { display: flex; align-items: center; gap: 12px; width: 270px; padding: 10px 14px 10px 10px; border-radius: 18px; border: 1px solid rgba(229,93,11,.55); background: var(--night-2); color: var(--snow); text-align: left; cursor: pointer; font: inherit; transition: border-color .15s ease, background-color .15s ease; }
+.offer-chip:hover, .offer-chip.on { border-color: var(--orange-hi); background: var(--night-3); }
+.offer-chip-date { flex: none; width: 52px; padding: 6px 0; border-radius: 12px; background: var(--orange); color: var(--night); text-align: center; font: 600 .74rem var(--body); text-transform: lowercase; line-height: 1.1; }
+.offer-chip-date b { display: block; font-family: var(--display); font-size: 1.45rem; font-weight: 600; }
+.offer-chip-body { display: grid; gap: 2px; min-width: 0; }
+.offer-chip-title { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.offer-chip-text { color: var(--orange-hi); font-size: .92rem; font-weight: 400; }
+
+/* La próxima fiesta con oferta */
+.spot { margin-top: 26px; display: grid; gap: 18px; padding: 16px; border-radius: 24px; background: var(--night-2); border: 1.5px solid var(--orange); }
+.spot-media .thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.spot-media .poster-fallback { min-height: 220px; border-radius: 16px; }
+.spot-kind { margin: 0; color: var(--lavender); font-size: .95rem; }
+.spot-offer { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 7vw, 3rem); line-height: 1; letter-spacing: -.02em; color: var(--orange-hi); margin: 4px 0 10px; }
+.spot-title { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: 1.2rem; margin: 0 0 2px; }
+.spot-title a { text-decoration: none; }
+.spot-when { color: var(--lavender); margin: 0 0 14px; }
+.spot .countdown-label { color: var(--lavender); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: .95rem; }
+.spot .countdown-cells .cell { background: var(--night); border: 1px solid rgba(237,235,245,.14); }
+.spot-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.spot-actions .btn.invite { color: var(--night); border-color: var(--orange); }
+@media (min-width: 760px) {
+  .spot { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; padding: 22px; gap: 28px; }
+}
+
+/* Grupo de WhatsApp */
+.home .wa-join { margin-top: 26px; background: transparent; border: 1px solid rgba(237,235,245,.16); color: var(--snow); }
+.wa-title { font-family: var(--display); font-weight: 600; font-size: 1.4rem; margin: 0 0 6px; }
+.home .wa-join p { color: var(--lavender); }
+
+/* Listado sobre la noche */
+.home .cal-list { margin-top: 30px; }
+.home .section-title { color: var(--snow); font-family: var(--display); font-weight: 600; }
+.home .event-card { background: var(--night-2); border-color: rgba(237,235,245,.08); color: var(--snow); }
+.home .event-card:hover { border-color: var(--orange-hi); }
+.home .event-card .muted, .home .event-card .when { color: var(--lavender); }
+.home .event-card .promoter { color: var(--snow); font-weight: 400; }
+.home .badge.perk { background: var(--orange); color: var(--night); border-color: var(--orange); }
+.home .cal-empty { color: var(--lavender); }
+
+/* Ficha: de dónde viene el botón */
+.offer-where { margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .home .cal-day, .offer-chip { transition: none; }
+  .home .cal-day.has-offer:not(.selected) { animation: none; }
+  .slide-next, .slide-prev, .cal-list-body { animation: none; }
+  .home .cal-day.selected, .home .cal-day:hover { transform: none; }
+}
+/* Ajustes tras revisar capturas */
+.home .datechip { color: var(--night); }
+.spot-media .thumb { height: auto; max-height: none; }
+.home .cal-month { order: -1; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) { .home .cal-month { font-size: 1.3rem; } .home .cal-bar { gap: 8px; } .home .cal-nav { width: 40px; height: 40px; } .home .cal-today { padding: 0 14px; } }
+@media (min-width: 760px) { .home .wa-join .btn.block { width: auto; } }

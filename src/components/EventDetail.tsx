@@ -1,7 +1,7 @@
 import type { EventRow } from "@/lib/types";
 import { formatEventDate } from "@/lib/time";
 import { lineupByStage } from "@/lib/event-text";
-import { offerOf } from "@/lib/offer";
+import { offerOf, ticketerName } from "@/lib/offer";
 import { HypeVideos } from "./HypeVideos";
 import { Poster } from "./Poster";
 
@@ -30,11 +30,14 @@ export function EventDetail({
 
         {offer && (
           <section className="card offer-block" id="oferta" aria-labelledby="h-oferta">
-            <p className="kicker">{offer.label}</p>
+            <p className="kicker">{offer.label} para la comunidad</p>
             <h2 id="h-oferta" className="offer-text">{offer.text}</h2>
             {offer.conditions && <p className="small pre">{offer.conditions}</p>}
             {offer.url && (
-              <a className="btn primary block big" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>
+              <>
+                <a className="btn primary block big" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>
+                <p className="offer-where">Te llevamos a {ticketerName(offer.url)} para completarlo.</p>
+              </>
             )}
           </section>
         )}

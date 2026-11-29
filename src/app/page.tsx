@@ -20,7 +20,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   }
 
   return (
-    <div className="wrap wide">
+    <div className="wrap wide home">
       <Flash msg={sp.msg} err={sp.err} />
       <EventCalendar events={events} today={todayKey()} initialDay={isDateKey(sp.dia) ? sp.dia : null} saved={saved}>
         <WhatsAppJoin />

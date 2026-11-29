@@ -79,3 +79,12 @@ describe("enlace del grupo de WhatsApp", () => {
     expect(whatsappGroupUrl("https://chat.whatsapp.com/ByWnquCiJxPC4Aorcvg28e?mode=gi_t")).toBe("https://chat.whatsapp.com/ByWnquCiJxPC4Aorcvg28e"));
   it("el enlace configurado es válido", () => expect(whatsappGroupUrl()).toBe("https://chat.whatsapp.com/ByWnquCiJxPC4Aorcvg28e"));
 });
+
+import { ticketerName } from "./offer";
+describe("nombre de la ticketera", () => {
+  it("reconoce Fourvenues y Xceed", () => {
+    expect(ticketerName("https://site.fourvenues.com/en/x")).toBe("Fourvenues");
+    expect(ticketerName("https://xceed.me/es/y")).toBe("Xceed");
+    expect(ticketerName("https://www.ejemplo.com/z")).toBe("ejemplo.com");
+  });
+});

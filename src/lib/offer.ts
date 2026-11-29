@@ -34,6 +34,18 @@ export function ticketLink(e: Pick<EventRow, "offer_url" | "ticket_url">): strin
   return url && /^https:\/\//i.test(url) ? url : null;
 }
 
+/** Nombre de la web a la que lleva el botón: «Fourvenues», «Xceed» o el dominio. */
+export function ticketerName(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    if (/(^|\.)fourvenues\.com$/.test(host)) return "Fourvenues";
+    if (/(^|\.)xceed\.me$/.test(host)) return "Xceed";
+    return host;
+  } catch {
+    return "la web de la fiesta";
+  }
+}
+
 /** Texto del botón que lleva a la ticketera. */
 export function ticketCta(e: OfferFields): string {
   return offerOf(e)?.cta ?? "Comprar entradas";
