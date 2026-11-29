@@ -89,7 +89,8 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" className="hero-title">Tu casa del house en Valencia.</h1>
+        <h1 id="hero-title" className="hero-title">Estás en casa.</h1>
+        <p className="hero-sub">Los colectivos house de Valencia en un solo calendario, con listas y descuentos para la comunidad.</p>
         {spotlight && spotOffer ? (
           <div className="spot">
             <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">
@@ -197,6 +198,11 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
           )}
         </div>
       </section>
+
+      <aside className="collab-cta" aria-label="Para colectivos">
+        <p><b>¿Tienes un colectivo de house en Valencia?</b> Publica tu fiesta gratis a cambio de una ventaja para la comunidad.</p>
+        <Link className="btn ghost" href="/colectivos">Publicar mi fiesta</Link>
+      </aside>
     </>
   );
 }

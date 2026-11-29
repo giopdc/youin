@@ -16,13 +16,17 @@ La mayoría entra desde el móvil, a menudo la misma semana o el mismo día de l
 
 ## Product Purpose
 
-You In es la agenda de fiestas house en Valencia: un calendario con las fiestas seleccionadas y, en las que la tienen, la ventaja para la comunidad (lista gratis, descuento o promoción). Cada fiesta lleva a su ticketera (Fourvenues, Xceed) para apuntarse o comprar, y la web invita a entrar en el grupo de WhatsApp, donde se anuncian primero las listas y los descuentos.
+You In junta a los colectivos house de Valencia en un solo calendario. Cada colectivo promociona sus fiestas ofreciendo una ventaja para la comunidad (lista gratis, descuento o promoción), y la comunidad tiene en un solo sitio todas las fiestas y todas las ventajas. Cada fiesta lleva a su ticketera (Fourvenues, Xceed) para apuntarse o comprar, y la web invita a entrar en el grupo de WhatsApp, donde se anuncian primero las listas y los descuentos.
 
-Éxito: que quien entra se apunte a la lista o compre su entrada, y que entre en el grupo de WhatsApp.
+Es un modelo de dos lados:
+- **Colectivos:** aparecer es gratis; a cambio ofrecen una ventaja para la comunidad. Envían su solicitud en `/colectivos` y el responsable cierra los datos y publica. **Decisión abierta:** si más adelante hay comisión u otro modelo, una vez formada la comunidad.
+- **Comunidad:** se apunta a la lista o compra con ventaja, y entra en el grupo de WhatsApp, donde se anuncian primero las ventajas.
+
+Éxito: más colectivos publicando con ventaja, y más gente de la comunidad apuntándose, comprando y entrando en el grupo.
 
 ## Positioning
 
-Detrás hay alguien que organiza fiestas propias (por ejemplo, Elenco) y además selecciona fiestas de otros organizadores. Por eso puede ofrecer ventajas reales para la comunidad (listas, descuentos) y no solo un listado: la agenda es seleccionada, no exhaustiva.
+You In es el punto de encuentro de los colectivos house de Valencia: ningún colectivo, ticketera o relaciones públicas puede decir «aquí están todos, con ventaja para la comunidad». Detrás hay alguien de la escena que organiza fiestas propias (por ejemplo, Elenco), lo que da credibilidad ante los demás colectivos.
 
 ## Operating Context
 
@@ -35,6 +39,7 @@ Detrás hay alguien que organiza fiestas propias (por ejemplo, Elenco) y además
 - Next.js en Cloudflare Workers (OpenNext), datos en Supabase. Hora siempre en Europe/Madrid.
 - La oferta solo existe si se ha introducido en la fiesta; la web no inventa ni deduce ofertas.
 - Registro: nombre completo, usuario único, correo, teléfono (formato internacional) y estilos favoritos opcionales (lista cerrada de 10 estilos). Las cuentas anteriores a este cambio no tienen usuario ni teléfono.
+- Para colectivos (`/colectivos`): qué recibe su fiesta, el trato y un formulario de solicitud. Administración → Colectivos: solicitudes con estado (nueva, en contacto, publicada, descartada).
 - Administración → Usuarios: listado con búsqueda y filtro por estilo, y descarga en Excel. Copia en Google Sheets: «You In · Usuarios» en el Drive del responsable.
 - **Pendiente:** política de privacidad publicada (el registro pide teléfono).
 - Web solo en español por ahora. **Decisión abierta:** versión en inglés para Erasmus, extranjeros y turistas.

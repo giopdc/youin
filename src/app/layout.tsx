@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   // Vista previa al compartir la web (WhatsApp, Instagram…). Las fichas usan su propio cartel.
   openGraph: {
     type: "website", siteName: APP_NAME, locale: "es_ES",
-    title: `${APP_NAME} · Tu casa del house en Valencia`, description: APP_TAGLINE,
-    images: [{ url: "/brand/og-you-in.png", width: 1200, height: 630, alt: "You In: tu casa del house en Valencia" }],
+    title: `${APP_NAME} · Estás en casa`, description: APP_TAGLINE,
+    images: [{ url: "/brand/og-you-in.png", width: 1200, height: 630, alt: "You In: estás en casa. Los colectivos house de Valencia, con listas y descuentos para la comunidad" }],
   },
-  twitter: { card: "summary_large_image", title: `${APP_NAME} · Tu casa del house en Valencia`, description: APP_TAGLINE, images: ["/brand/og-you-in.png"] },
+  twitter: { card: "summary_large_image", title: `${APP_NAME} · Estás en casa`, description: APP_TAGLINE, images: ["/brand/og-you-in.png"] },
 };
 
 // Mismo azul noche que el fondo del logo.
@@ -35,6 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Link>
             <nav aria-label="Principal">
               <Link href="/" className="nav-home">Fiestas</Link>
+              <Link href="/colectivos" className="nav-home">Colectivos</Link>
               {user ? (
                 <>
                   <Link href="/perfil">Mis planes</Link>

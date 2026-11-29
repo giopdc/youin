@@ -4,12 +4,13 @@ Contexto del producto (público, propósito, datos disponibles): ver [PRODUCT.md
 Esta guía describe la marca **tal como está publicada** en la web. Si cambias la web, cambia esta guía.
 
 ## Idea
-**You In** es la respuesta a «¿te vienes?». Es la agenda de fiestas house en Valencia: pocas fiestas,
-bien elegidas, y en las que la tienen, una ventaja para la comunidad (lista gratis, descuento o promoción).
+**You In** es la respuesta a «¿te vienes?». Junta a los colectivos house de Valencia en un solo calendario:
+cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gratis, descuento o promoción).
 
-- **Lema:** «Tu casa del house en Valencia.» (juega con el símbolo del logo: una casa con ondas de sonido).
+- **Lema:** «Estás en casa.» Familiar a propósito: juega con la casa del logo y con «estar dentro» (you in).
+- **Frase de apoyo** (la que diferencia): «Los colectivos house de Valencia en un solo calendario, con listas y descuentos para la comunidad.»
 - **Gesto de marca:** decir «yo voy». Toda pantalla acaba en una acción: apuntarse a la lista, comprar la entrada o entrar en el grupo de WhatsApp.
-- **Para quién:** gente de la escena, gente que busca plan, Erasmus y extranjeros que viven en Valencia, y turistas.
+- **Para quién:** dos lados. La comunidad (gente de la escena, gente que busca plan, Erasmus y extranjeros, turistas) y los colectivos house de Valencia que quieren llegar a ella.
 
 ## Personalidad
 Nocturna y cuidada, como el cartel de un buen club. Cercana como un amigo que te pasa el plan.
@@ -71,9 +72,10 @@ Una sola familia, **Archivo**, en dos anchos (archivo variable en `public/fonts`
 - **Texto:** Archivo de ancho normal, peso 300. Botones y datos en 600.
 
 ## Componentes
-- **Portada:** lema, la próxima fiesta con ventaja (cartel ligeramente inclinado, oferta, cuenta atrás, botones naranja y verde) y, debajo, el calendario.
+- **Portada:** lema y frase de apoyo, la próxima fiesta con ventaja (cartel ligeramente inclinado, oferta, cuenta atrás, botones naranja y verde) y, debajo, el calendario.
 - **Calendario:** lunes a domingo, hora de Madrid. Día con oferta en naranja con las ondas del logo; día elegido en blanco nieve; hoy con aro naranja.
 - **Listado tipo flyer:** una línea por fiesta (fecha grande, nombre, sala y colectivo, oferta en naranja). Se abre al tocarla con cartel, line-up y botones. Filtros «Todas», «Con oferta», «Este finde».
+- **Para colectivos:** qué recibe su fiesta, el trato (gratis a cambio de una ventaja), tres pasos y la solicitud.
 - **Ficha:** nombre, colectivo debajo, datos en píldoras, bloque de oferta con un botón naranja, line-up por salas, «Tu plan», «Antes de ir» y el grupo.
 - **Botones en píldora** que se hunden al pulsarlos (`scale(.97)`).
 - **Sin cartel:** bloque azul noche con el nombre de la fiesta en naranja, nunca un hueco vacío.
