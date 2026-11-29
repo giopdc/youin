@@ -29,7 +29,7 @@ export function WhatsAppJoin() {
   return (
     <section className="card wa-join" aria-labelledby="wa-title">
       <h2 id="wa-title" className="wa-title">Cuantos más seamos, mejores ventajas</h2>
-      <p>En el grupo nos lo contamos todo: cada lista y cada descuento salen ahí primero. Y cuantos más seamos en casa, más colectivos querrán sumarse y mejores planes conseguiremos juntos.</p>
+      <p>Esta es tu casa: en el grupo te contamos cada lista y cada descuento antes que a nadie. Y cuantos más seamos en casa, más colectivos querrán venir y mejores noches nos esperan.</p>
       <ol className="loop" aria-label="Cómo crece la comunidad">
         {LOOP.map((t, i) => <li key={t}><span className="loop-n" aria-hidden="true">{i + 1}</span>{t}</li>)}
       </ol>
