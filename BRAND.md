@@ -8,7 +8,7 @@ Esta guía describe la marca **tal como está publicada** en la web. Si cambias 
 cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gratis, descuento o promoción).
 
 - **Lema:** «Estás en casa.» Familiar a propósito: juega con la casa del logo y con «estar dentro» (you in).
-- **Frase de apoyo** (la que diferencia): «Los colectivos house de Valencia en un solo calendario, con listas y descuentos para la comunidad.»
+- **Frase de apoyo** (la que diferencia): «Los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.» Nunca dar a entender que todas las fiestas tienen ventaja.
 - **Gesto de marca:** decir «yo voy». Toda pantalla acaba en una acción: apuntarse a la lista, comprar la entrada o entrar en el grupo de WhatsApp.
 - **Para quién:** dos lados. La comunidad (gente de la escena, gente que busca plan, Erasmus y extranjeros, turistas) y los colectivos house de Valencia que quieren llegar a ella.
 
@@ -66,10 +66,12 @@ Reglas:
 El panel de administración conserva los colores claros antiguos (`--paper`, `--card`, `--ink`); no es parte de la web pública.
 
 ## Tipografía
-Una sola familia, **Archivo**, en dos anchos (archivo variable en `public/fonts`, licencia OFL):
+Dos familias (licencia OFL, servidas desde `public/fonts`):
 
-- **Títulos:** Archivo ancha (`font-stretch: 125%`), peso 600–700, como un cartel de club. Nombres de fiesta en mayúsculas con algo de espaciado.
-- **Texto:** Archivo de ancho normal, peso 300. Botones y datos en 600.
+- **Outfit** (títulos): nombres de fiesta, lema, ofertas y números grandes. Peso 600–700; nombres de fiesta en mayúsculas con algo de espaciado.
+- **DM Sans** (texto): párrafos, etiquetas, formularios y botones. Texto en peso 300, botones y datos en 600.
+
+Es la regla de la skill `you-in-diseno` (`.claude/skills/you-in-diseno/SKILL.md`). Archivo ya no se usa.
 
 ## Componentes
 - **Portada:** lema y frase de apoyo, la próxima fiesta con ventaja (cartel ligeramente inclinado, oferta, cuenta atrás, botones naranja y verde) y, debajo, el calendario.

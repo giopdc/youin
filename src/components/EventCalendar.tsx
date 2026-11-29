@@ -90,7 +90,7 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
     <>
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title" className="hero-title">Estás en casa.</h1>
-        <p className="hero-sub">Los colectivos house de Valencia en un solo calendario, con listas y descuentos para la comunidad.</p>
+        <p className="hero-sub">Los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.</p>
         {spotlight && spotOffer ? (
           <div className="spot">
             <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">

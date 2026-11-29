@@ -1,4 +1,5 @@
 import { whatsappGroupUrl } from "@/config/site";
+import { ShareGroup } from "./ShareGroup";
 
 // Botón verde del grupo de WhatsApp, con un bocadillo de chat.
 export function WhatsAppButton({ className = "" }: { className?: string }) {
@@ -14,12 +15,17 @@ export function WhatsAppButton({ className = "" }: { className?: string }) {
 
 // Invitación al grupo de WhatsApp. Sin enlace válido en src/config/site.ts, no se muestra.
 export function WhatsAppJoin() {
-  if (!whatsappGroupUrl()) return null;
+  const url = whatsappGroupUrl();
+  if (!url) return null;
   return (
     <section className="card wa-join" aria-labelledby="wa-title">
       <h2 id="wa-title" className="wa-title">Entra en el grupo</h2>
       <p>Cada lista gratis y cada descuento los anunciamos primero en el grupo de WhatsApp. Si estás dentro, no te los pierdes.</p>
-      <WhatsAppButton className="block" />
+      <div className="wa-actions">
+        <WhatsAppButton className="block" />
+        <ShareGroup url={url} />
+      </div>
+      <p className="wa-grow">Comparte el grupo con gente a la que le guste el house: cuanta más comunidad seamos, mejores listas y descuentos podemos conseguir.</p>
     </section>
   );
 }

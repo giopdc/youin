@@ -833,3 +833,35 @@ body:has(.auth) .btn.primary, body:has(.collab) .btn.primary { background: var(-
 .collab-cta { margin-top: 48px; padding: 22px 0; border-top: 1px solid rgba(237,235,245,.14); display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 .collab-cta p { margin: 0; max-width: 48ch; color: var(--lavender); }
 .collab-cta b { color: var(--snow); font-weight: 600; }
+
+/* ==========================================================================
+   Skill you-in-diseno: Outfit para títulos y DM Sans para texto, etiquetas y formularios.
+   Archivo deja de usarse. Sin anchos variables: la jerarquía va por tamaño y peso.
+   ========================================================================== */
+:root {
+  --display: "Outfit", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--display);
+}
+body { font-family: var(--body); font-weight: 300; letter-spacing: 0; }
+* { font-stretch: normal !important; }
+h1, h2, h3, legend, .brand, .hero-title, .cal-title, .cal-month, .cal-num, .spot-offer, .spot-title, .wa-title, .section-title,
+.ev-title, .ev-date b, .offer-text, .lineup li, .stage-name, .sn, .datechip, .countdown-inline b, .collab-h, .collab-steps li::before,
+.poster-fallback, .empty .big, .pick-title, .when-big, .featured-title, .hype-title, .kpi b {
+  font-family: var(--display);
+}
+.hero-title { font-weight: 700; letter-spacing: -.035em; font-size: clamp(2.4rem, 10vw, 5rem); }
+.home .cal-title { font-weight: 700; letter-spacing: -.02em; }
+.spot-offer { font-weight: 700; letter-spacing: -.025em; }
+.ev-title { font-weight: 700; letter-spacing: .03em; font-size: clamp(1.05rem, 3.8vw, 1.5rem); }
+.ev-date b { font-weight: 700; letter-spacing: -.02em; }
+.spot-title, .offer-chip-title { letter-spacing: .08em; }
+.btn, .filter, .cal-today, .style-chip span { font-family: var(--body); font-weight: 600; letter-spacing: 0; }
+.kicker, .spot-kind, .block-title { letter-spacing: .1em; }
+/* Grupo: compartir */
+.wa-actions { display: grid; gap: 10px; }
+@media (min-width: 760px) { .wa-actions { display: flex; flex-wrap: wrap; } }
+.home .wa-join .share-group, body:has(.ficha) .wa-join .share-group { min-height: 48px; }
+.wa-grow { margin: 12px 0 0; font-size: .9rem; color: var(--lavender); max-width: 60ch; }
+/* Texto sobre naranja siempre en azul noche (contraste 5,7:1) */
+.clip-sound, a.skip { color: var(--night) !important; }
