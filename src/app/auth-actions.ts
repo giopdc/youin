@@ -4,8 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/nav";
 import { siteUrl } from "@/config/site";
 import { completePendingList } from "@/lib/list";
+import { normalizePhone, normalizeUsername, pickStyles } from "@/lib/profile";
 
-export type FormState = { error?: string; ok?: string; values?: Record<string, string> };
+export type FormState = { error?: string; ok?: string; values?: Record<string, string>; styles?: string[] };
 
 function authError(message: string): string {
   if (/already registered|already exists/i.test(message)) return "Ya existe una cuenta con ese correo. Entra o recupera tu acceso.";
@@ -21,22 +22,38 @@ const confirmUrl = (next: string) => `${siteUrl()}/auth/confirm?next=${encodeURI
 
 export async function signUp(_: FormState, formData: FormData): Promise<FormState> {
   const name = String(formData.get("name") ?? "").trim();
+  const usernameRaw = String(formData.get("username") ?? "");
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const phoneRaw = String(formData.get("phone") ?? "");
+  const styles = pickStyles(formData.getAll("styles").map(String));
   const password = String(formData.get("password") ?? "");
   const next = safeNext(formData.get("next"));
-  const values = { name, email };
-  if (!name) return { error: "Escribe tu nombre.", values };
-  if (name.length > 120) return { error: "El nombre es demasiado largo.", values };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Revisa el correo: no parece válido.", values };
-  if (password.length < 8) return { error: "La contraseña debe tener al menos 8 caracteres.", values };
+  const values = { name, username: usernameRaw.trim(), email, phone: phoneRaw.trim() };
+  const fail = (error: string): FormState => ({ error, values, styles });
+
+  if (!name) return fail("Escribe tu nombre completo.");
+  if (name.length > 120) return fail("El nombre es demasiado largo.");
+  const username = normalizeUsername(usernameRaw);
+  if (!username) return fail("El usuario debe tener entre 3 y 30 caracteres: letras sin tilde, números, punto o guion bajo.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Revisa el correo: no parece válido.");
+  const phone = normalizePhone(phoneRaw);
+  if (!phone) return fail("Revisa el teléfono: escribe tu número con prefijo si no es español (por ejemplo, +39 333 123 4567).");
+  if (password.length < 8) return fail("La contraseña debe tener al menos 8 caracteres.");
 
   const supabase = await createClient();
+  const { data: free } = await supabase.rpc("username_available", { p_username: username });
+  if (free === false) return fail(`El usuario «${username}» ya está cogido. Prueba con otro.`);
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: name }, emailRedirectTo: confirmUrl(next) },
+    options: { data: { full_name: name, username, phone, favorite_styles: styles }, emailRedirectTo: confirmUrl(next) },
   });
-  if (error) return { error: authError(error.message), values };
+  if (error) {
+    // Si dos personas eligen el mismo usuario a la vez, la base de datos rechaza el alta.
+    if (/database error saving new user/i.test(error.message)) return fail(`El usuario «${username}» ya está cogido. Prueba con otro.`);
+    return fail(authError(error.message));
+  }
   if (data.session) redirect(next);
   return { ok: `Te hemos enviado un correo a ${email}. Abre el enlace para confirmar tu cuenta y volverás aquí.`, values };
 }

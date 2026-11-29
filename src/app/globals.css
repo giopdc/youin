@@ -783,3 +783,25 @@ body:has(.home) { --muted: var(--lavender); --line: rgba(237,235,245,.14); color
 .home .cal-day.out { color: rgba(237,235,245,.55); }
 /* Sombra neutra con desplazamiento, sin halo de color */
 .spot-media { box-shadow: 0 18px 40px -16px rgba(0,0,0,.75); }
+
+/* Registro: estilos favoritos como fichas que se marcan */
+.hint { display: block; margin-top: 4px; font-size: .84rem; color: var(--muted); }
+.styles-pick { border: 0; padding: 0; margin: 0; }
+.styles-pick legend { padding: 0; margin-bottom: 8px; font-family: var(--body); font-stretch: 100%; font-weight: 600; font-size: .88rem; }
+.styles-pick .opt { font-weight: 400; color: var(--muted); }
+.styles-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.style-chip { position: relative; display: inline-flex; }
+.style-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.style-chip span { cursor: pointer; user-select: none; }
+.style-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: .92rem; font-weight: 500; transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out); }
+.style-chip input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--night); }
+.style-chip input:focus-visible + span { outline: 2px solid var(--orange-hi); outline-offset: 2px; }
+.style-chip input:active + span { transform: scale(.97); }
+/* Acceso y registro en azul noche, como el resto de la web pública */
+body:has(.auth) {
+  --paper: var(--night); --card: var(--night-2); --ink: var(--snow); --muted: var(--lavender);
+  --line: rgba(237,235,245,.22); color-scheme: dark; background: var(--night); color: var(--snow);
+}
+body:has(.auth) .btn.primary { background: var(--orange); border-color: var(--orange); color: var(--night); }
+.auth .styles-pick { background: none; border: 0; padding: 0; }
+.auth h1 { font-stretch: 125%; }

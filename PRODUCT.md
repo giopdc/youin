@@ -34,6 +34,9 @@ Detrás hay alguien que organiza fiestas propias (por ejemplo, Elenco) y además
 
 - Next.js en Cloudflare Workers (OpenNext), datos en Supabase. Hora siempre en Europe/Madrid.
 - La oferta solo existe si se ha introducido en la fiesta; la web no inventa ni deduce ofertas.
+- Registro: nombre completo, usuario único, correo, teléfono (formato internacional) y estilos favoritos opcionales (lista cerrada de 10 estilos). Las cuentas anteriores a este cambio no tienen usuario ni teléfono.
+- Administración → Usuarios: listado con búsqueda y filtro por estilo, y descarga en Excel. Copia en Google Sheets: «You In · Usuarios» en el Drive del responsable.
+- **Pendiente:** política de privacidad publicada (el registro pide teléfono).
 - Web solo en español por ahora. **Decisión abierta:** versión en inglés para Erasmus, extranjeros y turistas.
 
 ## Brand Commitments

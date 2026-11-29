@@ -12,7 +12,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const { user } = await getSession();
   if (user) redirect(next);
   return (
-    <div className="wrap" style={{ maxWidth: 440 }}>
+    <div className="wrap auth" style={{ maxWidth: 440 }}>
       <Flash msg={sp.msg} err={sp.err} />
       <h1>Entrar</h1>
       <SignInForm next={next} />

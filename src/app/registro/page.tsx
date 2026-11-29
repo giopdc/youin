@@ -10,9 +10,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const { user } = await getSession();
   if (user) redirect(next);
   return (
-    <div className="wrap" style={{ maxWidth: 440 }}>
+    <div className="wrap auth" style={{ maxWidth: 440 }}>
       <h1>Crear cuenta</h1>
-      <p className="muted">Con tu cuenta puedes apuntarte a listas y participar en las recompensas.</p>
+      <p className="muted">Con tu cuenta guardas tus planes y tienes tus fiestas a mano.</p>
       <SignUpForm next={next} />
     </div>
   );

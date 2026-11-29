@@ -23,6 +23,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       <Flash msg={sp.msg} err={sp.err} />
       <nav className="tabs" aria-label="Administración">
         <Link href="/admin" aria-current="page">Fiestas</Link>
+        <Link href="/admin/usuarios">Usuarios</Link>
         <Link href="/admin/promotores">Ventas por perfil</Link>
       </nav>
       <div className="row" style={{ justifyContent: "space-between" }}>

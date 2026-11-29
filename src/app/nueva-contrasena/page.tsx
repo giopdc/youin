@@ -8,7 +8,7 @@ export default async function Page() {
   const { user } = await getSession();
   if (!user) redirect("/recuperar");
   return (
-    <div className="wrap" style={{ maxWidth: 440 }}>
+    <div className="wrap auth" style={{ maxWidth: 440 }}>
       <h1>Elige una contraseña nueva</h1>
       <NewPasswordForm />
     </div>
