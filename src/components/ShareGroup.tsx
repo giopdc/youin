@@ -1,25 +1,25 @@
 "use client";
 import { useState } from "react";
 
-// Compartir el enlace del grupo: menú de compartir del móvil o, si no hay, copiar el enlace.
-export function ShareGroup({ url }: { url: string }) {
-  const [copied, setCopied] = useState(false);
+// Compartir un enlace: menú de compartir del móvil o, si no hay, copiar el enlace.
+export function ShareLink({ url, text, label, className = "btn ghost share-group" }: { url: string; text: string; label: string; className?: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "shared">("idle");
   async function share() {
-    const data = { title: "You In", text: "El grupo de You In: fiestas house en Valencia y, según la fiesta, lista o descuento para la comunidad.", url };
     try {
-      if (navigator.share) { await navigator.share(data); return; }
+      if (navigator.share) { await navigator.share({ title: "You In", text, url }); setState("shared"); return; }
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
     }
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch { /* sin portapapeles: el enlace queda a la vista en el botón del grupo */ }
+    try { await navigator.clipboard.writeText(url); setState("copied"); } catch { return; }
+    setTimeout(() => setState("idle"), 2500);
   }
   return (
-    <button type="button" className="btn ghost share-group" onClick={share} aria-live="polite">
-      {copied ? "Enlace copiado" : "Compartir el grupo"}
+    <button type="button" className={className} onClick={share} aria-live="polite">
+      {state === "copied" ? "Enlace copiado" : state === "shared" ? "Gracias por compartir" : label}
     </button>
   );
+}
+
+export function ShareGroup({ url }: { url: string }) {
+  return <ShareLink url={url} label="Compartir el grupo" text="El grupo de You In: fiestas house en Valencia y, según la fiesta, lista o descuento para la comunidad." />;
 }

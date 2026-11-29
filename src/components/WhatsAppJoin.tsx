@@ -1,5 +1,5 @@
-import { whatsappGroupUrl } from "@/config/site";
-import { ShareGroup } from "./ShareGroup";
+import { siteUrl, whatsappGroupUrl } from "@/config/site";
+import { ShareGroup, ShareLink } from "./ShareGroup";
 
 // Botón verde del grupo de WhatsApp, con un bocadillo de chat.
 export function WhatsAppButton({ className = "" }: { className?: string }) {
@@ -13,19 +13,32 @@ export function WhatsAppButton({ className = "" }: { className?: string }) {
   );
 }
 
-// Invitación al grupo de WhatsApp. Sin enlace válido en src/config/site.ts, no se muestra.
+// Invitación al grupo de WhatsApp y la rueda de la comunidad: cuanto más se comparte,
+// más crece la comunidad, más colectivos quieren estar y mejores ventajas se pueden pedir.
+// Sin enlace válido en src/config/site.ts, no se muestra.
+const LOOP = [
+  "Compartes la web y el grupo",
+  "La comunidad crece",
+  "Más colectivos quieren estar",
+  "Más listas y mejores descuentos",
+];
+
 export function WhatsAppJoin() {
   const url = whatsappGroupUrl();
   if (!url) return null;
   return (
     <section className="card wa-join" aria-labelledby="wa-title">
-      <h2 id="wa-title" className="wa-title">Entra en el grupo</h2>
-      <p>Cada lista gratis y cada descuento los anunciamos primero en el grupo de WhatsApp. Si estás dentro, no te los pierdes.</p>
+      <h2 id="wa-title" className="wa-title">Cuantos más seamos, mejores ventajas</h2>
+      <p>Cada lista y cada descuento los anunciamos primero en el grupo de WhatsApp. Y cuanta más gente haya, más colectivos querrán estar en You In y mejores ventajas podremos pedirles.</p>
+      <ol className="loop" aria-label="Cómo crece la comunidad">
+        {LOOP.map((t, i) => <li key={t}><span className="loop-n" aria-hidden="true">{i + 1}</span>{t}</li>)}
+      </ol>
+      <p className="loop-back" aria-hidden="true">Y vuelta a empezar</p>
       <div className="wa-actions">
         <WhatsAppButton className="block" />
         <ShareGroup url={url} />
+        <ShareLink url={siteUrl()} label="Compartir la web" text="You In: los colectivos house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad." />
       </div>
-      <p className="wa-grow">Comparte el grupo con gente a la que le guste el house: cuanta más comunidad seamos, mejores listas y descuentos podemos conseguir.</p>
     </section>
   );
 }

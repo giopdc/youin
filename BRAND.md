@@ -12,6 +12,11 @@ cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gra
 - **Gesto de marca:** decir «yo voy». Toda pantalla acaba en una acción: apuntarse a la lista, comprar la entrada o entrar en el grupo de WhatsApp.
 - **Para quién:** dos lados. La comunidad (gente de la escena, gente que busca plan, Erasmus y extranjeros, turistas) y los colectivos house de Valencia que quieren llegar a ella.
 
+## La rueda de la comunidad
+El mensaje que explica por qué compartir: **cuantos más seamos, mejores ventajas.**
+1. Compartes la web y el grupo. 2. La comunidad crece. 3. Más colectivos quieren estar. 4. Más listas y mejores descuentos. Y vuelta a empezar.
+Se dice como lo que buscamos, nunca como garantía: «mejores ventajas podremos pedirles», no «tendrás descuentos».
+
 ## Personalidad
 Nocturna y cuidada, como el cartel de un buen club. Cercana como un amigo que te pasa el plan.
 **Seria en lo práctico** (fecha, hora, sala, oferta, enlace) y **cercana en el tono**.
