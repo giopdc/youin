@@ -93,7 +93,7 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
         {spotlight && spotOffer ? (
           <div className="spot">
             <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">
-              <Poster event={spotlight} />
+              <Poster event={spotlight} priority />
             </Link>
             <div className="spot-body">
               <h2 className="spot-offer">{spotOffer.text}</h2>
@@ -118,7 +118,7 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
 
         <div className="cal-bar">
           <button type="button" className="cal-nav" onClick={() => go(-1)} aria-label="Mes anterior">‹</button>
-          <h2 className="cal-month" aria-live="polite">{monthLabel(month)}</h2>
+          <h3 className="cal-month" aria-live="polite">{monthLabel(month)}</h3>
           <button type="button" className="cal-nav" onClick={() => go(1)} aria-label="Mes siguiente">›</button>
           <button type="button" className="cal-today" onClick={() => { setSlide(null); setMonth(monthOf(today)); select(null); }}>Hoy</button>
         </div>

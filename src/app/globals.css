@@ -120,11 +120,6 @@ details > summary { cursor: pointer; min-height: 40px; display: flex; align-item
 .action:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 
 /* Portada */
-.hero { padding: 28px 0 8px; }
-.hero h1 { font-size: clamp(2.3rem, 9vw, 4.6rem); line-height: .98; letter-spacing: -.045em; margin: 0 0 14px; max-width: 14ch; }
-.hero h1 .accent { font-size: 1.08em; }
-.hero p { font-size: 1.08rem; color: var(--muted); max-width: 52ch; margin: 0; }
-.hero .sticker { display: inline-block; transform: rotate(-3deg); background: var(--acid); border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: .85rem; margin-bottom: 14px; }
 .paths { list-style: none; padding: 0; margin: 22px 0 6px; display: grid; gap: 10px; counter-reset: paso; }
 .paths li { counter-increment: paso; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; font-size: .95rem; }
 .paths li::before { content: "0" counter(paso); display: block; font-family: var(--display); font-weight: 800; font-size: 1.3rem; margin-bottom: 2px; }
@@ -305,7 +300,6 @@ ul.checks li::before { content: ""; position: absolute; left: 0; top: .45em; wid
 h1, h2, h3 { font-weight: 600; letter-spacing: -.01em; }
 .accent { font-family: var(--display); font-weight: 500; letter-spacing: inherit; }
 header.site .brand { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: 1.15rem; }
-.hero h1 { font-weight: 600; letter-spacing: -.02em; }
 .ficha-head h1, .event-card h2, .featured-title, .pass-event, .plan-card h2 { text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
 .ficha-head h1, .ficha header h1 { font-size: clamp(2.1rem, 9vw, 3.4rem); line-height: 1; letter-spacing: .04em; }
 .stage-name, .sn { font-family: var(--display); font-size: 1.35rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
@@ -781,3 +775,11 @@ body:has(.ficha) .plan .btn.invite { background: transparent; color: var(--orang
 .spot-note { margin: 10px 0 0; color: var(--lavender); font-size: .88rem; }
 .ev-date .ev-soon { color: var(--orange-hi); font-weight: 600; }
 @media (max-width: 759px) { .hero .spot-note { grid-column: 1 / -1; } }
+
+/* Audit de Impeccable (portada) */
+/* Colores base de la portada para el azul noche, como en la ficha */
+body:has(.home) { --muted: var(--lavender); --line: rgba(237,235,245,.14); color-scheme: dark; }
+/* Días de otros meses: legibles (4,5:1) aunque más apagados que los del mes */
+.home .cal-day.out { color: rgba(237,235,245,.55); }
+/* Sombra neutra con desplazamiento, sin halo de color */
+.spot-media { box-shadow: 0 18px 40px -16px rgba(0,0,0,.75); }
