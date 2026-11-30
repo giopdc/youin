@@ -8,13 +8,15 @@ Esta guía describe la marca **tal como está publicada** en la web. Si cambias 
 cada colectivo promociona su fiesta con una ventaja para la comunidad (lista gratis, descuento o promoción).
 
 - **Lema:** «Estás en casa.» Familiar a propósito: juega con la casa del logo y con «estar dentro» (you in).
-- **Frase de apoyo** (la que diferencia): «Las fiestas house de Valencia en un solo calendario. Según la fiesta, con lista o descuento para la comunidad.» Nunca dar a entender que todas las fiestas tienen ventaja.
+- **Frase de apoyo** (la que diferencia): «Las fiestas house de Valencia en un solo calendario. Algunas, con lista o descuento.»
+- **«Casa» se reserva para el lema** (portada y entrada). En el resto de textos se dice «comunidad», para que no se gaste.
+- **Menos texto:** si un bloque ya se entiende por su lista, botón o imagen, sobra el párrafo. Nunca dar a entender que todas las fiestas tienen ventaja.
 - **Gesto de marca:** decir «yo voy». Toda pantalla acaba en una acción: apuntarse a la lista, comprar la entrada o entrar en el grupo de WhatsApp.
 - **Para quién:** dos lados. La comunidad (gente de la escena, gente que busca plan, Erasmus y extranjeros, turistas) y los colectivos house de Valencia que quieren llegar a ella.
 
 ## La rueda de la comunidad
-El mensaje que explica por qué compartir: **esta casa la hacemos entre todos.** Se habla a quien lee (tú) como parte de la comunidad (nuestra, nos).
-1. Invitas a tu gente. 2. La casa se llena. 3. Más colectivos se suman. 4. Llegan más listas y descuentos. Y vuelta a empezar.
+El mensaje que explica por qué compartir: **esto lo hacemos entre todos.** Se habla a quien lee (tú) como parte de la comunidad (nuestra, nos).
+1. Invitas a tu gente. 2. La comunidad crece. 3. Más colectivos se suman. 4. Llegan más listas y descuentos. Y vuelta a empezar.
 Se dice como lo que buscamos, nunca como garantía: «mejores ventajas podremos pedirles», no «tendrás descuentos».
 
 ## Personalidad
@@ -82,6 +84,7 @@ Es la regla de la skill `you-in-diseno` (`.claude/skills/you-in-diseno/SKILL.md`
 - **Portada:** lema y frase de apoyo, la próxima fiesta con ventaja (cartel ligeramente inclinado, oferta, cuenta atrás, botones naranja y verde) y, debajo, el calendario.
 - **Calendario:** lunes a domingo, hora de Madrid. Día con oferta en naranja con las ondas del logo; día elegido en blanco nieve; hoy con aro naranja.
 - **Listado tipo flyer:** una línea por fiesta (fecha grande, nombre, sala y colectivo, oferta en naranja). Se abre al tocarla con cartel, line-up y botones. Filtros «Todas», «Con oferta», «Este finde».
+- **Colectivos house de Valencia:** cinta de logos redondos que gira despacio (se para al pasar el ratón; quieta con «reducir movimiento»), cada uno con su Instagram debajo. Datos en `src/config/collectives.ts`, logos en `public/collectives/`. Título neutro: no se presentan como socios de You In.
 - **Para colectivos:** qué recibe su fiesta, el trato (gratis a cambio de una ventaja), tres pasos y la solicitud.
 - **Ficha:** nombre, colectivo debajo, datos en píldoras, bloque de oferta con un botón naranja, line-up por salas, «Tu plan», «Antes de ir» y el grupo.
 - **Botones en píldora** que se hunden al pulsarlos (`scale(.97)`).

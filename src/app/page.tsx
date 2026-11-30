@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth";
 import { Flash } from "@/components/Flash";
 import { EventCalendar } from "@/components/EventCalendar";
 import { WhatsAppJoin } from "@/components/WhatsAppJoin";
+import { CollectiveMarquee } from "@/components/CollectiveMarquee";
 import { Intro, INTRO_BOOT } from "@/components/Intro";
 import { isDateKey, todayKey } from "@/lib/calendar";
 import type { EventRow } from "@/lib/types";
@@ -28,7 +29,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
       <Intro />
       <Flash msg={sp.msg} err={sp.err} />
-      <EventCalendar events={events} today={todayKey()} initialDay={isDateKey(sp.dia) ? sp.dia : null} saved={saved}>
+      <EventCalendar events={events} today={todayKey()} initialDay={isDateKey(sp.dia) ? sp.dia : null} saved={saved} scene={<CollectiveMarquee />}>
         <WhatsAppJoin />
       </EventCalendar>
     </div>

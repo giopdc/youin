@@ -16,7 +16,6 @@ export async function WhatsAppJoin() {
   return (
     <section className="card wa-join" aria-labelledby="wa-title">
       <h2 id="wa-title" className="wa-title">{t("group.title")}</h2>
-      <p>{t("group.text")}</p>
       <ol className="loop" aria-label={t("group.loopAria")}>
         {LOOP.map((k, i) => <li key={k}><span className="loop-n" aria-hidden="true">{i + 1}</span>{t(k)}</li>)}
       </ol>
