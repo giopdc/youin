@@ -1020,7 +1020,7 @@ header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
 .cm-bar { margin: 0; padding: 0 16px 12px; text-align: center; background: transparent; color: var(--snow); font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: .01em; }
 @media (min-width: 760px) { .cm-bar { font-size: 1.2rem; } }
 .cm-viewport { overflow: hidden; background: var(--snow); }
-.cm-track { list-style: none; margin: 0; padding: 16px 0; display: flex; width: max-content; animation: cm-roll 45s linear infinite; }
+.cm-track { list-style: none; margin: 0; padding: 16px 0; display: flex; width: max-content; animation: cm-roll 28s linear infinite; }
 .cm-viewport:hover .cm-track, .cm-viewport:focus-within .cm-track { animation-play-state: paused; }
 @keyframes cm-roll { to { transform: translateX(-25%); } }
 .cm-item { flex: none; padding: 0 28px 0 16px; }
