@@ -42,9 +42,9 @@ function parseEvent(fd: FormData): Parsed {
   const ticketRaw = str(fd, "ticket_url");
   let ticket_url: string | null = null;
   if (ticketRaw) {
-    const c = checkXceedUrl(ticketRaw);
-    if (!c.ok) return { error: `Enlace de compra: ${c.error}` };
-    ticket_url = c.url;
+    // Cualquier ticketera (Xceed, Fourvenues, la web de la sala…), siempre https.
+    if (!/^https:\/\/[^\s]+$/i.test(ticketRaw) || ticketRaw.length > 500) return { error: "Enlace de compra: debe empezar por https://" };
+    ticket_url = ticketRaw;
   }
   const posterRaw = str(fd, "poster_url");
   if (posterRaw && !/^https:\/\//i.test(posterRaw)) return { error: "El cartel debe ser una dirección https." };

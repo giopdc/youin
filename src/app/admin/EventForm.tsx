@@ -77,8 +77,8 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
 
       <fieldset className="stack">
         <legend>Comprar entrada</legend>
-        <Field label="Enlace oficial de venta en Xceed" hint="Solo https://xceed.me/… Si lo dejas vacío no aparece el botón «Comprar entrada». Puedes usar aquí tu enlace general de promotor.">
-          <input type="url" name="ticket_url" defaultValue={event?.ticket_url ?? ""} placeholder="https://xceed.me/…" pattern="https://([A-Za-z0-9\-]+\.)*[Xx][Cc][Ee][Ee][Dd]\.[Mm][Ee](/.*)?" title="Debe ser un enlace https de xceed.me" />
+        <Field label="Enlace oficial de venta de entradas" hint="La página de compra en Xceed, Fourvenues o la web de la sala (https://). Si lo dejas vacío no aparece el botón «Comprar entradas».">
+          <input type="url" name="ticket_url" defaultValue={event?.ticket_url ?? ""} placeholder="https://" pattern="https://.+" title="Debe empezar por https://" />
         </Field>
       </fieldset>
 

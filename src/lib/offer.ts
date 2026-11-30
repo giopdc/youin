@@ -34,6 +34,8 @@ export function ticketLink(e: Pick<EventRow, "offer_url" | "ticket_url">): strin
   return url && /^https:\/\//i.test(url) ? url : null;
 }
 
+const validUrl = (u: string | null | undefined) => (u && /^https:\/\//i.test(u) ? u : null);
+
 /** Nombre de la web a la que lleva el botón: «Fourvenues», «Xceed» o el dominio. */
 export function ticketerName(url: string): string {
   try {
@@ -48,7 +50,8 @@ export function ticketerName(url: string): string {
 
 /** Texto del botón que lleva a la ticketera. */
 export function ticketCta(e: OfferFields): string {
-  return offerOf(e)?.cta ?? "Comprar entradas";
+  const o = offerOf(e);
+  return o?.url ? o.cta : "Comprar entradas";
 }
 
 /**
@@ -64,7 +67,9 @@ export function offerOf(e: OfferFields): Offer | null {
       label: OFFER_TYPES.find((t) => t.value === type)!.label,
       text,
       conditions: e.offer_conditions?.trim() || null,
-      url: ticketLink(e),
+      // Una lista sin enlace propio (se pide en otra app o en puerta) no lleva botón:
+      // «Apuntarme a la lista» no puede mandar a la venta de entradas.
+      url: type === "lista" ? validUrl(e.offer_url) : ticketLink(e),
       cta: CTA[type],
     };
   }

@@ -63,7 +63,7 @@ describe("oferta", () => {
     expect(ticketLink({ offer_url: "https://web.fourvenues.com/es/x", ticket_url: "https://xceed.me/y" })).toBe("https://web.fourvenues.com/es/x");
     expect(ticketLink({ offer_url: null, ticket_url: "https://xceed.me/y" })).toBe("https://xceed.me/y");
     expect(ticketCta(base)).toBe("Comprar entradas");
-    expect(ticketCta({ ...base, offer_type: "lista", offer_text: "Lista gratis" })).toBe("Apuntarme a la lista");
+    expect(ticketCta({ ...base, offer_type: "lista", offer_text: "Lista gratis", offer_url: "https://web.fourvenues.com/es/lista" })).toBe("Apuntarme a la lista");
   });
 });
 
@@ -109,5 +109,17 @@ describe("soonLabel", () => {
     expect(soonLabel("2026-12-31T23:30:00Z", "2026-12-31")).toBe("Mañana"); // 00:30 del 1 de enero en Madrid
     expect(soonLabel("2026-12-07T19:00:00Z", "2026-12-01")).toBeNull();
     expect(soonLabel(null, "2026-12-01")).toBeNull();
+  });
+});
+
+describe("lista sin enlace propio", () => {
+  const base = { offer_type: "lista" as const, offer_text: "Lista gratis a través de NCLUB", offer_conditions: null, ticket_url: "https://marinabeachclub.com/x" };
+  it("no manda «Apuntarme a la lista» a la venta de entradas", () => {
+    expect(offerOf({ ...base, offer_url: null })?.url).toBeNull();
+    expect(ticketCta({ ...base, offer_url: null })).toBe("Comprar entradas");
+    expect(ticketLink({ ...base, offer_url: null })).toBe("https://marinabeachclub.com/x");
+  });
+  it("con enlace propio, el botón es el de la lista", () => {
+    expect(ticketCta({ ...base, offer_url: "https://site.fourvenues.com/l" })).toBe("Apuntarme a la lista");
   });
 });
