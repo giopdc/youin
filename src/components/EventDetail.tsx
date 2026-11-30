@@ -6,6 +6,7 @@ import { siteUrl } from "@/config/site";
 import { mapsLink } from "@/lib/maps";
 import { HypeVideos } from "./HypeVideos";
 import { Poster } from "./Poster";
+import { PosterVideo } from "./PosterVideo";
 import { getI18n } from "@/i18n/server";
 
 // Ficha, en este orden: cabecera, lista, programa de promotores, line-up por salas, tu plan y lo práctico.
@@ -18,9 +19,13 @@ export async function EventDetail({
   const access = (event.access_conditions ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
   const offer = offerOf(event, locale);
   const maps = mapsLink(event);
+  // El vídeo de cartel, si lo hay, ocupa el lugar del cartel.
+  const hero = event.poster_video_url
+    ? <PosterVideo src={event.poster_video_url} poster={event.poster_url} title={event.title} />
+    : <Poster event={event} size="hero" fallbackLabel={t("poster.none", { title: event.title })} />;
   return (
     <article className="ficha">
-      <div className="ficha-media desktop-only"><Poster event={event} size="hero" fallbackLabel={t("poster.none", { title: event.title })} /></div>
+      <div className="ficha-media desktop-only">{hero}</div>
       <div className="ficha-body">
         <header className="ficha-head">
           <h1>{event.title}</h1>
@@ -85,7 +90,7 @@ export async function EventDetail({
 
         {actions}
 
-        <div className="mobile-only"><Poster event={event} size="hero" fallbackLabel={t("poster.none", { title: event.title })} /></div>
+        <div className="mobile-only">{hero}</div>
 
         {(event.menu_title || event.menu_text || event.menu_image_url) && (
           <section className="card menu-block" aria-labelledby="h-menu">

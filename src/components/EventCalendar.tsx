@@ -11,6 +11,7 @@ import { Countdown } from "./Countdown";
 import { Poster } from "./Poster";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { StickyOffer } from "./StickyOffer";
+import { PosterVideo } from "./PosterVideo";
 import { useI18n } from "@/i18n/client";
 
 // Portada: calendario mensual (hora de Madrid, lunes a domingo), la próxima fiesta con
@@ -114,7 +115,9 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
         {spotlight && spotOffer ? (
           <div className="spot">
             <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">
-              <Poster event={spotlight} priority />
+              {spotlight.poster_video_url
+                ? <PosterVideo src={spotlight.poster_video_url} poster={spotlight.poster_url} title={spotlight.title} sound={false} />
+                : <Poster event={spotlight} priority />}
             </Link>
             <div className="spot-body">
               <h2 className="spot-offer">{spotOffer.text}</h2>

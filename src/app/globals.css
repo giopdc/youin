@@ -1006,3 +1006,8 @@ header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
 .menu-img img { width: 100%; height: auto; border-radius: 10px; display: block; transition: transform 200ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .menu-img:hover img { transform: scale(1.02); } }
 .menu-text { margin: 0; font-size: .95rem; line-height: 1.6; }
+/* Vídeo en el lugar del cartel: marco 3:4, sin bandas */
+.poster-video { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; background: var(--night); }
+.poster-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-media .poster-video { border-radius: 0; }
+@media (min-width: 900px) { .ficha-media .poster-video { max-height: 640px; } }

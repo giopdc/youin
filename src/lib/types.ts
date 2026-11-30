@@ -37,6 +37,7 @@ export type EventRow = {
   offer_conditions_en?: string | null;
   access_conditions_en?: string | null;
   recommendation_en?: string | null;
+  poster_video_url?: string | null;
   menu_title?: string | null;
   menu_text?: string | null;
   menu_image_url?: string | null;
