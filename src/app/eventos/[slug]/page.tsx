@@ -11,6 +11,7 @@ import { AutoSavePlan } from "@/components/AutoSavePlan";
 import { WhatsAppJoin } from "@/components/WhatsAppJoin";
 import { RsvpForm } from "@/components/RsvpForm";
 import { arrivalSlots } from "@/lib/rsvp";
+import { accentFor } from "@/lib/accent";
 import { hasEnded } from "@/lib/time";
 import { ticketCta, ticketLink, linkTarget } from "@/lib/offer";
 import { invitePresets, inviteText, shareDescription } from "@/lib/event-text";
@@ -114,8 +115,12 @@ export default async function EventPage({ params, searchParams }: Props) {
     </section>
   ) : null;
 
+  // Color del cartel: la ficha lo usa en títulos, oferta, line-up y botón principal.
+  const accent = accentFor(event.accent_color);
+  const accentStyle = accent ? ({ "--ev": accent.fg, "--ev-on": accent.on } as React.CSSProperties) : undefined;
+
   return (
-    <div className="wrap wide">
+    <div className={`wrap wide${accent ? " ev-accent" : ""}`} style={accentStyle}>
       <Flash msg={sp.msg} err={sp.err} />
       <EventDetail event={event} actions={actions} extra={<WhatsAppJoin />} top={rsvp} />
     </div>

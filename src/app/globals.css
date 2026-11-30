@@ -970,3 +970,16 @@ html.intro-hold .hero .spot-actions, html.intro-hold .hero .spot-note, html.intr
 /* Cómo llegar (Google Maps) */
 .maps-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 10px; }
 .maps-link svg { flex: none; color: var(--orange-hi); }
+
+/* Ficha con el color del cartel de cada colectivo (--ev, y --ev-on para el texto sobre él) */
+.ev-accent .ficha-head h1, .ev-accent .offer-text, .ev-accent .lineup li, .ev-accent .stage-name,
+.ev-accent .block-title, .ev-accent .hype-title, .ev-accent .maps-link svg { color: var(--ev); }
+.ev-accent .offer-block { border-color: var(--ev); background: color-mix(in srgb, var(--ev) 8%, var(--night-2)); }
+.ev-accent .offer-block .btn.primary, .ev-accent .plan .btn.sun { background: var(--ev); border-color: var(--ev); color: var(--ev-on); }
+.ev-accent .stage:nth-child(2) { background: var(--ev); border-color: var(--ev); color: var(--ev-on); }
+.ev-accent .stage:nth-child(2) .lineup li, .ev-accent .stage:nth-child(2) .stage-name { color: var(--ev-on); }
+.ev-accent .checks li::before { background: var(--ev); }
+.ev-accent .plan .btn.invite { color: var(--ev); border-color: var(--ev); }
+.ev-accent .rsvp .btn.invite { background: var(--ev); border-color: var(--ev); color: var(--ev-on); }
+.ev-accent .rsvp .style-chip input:checked + span { background: var(--ev); border-color: var(--ev); color: var(--ev-on); }
+.ev-accent .maps-link:hover { border-color: var(--ev); color: var(--ev); }

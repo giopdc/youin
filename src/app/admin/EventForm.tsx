@@ -50,6 +50,12 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
         )}
         <Field label="Subir cartel" hint="JPG, PNG o WebP, máximo 5 MB."><input type="file" name="poster_file" accept="image/jpeg,image/png,image/webp,image/gif" /></Field>
         <Field label="…o dirección del cartel (https)"><input type="url" name="poster_url" defaultValue={event?.poster_url ?? ""} /></Field>
+        <Field label="Color del cartel" hint="El color principal del cartel. La ficha lo usa en el título, la oferta, el line-up y el botón. Si no lo eliges, se usa el naranja de You In.">
+          <div className="row tight">
+            <input type="color" name="accent_color" defaultValue={event?.accent_color ?? "#e55d0b"} style={{ width: 64, height: 44, padding: 2 }} />
+            <label className="check"><input type="checkbox" name="accent_none" defaultChecked={!event?.accent_color} /> Usar el naranja de You In</label>
+          </div>
+        </Field>
         <Field label="Descripción"><textarea name="description" defaultValue={event?.description ?? ""} /></Field>
         <Field label="Por qué ir (opcional)" hint="Una frase que anime a venir. Sale en la ficha y marca la fiesta como «Recomendada»."><textarea name="recommendation" defaultValue={event?.recommendation ?? ""} maxLength={400} /></Field>
         <Field label="Line-up" hint="Un artista por línea. Para separar por salas, escribe antes una línea que empiece por # con la sala y su horario. Ej.: # La Sala · 20:00 – 04:00"><textarea name="artists" defaultValue={event?.artists ?? ""} /></Field>
