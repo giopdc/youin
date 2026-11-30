@@ -5,6 +5,7 @@ export type OfferType = NonNullable<EventRow["offer_type"]>;
 export const OFFER_TYPES: { value: OfferType; label: string }[] = [
   { value: "lista", label: "Lista" },
   { value: "descuento", label: "Descuento" },
+  { value: "entradas", label: "Entradas a precio especial" },
   { value: "promocion", label: "Promoción" },
   { value: "otra", label: "Otra ventaja" },
 ];
@@ -12,6 +13,7 @@ export const OFFER_TYPES: { value: OfferType; label: string }[] = [
 const CTA: Record<OfferType, string> = {
   lista: "Apuntarme a la lista",
   descuento: "Conseguir el descuento",
+  entradas: "Comprar entradas",
   promocion: "Ver la promoción",
   otra: "Ver la oferta",
 };
@@ -64,13 +66,13 @@ export function offerOf(e: OfferFields): Offer | null {
     const type = e.offer_type ?? "otra";
     return {
       type,
-      label: OFFER_TYPES.find((t) => t.value === type)!.label,
+      label: OFFER_TYPES.find((t) => t.value === type)?.label ?? "Otra ventaja",
       text,
       conditions: e.offer_conditions?.trim() || null,
       // Una lista sin enlace propio (se pide en otra app o en puerta) no lleva botón:
       // «Apuntarme a la lista» no puede mandar a la venta de entradas.
       url: type === "lista" ? validUrl(e.offer_url) : ticketLink(e),
-      cta: CTA[type],
+      cta: CTA[type] ?? CTA.otra,
     };
   }
   return null;

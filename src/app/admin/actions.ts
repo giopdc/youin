@@ -65,7 +65,7 @@ function parseEvent(fd: FormData): Parsed {
   if (videos.some((v) => !/^https:\/\//i.test(v.src) || (v.poster && !/^https:\/\//i.test(v.poster)))) return { error: "Los vídeos y sus imágenes deben ser direcciones https." };
 
   const offerType = str(fd, "offer_type");
-  if (offerType && !["lista", "descuento", "promocion", "otra"].includes(offerType)) return { error: "Tipo de oferta no válido." };
+  if (offerType && !["lista", "descuento", "entradas", "promocion", "otra"].includes(offerType)) return { error: "Tipo de oferta no válido." };
   const offerText = str(fd, "offer_text");
   if (offerType && !offerText) return { error: "Escribe el texto de la oferta tal como quieres que se vea." };
   if (offerText.length > 120) return { error: "El texto de la oferta no puede pasar de 120 caracteres." };
