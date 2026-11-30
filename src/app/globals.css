@@ -1017,7 +1017,8 @@ header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
    a todo el ancho con logo, @ y nombre de cada colectivo, deslizándose en bucle.
    ========================================================================== */
 .cm { width: 100vw; margin: 0 0 36px calc(50% - 50vw); }
-.cm-bar { margin: 0; padding: 9px 16px; text-align: center; background: #000; color: var(--snow); font-size: .95rem; font-style: italic; font-weight: 300; }
+.cm-bar { margin: 0; padding: 0 16px 12px; text-align: center; background: transparent; color: var(--snow); font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: .01em; }
+@media (min-width: 760px) { .cm-bar { font-size: 1.2rem; } }
 .cm-viewport { overflow: hidden; background: var(--snow); }
 .cm-track { list-style: none; margin: 0; padding: 16px 0; display: flex; width: max-content; animation: cm-roll 45s linear infinite; }
 .cm-viewport:hover .cm-track, .cm-viewport:focus-within .cm-track { animation-play-state: paused; }
