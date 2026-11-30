@@ -37,6 +37,11 @@ export type EventRow = {
   offer_conditions_en?: string | null;
   access_conditions_en?: string | null;
   recommendation_en?: string | null;
+  menu_title?: string | null;
+  menu_text?: string | null;
+  menu_image_url?: string | null;
+  menu_title_en?: string | null;
+  menu_text_en?: string | null;
   offer_type: "lista" | "descuento" | "entradas" | "promocion" | "otra" | null;
   offer_text: string | null;
   offer_conditions: string | null;

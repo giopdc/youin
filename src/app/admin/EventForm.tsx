@@ -82,6 +82,16 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
         </Field>
       </fieldset>
 
+      <fieldset className="stack">
+        <legend>Después del evento (opcional)</legend>
+        <p className="small muted" style={{ margin: 0 }}>Un menú de cena o un plan para después. Sale en la ficha con su imagen.</p>
+        <Field label="Título" hint="Ej.: Cena después del tardeo · Menú Picaeta de la Terreta"><input type="text" name="menu_title" maxLength={120} defaultValue={event?.menu_title ?? ""} /></Field>
+        <Field label="Texto"><textarea name="menu_text" defaultValue={event?.menu_text ?? ""} /></Field>
+        <Field label="Imagen (https)"><input type="url" name="menu_image_url" defaultValue={event?.menu_image_url ?? ""} placeholder="https://" pattern="https://.+" /></Field>
+        <Field label="Título (EN)"><input type="text" name="menu_title_en" maxLength={120} defaultValue={event?.menu_title_en ?? ""} /></Field>
+        <Field label="Texto (EN)"><textarea name="menu_text_en" defaultValue={event?.menu_text_en ?? ""} /></Field>
+      </fieldset>
+
       <details className="stack">
         <summary>Textos en inglés (opcional)</summary>
         <p className="small muted" style={{ margin: 0 }}>Para la versión en inglés de la web. Si los dejas vacíos, se muestra el texto en español.</p>

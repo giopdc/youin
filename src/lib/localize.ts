@@ -12,5 +12,7 @@ export function localizeEvent<E extends Partial<EventRow>>(e: E, locale: Locale)
     offer_conditions: e.offer_conditions_en?.trim() || e.offer_conditions,
     access_conditions: e.access_conditions_en?.trim() || e.access_conditions,
     recommendation: e.recommendation_en?.trim() || e.recommendation,
+    menu_title: e.menu_title_en?.trim() || e.menu_title,
+    menu_text: e.menu_text_en?.trim() || e.menu_text,
   };
 }

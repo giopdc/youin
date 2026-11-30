@@ -87,6 +87,20 @@ export async function EventDetail({
 
         <div className="mobile-only"><Poster event={event} size="hero" fallbackLabel={t("poster.none", { title: event.title })} /></div>
 
+        {(event.menu_title || event.menu_text || event.menu_image_url) && (
+          <section className="card menu-block" aria-labelledby="h-menu">
+            <h2 id="h-menu" className="block-title">{event.menu_title ?? t("event.menuOpen")}</h2>
+            <div className="menu-body">
+              {event.menu_image_url && (
+                <a className="menu-img" href={event.menu_image_url} target="_blank" rel="noopener noreferrer" aria-label={t("event.menuOpen")}>
+                  <img src={event.menu_image_url} alt={event.menu_title ?? ""} loading="lazy" />
+                </a>
+              )}
+              {event.menu_text && <p className="pre menu-text">{event.menu_text}</p>}
+            </div>
+          </section>
+        )}
+
         {(access.length > 0 || event.description) && (
           <section className="card" aria-labelledby="antes">
             <h2 id="antes" className="block-title">{t("event.before")}</h2>
