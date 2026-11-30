@@ -84,7 +84,7 @@ Es la regla de la skill `you-in-diseno` (`.claude/skills/you-in-diseno/SKILL.md`
 - **Portada:** lema y frase de apoyo, la próxima fiesta con ventaja (cartel ligeramente inclinado, oferta, cuenta atrás, botones naranja y verde) y, debajo, el calendario.
 - **Calendario:** lunes a domingo, hora de Madrid. Día con oferta en naranja con las ondas del logo; día elegido en blanco nieve; hoy con aro naranja.
 - **Listado tipo flyer:** una línea por fiesta (fecha grande, nombre, sala y colectivo, oferta en naranja). Se abre al tocarla con cartel, line-up y botones. Filtros «Todas», «Con oferta», «Este finde».
-- **Colectivos house de Valencia:** cinta de logos redondos que gira despacio (se para al pasar el ratón; quieta con «reducir movimiento»), cada uno con su Instagram debajo. Datos en `src/config/collectives.ts`, logos en `public/collectives/`. Título neutro: no se presentan como socios de You In.
+- **Franja de colectivos:** lo primero de la portada, encima del lema. Solo logos redondos que se deslizan en bucle, sin texto debajo; cada uno abre su Instagram. Se para al pasar el ratón y queda quieta con «reducir movimiento». Datos en `src/config/collectives.ts`, logos en `public/collectives/`. No se presentan como socios de You In.
 - **Para colectivos:** qué recibe su fiesta, el trato (gratis a cambio de una ventaja), tres pasos y la solicitud.
 - **Ficha:** nombre, colectivo debajo, datos en píldoras, bloque de oferta con un botón naranja, line-up por salas, «Tu plan», «Antes de ir» y el grupo.
 - **Botones en píldora** que se hunden al pulsarlos (`scale(.97)`).

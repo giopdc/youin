@@ -18,10 +18,10 @@ import { useI18n } from "@/i18n/client";
 // oferta y, debajo, el listado. Sin día elegido, el listado son los próximos eventos;
 // al elegir un día, las fiestas de esa noche.
 
-type Props = { events: EventRow[]; today: string; initialDay?: string | null; saved?: string[]; children?: React.ReactNode; scene?: React.ReactNode };
+type Props = { events: EventRow[]; today: string; initialDay?: string | null; saved?: string[]; children?: React.ReactNode };
 
 // children: lo que va entre la fiesta destacada y el listado (el acceso al grupo de WhatsApp).
-export function EventCalendar({ events, today, initialDay = null, saved = [], children, scene }: Props) {
+export function EventCalendar({ events, today, initialDay = null, saved = [], children }: Props) {
   // Sin día elegido, el calendario abre en el mes actual si tiene fiestas por delante;
   // si no, en el mes de la próxima fiesta (nunca una cuadrícula vacía).
   const [month, setMonth] = useState<YearMonth>(() => {
@@ -234,8 +234,6 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
       {spotlight && spotOffer?.url && (
         <StickyOffer title={shortTitle(spotlight.title)} offer={spotOffer.text} cta={spotOffer.cta} url={spotOffer.url} watch=".hero .spot-actions" end=".collab-cta" />
       )}
-
-      {scene}
 
       <aside className="collab-cta" aria-label={t("home.collabAria")}>
         <p><b>{t("home.collabTitle")}</b> {t("home.collabText")}</p>

@@ -29,7 +29,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
       <Intro />
       <Flash msg={sp.msg} err={sp.err} />
-      <EventCalendar events={events} today={todayKey()} initialDay={isDateKey(sp.dia) ? sp.dia : null} saved={saved} scene={<CollectiveMarquee />}>
+      <CollectiveMarquee />
+      <EventCalendar events={events} today={todayKey()} initialDay={isDateKey(sp.dia) ? sp.dia : null} saved={saved}>
         <WhatsAppJoin />
       </EventCalendar>
     </div>
