@@ -44,7 +44,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Link>
             <nav aria-label={t("nav.main")}>
               <Link href="/" className="nav-home">{t("nav.events")}</Link>
-              <Link href="/colectivos" className="nav-home">{t("nav.collective")}</Link>
               {user ? (
                 <>
                   <Link href="/perfil">{t("nav.plans")}</Link>

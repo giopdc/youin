@@ -37,6 +37,8 @@ const es = {
   "home.title": "Estás en casa.",
   "home.sub": "Las fiestas house de Valencia en un solo calendario. Algunas, con lista o descuento.",
   "home.scene": "Estos colectivos ya son parte de la familia.",
+  "home.joinAsk": "¿Organizas fiestas house y quieres formar parte de la familia?",
+  "home.joinCta": "Escríbenos",
   "home.startsIn": "Empieza en",
   "home.tonight": "Esta noche",
   "home.tomorrow": "Mañana",
@@ -180,7 +182,7 @@ const es = {
 
   // Colectivos
   "collab.metaDesc": "Publica tu fiesta house en You In: aparecer es gratis y a cambio ofreces una lista o un descuento para la comunidad.",
-  "collab.title": "¿Eres un colectivo?",
+  "collab.title": "Forma parte de la familia",
   "collab.lead": "Publica tu fiesta en You In. Tú pones una ventaja para la comunidad y nosotros se la hacemos llegar.",
   "collab.getsTitle": "Qué recibe tu fiesta",
   "collab.gets1": "Un sitio en el calendario y en el listado, con tu cartel y tu line-up.",
@@ -326,6 +328,8 @@ const en: Record<MessageKey, string> = {
   "home.title": "You're home.",
   "home.sub": "Valencia's house parties in one calendar. Some with a guest list or a discount.",
   "home.scene": "These collectives are already part of the family.",
+  "home.joinAsk": "Do you throw house parties and want to join the family?",
+  "home.joinCta": "Get in touch",
   "home.startsIn": "Starts in",
   "home.tonight": "Tonight",
   "home.tomorrow": "Tomorrow",
@@ -461,7 +465,7 @@ const en: Record<MessageKey, string> = {
   "404.cta": "See upcoming events",
 
   "collab.metaDesc": "Post your house event on You In: it's free, and in exchange you offer a guest list or a discount to the community.",
-  "collab.title": "Are you a collective?",
+  "collab.title": "Join the family",
   "collab.lead": "Post your event on You In. You offer a perk for the community and we get it to them.",
   "collab.getsTitle": "What your event gets",
   "collab.gets1": "A spot in the calendar and the listings, with your poster and line-up.",

@@ -1,4 +1,5 @@
 import { COLLECTIVES, type Collective } from "@/config/collectives";
+import Link from "next/link";
 import { getI18n } from "@/i18n/server";
 
 // Franja de colaboradores, arriba de la portada: banda clara a todo el ancho que se desliza en bucle.
@@ -30,6 +31,7 @@ export async function CollectiveMarquee() {
           {[0, 1, 2, 3].map((n) => COLLECTIVES.map((c) => <Item key={`${c.slug}-${n}`} c={c} hidden={n > 0} />))}
         </ul>
       </div>
+      <p className="cm-ask">{t("home.joinAsk")} <Link href="/colectivos#solicitud">{t("home.joinCta")}</Link></p>
     </section>
   );
 }

@@ -1042,3 +1042,8 @@ body { overflow-x: clip; }
 .notice { font-family: inherit; font-size: inherit; font-weight: 400; color: var(--night); }
 .notice.ok { background: var(--orange); border-color: var(--orange); color: var(--night); }
 .notice.ok a { color: var(--night); text-decoration: underline; }
+
+/* Pregunta pequeña bajo la franja de colaboradores: lleva al formulario de colectivos. */
+.cm-ask { margin: 10px 0 0; padding: 0 16px; text-align: center; font-size: .9rem; color: var(--lavender); }
+.cm-ask a { color: var(--orange-hi); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#solicitud { scroll-margin-top: 16px; }

@@ -38,7 +38,7 @@ export default async function Collectives() {
         </ol>
       </section>
 
-      <section aria-labelledby="c-form" className="collab-formwrap">
+      <section id="solicitud" aria-labelledby="c-form" className="collab-formwrap">
         <h2 id="c-form" className="collab-h">{t("collab.formTitle")}</h2>
         <CollectiveForm />
       </section>
