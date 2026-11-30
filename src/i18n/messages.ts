@@ -75,6 +75,7 @@ const es = {
   // Grupo de WhatsApp
   "group.join": "Unirme al grupo de WhatsApp",
   "group.title": "Esto lo hacemos entre todos",
+  "group.text": "Esta comunidad también es tuya. Cada vez que compartes la web o el grupo, la haces un poco más grande. Y cuanto más grande sea, más colectivos querrán sumarse y ayudarnos con listas, descuentos y ofertas.",
   "group.loopAria": "Cómo crece la comunidad",
   "group.loop1": "Invitas a tu gente",
   "group.loop2": "La comunidad crece",
@@ -362,6 +363,7 @@ const en: Record<MessageKey, string> = {
 
   "group.join": "Join the WhatsApp group",
   "group.title": "We build this together",
+  "group.text": "This community is yours too. Every time you share the site or the group, you make it a little bigger. And the bigger it gets, the more collectives will want to join and help us with guest lists, discounts and offers.",
   "group.loopAria": "How the community grows",
   "group.loop1": "You invite your people",
   "group.loop2": "The community grows",
