@@ -85,7 +85,7 @@ function parseEvent(fd: FormData): Parsed {
       ends_at,
       venue: opt(fd, "venue"),
       address: opt(fd, "address"),
-      accent_color: on(fd, "accent_none") ? null : (/^#[0-9a-fA-F]{6}$/.test(str(fd, "accent_color")) ? str(fd, "accent_color").toLowerCase() : null),
+      accent_color: /^#[0-9a-fA-F]{6}$/.test(str(fd, "accent_color")) ? str(fd, "accent_color").toLowerCase() : null,
       maps_url: (() => { const m = str(fd, "maps_url"); return m && /^https:\/\/\S+$/i.test(m) && m.length <= 500 ? m : null; })(),
       city: opt(fd, "city"),
       poster_url: on(fd, "remove_poster") ? null : posterRaw || null,
