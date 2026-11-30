@@ -967,3 +967,6 @@ html.intro-hold .hero .spot-actions, html.intro-hold .hero .spot-note, html.intr
 .rsvp { scroll-margin-top: 16px; }
 .rsvp-form select { width: 100%; }
 .rsvp-form .btn.invite { color: var(--night); justify-self: start; }
+/* Cómo llegar (Google Maps) */
+.maps-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 10px; }
+.maps-link svg { flex: none; color: var(--orange-hi); }

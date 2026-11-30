@@ -85,6 +85,7 @@ function parseEvent(fd: FormData): Parsed {
       ends_at,
       venue: opt(fd, "venue"),
       address: opt(fd, "address"),
+      maps_url: (() => { const m = str(fd, "maps_url"); return m && /^https:\/\/\S+$/i.test(m) && m.length <= 500 ? m : null; })(),
       city: opt(fd, "city"),
       poster_url: on(fd, "remove_poster") ? null : posterRaw || null,
       description: opt(fd, "description"),

@@ -35,6 +35,9 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
           <Field label="Ciudad"><input type="text" name="city" defaultValue={event?.city ?? "Valencia"} /></Field>
         </div>
         <Field label="Dirección"><input type="text" name="address" defaultValue={event?.address ?? ""} /></Field>
+        <Field label="Enlace de Google Maps (opcional)" hint="Pega el enlace de «Compartir» de Google Maps si quieres el punto exacto. Si lo dejas vacío, «Cómo llegar» busca la sala, la dirección y la ciudad.">
+          <input type="url" name="maps_url" defaultValue={event?.maps_url ?? ""} placeholder="https://maps.app.goo.gl/…" pattern="https://.+" />
+        </Field>
       </fieldset>
 
       <fieldset className="stack">

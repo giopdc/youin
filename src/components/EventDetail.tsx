@@ -3,6 +3,7 @@ import { formatEventDate } from "@/lib/time";
 import { lineupByStage } from "@/lib/event-text";
 import { offerOf, ticketerName, linkTarget } from "@/lib/offer";
 import { siteUrl } from "@/config/site";
+import { mapsLink } from "@/lib/maps";
 import { HypeVideos } from "./HypeVideos";
 import { Poster } from "./Poster";
 
@@ -14,6 +15,7 @@ export function EventDetail({
   const stages = lineupByStage(event);
   const access = (event.access_conditions ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
   const offer = offerOf(event);
+  const maps = mapsLink(event);
   return (
     <article className="ficha">
       <div className="ficha-media desktop-only"><Poster event={event} size="hero" /></div>
@@ -27,6 +29,12 @@ export function EventDetail({
             {event.min_age != null && <span>+{event.min_age}</span>}
           </div>
           {event.address && <p className="muted small" style={{ margin: 0 }}>{[event.address, event.city].filter(Boolean).join(", ")}</p>}
+          {maps && (
+            <a className="btn ghost sm maps-link" href={maps} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+              Cómo llegar
+            </a>
+          )}
         </header>
 
         {offer && (

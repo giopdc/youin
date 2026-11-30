@@ -30,6 +30,7 @@ export type EventRow = {
   videos: { src: string; poster?: string | null }[];
   recommendation: string | null;
   rsvp_enabled?: boolean;
+  maps_url?: string | null;
   offer_type: "lista" | "descuento" | "entradas" | "promocion" | "otra" | null;
   offer_text: string | null;
   offer_conditions: string | null;

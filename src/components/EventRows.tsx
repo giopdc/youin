@@ -6,6 +6,7 @@ import { dateBadge, formatEventDate } from "@/lib/time";
 import { withArtists } from "@/lib/event-text";
 import { offerOf, linkTarget } from "@/lib/offer";
 import { siteUrl } from "@/config/site";
+import { mapsLink } from "@/lib/maps";
 import { soonLabel } from "@/lib/calendar";
 import { Poster } from "./Poster";
 
@@ -62,6 +63,7 @@ export function EventRows({ events, saved, today }: { events: EventRow[]; saved:
                   <div className="ev-actions">
                     {offer?.url && <a className="btn invite" href={offer.url} {...linkTarget(offer.url, siteUrl())}>{offer.cta}</a>}
                     <Link className="btn ghost" href={`/eventos/${e.slug}`}>Ver la fiesta</Link>
+                    {mapsLink(e) && <a className="btn ghost maps-link" href={mapsLink(e)!} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Cómo llegar</a>}
                   </div>
                 </div>
                 </div>
