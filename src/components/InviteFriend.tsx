@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import { logInvite } from "@/app/eventos/[slug]/actions";
+import { useI18n } from "@/i18n/client";
 
 // Invitar a un amigo comparte la FICHA pública. No es el enlace de promotor (ese cuenta ventas).
 export function InviteFriend({
@@ -8,6 +9,7 @@ export function InviteFriend({
 }: {
   url: string; title: string; defaultText: string; presets?: string[]; compact?: boolean; eventId?: string; loggedIn?: boolean; sent?: number;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(!compact);
   const [text, setText] = useState(defaultText);
   const [count, setCount] = useState(sent);
@@ -24,9 +26,9 @@ export function InviteFriend({
     try {
       await navigator.share({ title, text: text.trim(), url });
       track("share");
-      setStatus("¡Enviado! Ahora solo falta que diga que sí.");
+      setStatus(t("invite.sent"));
     } catch (e) {
-      if ((e as Error)?.name !== "AbortError") setStatus("No se ha podido abrir el menú. Copia el enlace y pégalo donde quieras.");
+      if ((e as Error)?.name !== "AbortError") setStatus(t("invite.shareError"));
     }
   }
   async function copy() {
@@ -41,13 +43,13 @@ export function InviteFriend({
       ta.remove();
     }
     track("copy");
-    setStatus("Mensaje y enlace copiados. Pégalos en tu chat.");
+    setStatus(t("invite.copied"));
   }
 
   if (!open) {
     return (
       <button type="button" className="btn invite block" onClick={() => setOpen(true)} aria-expanded={false} aria-controls={id}>
-        ¿Te vienes? Invita a alguien
+        {t("invite.title")}
       </button>
     );
   }
@@ -56,8 +58,8 @@ export function InviteFriend({
     <div className="invite-box stack" id={id}>
       {presets.length > 0 && (
         <div>
-          <span className="lbl">Elige un mensaje</span>
-          <div className="chips" role="group" aria-label="Mensajes rápidos">
+          <span className="lbl">{t("invite.choose")}</span>
+          <div className="chips" role="group" aria-label={t("invite.quick")}>
             {presets.map((p) => (
               <button key={p} type="button" className={`chip${p === text ? " on" : ""}`} aria-pressed={p === text} onClick={() => setText(p)}>{p}</button>
             ))}
@@ -65,20 +67,20 @@ export function InviteFriend({
         </div>
       )}
       <label>
-        <span className="lbl">…o escríbelo a tu manera</span>
+        <span className="lbl">{t("invite.custom")}</span>
         <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={500} />
       </label>
-      <div className="small muted">Se enviará con el enlace a la ficha: <span className="nowrap">{url.replace(/^https?:\/\//, "")}</span></div>
+      <div className="small muted">{t("invite.withLink")} <span className="nowrap">{url.replace(/^https?:\/\//, "")}</span></div>
       <div className="row">
         <a className="btn invite" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp")}>
-          Enviar por WhatsApp
+          {t("invite.whatsapp")}
         </a>
-        {canShare && <button type="button" className="btn" onClick={nativeShare}>Más opciones</button>}
-        <button type="button" className="btn" onClick={copy}>Copiar</button>
+        {canShare && <button type="button" className="btn" onClick={nativeShare}>{t("invite.more")}</button>}
+        <button type="button" className="btn" onClick={copy}>{t("invite.copy")}</button>
       </div>
-      {count > 0 && <p className="invite-count" aria-live="polite">Has invitado {count} {count === 1 ? "vez" : "veces"}. ¡Cuantos más, mejor!</p>}
+      {count > 0 && <p className="invite-count" aria-live="polite">{count === 1 ? t("invite.count1") : t("invite.countN", { n: count })}</p>}
       <p className="small muted" aria-live="polite" style={{ margin: 0 }}>
-        {status ?? `Invitar a alguien no cuenta ventas: solo le mandas el plan.${loggedIn ? " Guardamos tu mensaje para saber cuántas invitaciones se mandan." : ""}`}
+        {status ?? `${t("invite.note")}${loggedIn ? t("invite.noteLogged") : ""}`}
       </p>
     </div>
   );

@@ -2,19 +2,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { savePlanAfterSignup } from "@/app/eventos/[slug]/actions";
+import { useI18n } from "@/i18n/client";
 
 // Al volver del registro con ?plan=guardar, guarda el plan una sola vez.
 export function AutoSavePlan({ slug }: { slug: string }) {
+  const { t } = useI18n();
   const router = useRouter();
   const done = useRef(false);
-  const [state, setState] = useState("Guardando tu plan…");
+  const [state, setState] = useState(t("event.savingPlan"));
   useEffect(() => {
     if (done.current) return;
     done.current = true;
     savePlanAfterSignup(slug).then((r) => {
-      setState(r.ok ? "¡Plan guardado!" : r.error ?? "No se ha podido guardar el plan.");
-      router.replace(`/eventos/${slug}${r.ok ? `?msg=${encodeURIComponent("¡Plan guardado! Lo tienes en «Mis planes».")}` : ""}#plan`);
+      setState(r.ok ? t("event.planSavedShort") : r.error ?? t("event.planError"));
+      router.replace(`/eventos/${slug}${r.ok ? `?msg=${encodeURIComponent(t("event.planSaved"))}` : ""}#plan`);
     });
-  }, [slug, router]);
+  }, [slug, router, t]);
   return <div className="notice ok" role="status">{state}</div>;
 }

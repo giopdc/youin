@@ -983,3 +983,8 @@ html.intro-hold .hero .spot-actions, html.intro-hold .hero .spot-note, html.intr
 .ev-accent .rsvp .btn.invite { background: var(--ev); border-color: var(--ev); color: var(--ev-on); }
 .ev-accent .rsvp .style-chip input:checked + span { background: var(--ev); border-color: var(--ev); color: var(--ev-on); }
 .ev-accent .maps-link:hover { border-color: var(--ev); color: var(--ev); }
+/* ES / EN */
+header.site nav .lang-switch { min-width: 44px; justify-content: center; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; font-size: .8rem; letter-spacing: .06em; padding: 0 10px; }
+header.site nav .lang-switch:hover { border-color: var(--orange-hi); color: var(--orange-hi); background: transparent; }
+@media (max-width: 560px) { header.site nav .lang-switch { min-height: 36px; } }
+header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }

@@ -1,5 +1,7 @@
 import { normalizePhone } from "./profile";
 import { madridParts } from "./time";
+import { translator } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locale";
 
 // Inscripción a eventos gratuitos: hora de llegada, cena posterior y personas.
 
@@ -21,18 +23,19 @@ export function arrivalSlots(startsAt: string | null, endsAt: string | null): st
 
 export type RsvpInput = { full_name: string; email: string; phone: string; arrival_time: string; dinner: "si" | "no" | "quiza"; party_size: number };
 
-export function parseRsvp(get: (k: string) => string, slots: string[]): { data?: RsvpInput; error?: string } {
+export function parseRsvp(get: (k: string) => string, slots: string[], locale: Locale = "es"): { data?: RsvpInput; error?: string } {
+  const t = translator(locale);
   const full_name = get("full_name").trim();
   const email = get("email").trim().toLowerCase();
-  if (!full_name || full_name.length > 120) return { error: "Escribe tu nombre completo." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return { error: "Revisa el correo: no parece válido." };
+  if (!full_name || full_name.length > 120) return { error: t("rsvp.errName") };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return { error: t("common.emailInvalid") };
   const phone = normalizePhone(get("phone"));
-  if (!phone) return { error: "Revisa el móvil: escribe tu número con prefijo si no es español (por ejemplo, +39 333 123 4567)." };
+  if (!phone) return { error: t("common.mobileInvalid") };
   const arrival_time = get("arrival_time");
-  if (!slots.includes(arrival_time)) return { error: "Elige a qué hora tienes pensado llegar." };
+  if (!slots.includes(arrival_time)) return { error: t("rsvp.errTime") };
   const dinner = get("dinner") as RsvpInput["dinner"];
-  if (!DINNER.some((d) => d.value === dinner)) return { error: "Dinos si te interesa la cena." };
+  if (!DINNER.some((d) => d.value === dinner)) return { error: t("rsvp.errDinner") };
   const party_size = Number(get("party_size"));
-  if (!Number.isInteger(party_size) || party_size < 1 || party_size > 10) return { error: "Indica cuántas personas venís (de 1 a 10)." };
+  if (!Number.isInteger(party_size) || party_size < 1 || party_size > 10) return { error: t("rsvp.errPeople") };
   return { data: { full_name, email, phone, arrival_time, dinner, party_size } };
 }

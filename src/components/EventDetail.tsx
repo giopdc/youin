@@ -6,19 +6,21 @@ import { siteUrl } from "@/config/site";
 import { mapsLink } from "@/lib/maps";
 import { HypeVideos } from "./HypeVideos";
 import { Poster } from "./Poster";
+import { getI18n } from "@/i18n/server";
 
 // Ficha, en este orden: cabecera, lista, programa de promotores, line-up por salas, tu plan y lo práctico.
-export function EventDetail({
+export async function EventDetail({
   event, top, program, actions, extra,
 }: { event: EventRow; top?: React.ReactNode; program?: React.ReactNode; actions?: React.ReactNode; extra?: React.ReactNode }) {
-  const date = formatEventDate(event.starts_at, event.ends_at);
+  const { locale, t } = await getI18n();
+  const date = formatEventDate(event.starts_at, event.ends_at, undefined, locale);
   const stages = lineupByStage(event);
   const access = (event.access_conditions ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
-  const offer = offerOf(event);
+  const offer = offerOf(event, locale);
   const maps = mapsLink(event);
   return (
     <article className="ficha">
-      <div className="ficha-media desktop-only"><Poster event={event} size="hero" /></div>
+      <div className="ficha-media desktop-only"><Poster event={event} size="hero" fallbackLabel={t("poster.none", { title: event.title })} /></div>
       <div className="ficha-body">
         <header className="ficha-head">
           <h1>{event.title}</h1>
@@ -32,7 +34,7 @@ export function EventDetail({
           {maps && (
             <a className="btn ghost sm maps-link" href={maps} target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-              Cómo llegar
+              {t("common.directions")}
             </a>
           )}
         </header>
@@ -44,7 +46,7 @@ export function EventDetail({
             {offer.url && (
               <>
                 <a className="btn primary block big" href={offer.url} {...linkTarget(offer.url, siteUrl())}>{offer.cta}</a>
-                {!offer.url.startsWith(siteUrl()) && <p className="offer-where">Te llevamos a {ticketerName(offer.url)} para completarlo.</p>}
+                {!offer.url.startsWith(siteUrl()) && <p className="offer-where">{t("event.where", { site: ticketerName(offer.url, locale) })}</p>}
               </>
             )}
           </section>
@@ -57,7 +59,7 @@ export function EventDetail({
 
         {stages.length > 0 && (
           <section aria-labelledby="lineup" className="lineup-block">
-            <h2 id="lineup" className="block-title">Line-up</h2>
+            <h2 id="lineup" className="block-title">{t("event.lineup")}</h2>
             <div className={`stages${stages.length > 1 ? " two" : ""}`}>
               {stages.map((s, i) => (
                 <div className="stage" key={i}>
@@ -75,19 +77,19 @@ export function EventDetail({
         )}
 
         {event.recommendation && (
-          <aside className="gio-note" aria-label="Por qué ir">
-            <h2 className="block-title">Por qué ir</h2>
+          <aside className="gio-note" aria-label={t("event.why")}>
+            <h2 className="block-title">{t("event.why")}</h2>
             <p className="pre">{event.recommendation}</p>
           </aside>
         )}
 
         {actions}
 
-        <div className="mobile-only"><Poster event={event} size="hero" /></div>
+        <div className="mobile-only"><Poster event={event} size="hero" fallbackLabel={t("poster.none", { title: event.title })} /></div>
 
         {(access.length > 0 || event.description) && (
           <section className="card" aria-labelledby="antes">
-            <h2 id="antes" className="block-title">Antes de ir</h2>
+            <h2 id="antes" className="block-title">{t("event.before")}</h2>
             {access.length > 0 && <ul className="checks">{access.map((a) => <li key={a}>{a}</li>)}</ul>}
             {event.description && <p className="pre small muted" style={{ margin: access.length ? "10px 0 0" : 0 }}>{event.description}</p>}
           </section>

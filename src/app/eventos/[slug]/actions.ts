@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { getI18n } from "@/i18n/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { joinList } from "@/lib/list";
@@ -15,7 +16,7 @@ async function eventBySlug(slug: string, intent?: string) {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect(back(slug, intent));
   const { data: event } = await supabase.from("events").select("id, slug").eq("slug", slug).maybeSingle();
-  if (!event) redirect("/?err=" + encodeURIComponent("Esta fiesta no está disponible."));
+  if (!event) redirect("/?err=" + encodeURIComponent((await getI18n()).t("common.eventUnavailable")));
   return { supabase, event };
 }
 
@@ -25,7 +26,7 @@ export async function savePlan(formData: FormData) {
   const { error } = await supabase.rpc("save_plan", { p_event: event.id });
   if (error) redirect(`/eventos/${slug}?err=${encodeURIComponent(error.message)}`);
   revalidatePath(`/eventos/${slug}`);
-  redirect(`/eventos/${slug}?msg=${encodeURIComponent("¡Plan guardado! Lo tienes en «Mis planes».")}#plan`);
+  redirect(`/eventos/${slug}?msg=${encodeURIComponent((await getI18n()).t("event.planSaved"))}#plan`);
 }
 
 /** Se llama al volver del registro con ?plan=guardar. Es idempotente. */
@@ -34,7 +35,7 @@ export async function savePlanAfterSignup(slug: string): Promise<{ ok: boolean; 
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return { ok: false };
   const { data: event } = await supabase.from("events").select("id").eq("slug", slug).maybeSingle();
-  if (!event) return { ok: false, error: "Esta fiesta no está disponible." };
+  if (!event) return { ok: false, error: (await getI18n()).t("common.eventUnavailable") };
   const { error } = await supabase.rpc("save_plan", { p_event: event.id });
   return error ? { ok: false, error: error.message } : { ok: true };
 }

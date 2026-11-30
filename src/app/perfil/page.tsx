@@ -1,3 +1,5 @@
+import { getI18n } from "@/i18n/server";
+import type { T } from "@/i18n/messages";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { CopyShare } from "@/components/CopyShare";
@@ -12,12 +14,16 @@ import type { Delivery, EventRow, GuestlistRow, ParticipationSummary, SavedPlan 
 import { removePlan, setTicket, updateName } from "./actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Mis planes" };
+export async function generateMetadata() {
+  const { t } = await getI18n();
+  return { title: t("plans.title") };
+}
 
 type Group = { event: EventRow; plan?: SavedPlan; request?: GuestlistRow; part?: ParticipationSummary; deliveries: Delivery[] };
 
 export default async function Perfil({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const sp = await searchParams;
+  const { t } = await getI18n();
   const { supabase, user, profile } = await requireUser("/perfil");
   const [{ data: reqs }, { data: parts }, { data: pls }] = await Promise.all([
     supabase.from("guestlist_requests").select("*").eq("user_id", user.id),
@@ -51,8 +57,8 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<R
   return (
     <div className="wrap">
       <Flash msg={sp.msg} err={sp.err} />
-      <h1>Mis planes</h1>
-      <p className="muted">Hola, {profile?.full_name}. Aquí tienes tus fiestas, tus solicitudes y tus invitaciones.</p>
+      <h1>{t("plans.title")}</h1>
+      <p className="muted">{t("plans.hello", { name: profile?.full_name ?? "" })}</p>
 
       {participations.length > 0 && (() => {
         const tickets = participations.reduce((n, x) => n + x.confirmed_tickets, 0);
@@ -70,26 +76,26 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<R
 
       {groups.length === 0 && (
         <div className="card empty">
-          <p className="big">Aún no tienes planes</p>
-          <p className="muted">Busca una fiesta que te apetezca y pulsa «Guardar plan». Aparecerá aquí.</p>
-          <Link className="btn primary" href="/">Ver fiestas</Link>
+          <p className="big">{t("plans.emptyTitle")}</p>
+          <p className="muted">{t("plans.emptyText")}</p>
+          <Link className="btn primary" href="/">{t("plans.emptyCta")}</Link>
         </div>
       )}
       {upcoming.map((g) => <EventGroup key={g.event.id} g={g} />)}
       {past.length > 0 && (
         <>
-          <h2 style={{ marginTop: 24 }}>Fiestas pasadas</h2>
+          <h2 style={{ marginTop: 24 }}>{t("plans.past")}</h2>
           {past.map((g) => <EventGroup key={g.event.id} g={g} />)}
         </>
       )}
 
       <details className="card" style={{ marginTop: 24 }}>
-        <summary>Editar mi nombre</summary>
+        <summary>{t("plans.editName")}</summary>
         <form action={updateName} className="stack" style={{ marginTop: 8 }}>
-          <label><span className="lbl">Nombre</span>
+          <label><span className="lbl">{t("plans.name")}</span>
             <input type="text" name="name" defaultValue={profile?.full_name} required maxLength={120} />
           </label>
-          <SubmitButton className="btn">Guardar nombre</SubmitButton>
+          <SubmitButton className="btn">{t("plans.saveName")}</SubmitButton>
         </form>
       </details>
     </div>
@@ -100,25 +106,26 @@ function byDate(a: Group, b: Group) {
   return (a.event.starts_at ?? "").localeCompare(b.event.starts_at ?? "");
 }
 
-function nextStep(g: Group): string {
-  if (hasEnded(g.event)) return "Fiesta terminada";
+function nextStep(g: Group, t: T): string {
+  if (hasEnded(g.event)) return t("plans.ended");
   const p = g.part;
   if (p && p.pending_invitations > 0) return "Recoge tu invitación: sigue las instrucciones de entrega";
-  if (g.plan?.has_ticket === null || (g.plan && g.plan.has_ticket === undefined)) return "Cuéntanos: ¿tienes ya entrada?";
-  if (g.plan?.has_ticket === false && g.event.ticket_url) return "Consigue tu entrada antes de que suba de precio";
-  if (g.request?.status === "pending") return "Espera la confirmación de la lista";
+  if (g.plan?.has_ticket === null || (g.plan && g.plan.has_ticket === undefined)) return t("plans.next.ticket");
+  if (g.plan?.has_ticket === false && g.event.ticket_url) return t("plans.next.buy");
+  if (g.request?.status === "pending") return t("plans.next.listPending");
   if (p?.status === "pending") return "Espera tu enlace de promotor: aparecerá aquí";
   if (p?.status === "active") return "Comparte tu enlace de promotor para sumar entradas";
-  if (g.request?.status === "confirmed") return "Estás en la lista. Invita a alguien y nos vemos en la pista";
-  if (g.plan?.has_ticket) return "¡Tienes entrada! ¿Le preguntas a alguien si se viene?";
+  if (g.request?.status === "confirmed") return t("plans.next.listOk");
+  if (g.plan?.has_ticket) return t("plans.next.hasTicket");
   if (p?.status === "inactive") return "Tu enlace de promotor está desactivado";
-  return "Mira la ficha y decide";
+  return t("plans.next.default");
 }
 
-function EventGroup({ g }: { g: Group }) {
+async function EventGroup({ g }: { g: Group }) {
+  const { locale, t } = await getI18n();
   const { event, request, part, plan } = g;
   const ended = hasEnded(event);
-  const date = formatEventDate(event.starts_at, event.ends_at);
+  const date = formatEventDate(event.starts_at, event.ends_at, undefined, locale);
   const url = `${siteUrl()}/eventos/${event.slug}`;
   const hidden = (
     <>
@@ -131,32 +138,32 @@ function EventGroup({ g }: { g: Group }) {
       <h2><Link href={`/eventos/${event.slug}`}>{event.title}</Link></h2>
       {date && <p className="small when">{date}</p>}
       <p className="small muted">{placeLine(event)}</p>
-      <p className="next-step">{nextStep(g)}</p>
+      <p className="next-step">{nextStep(g, t)}</p>
 
       {plan && !ended && (
         <div className="action stack">
-          <h3>Tu plan</h3>
+          <h3>{t("plans.yourPlan")}</h3>
           {plan.has_ticket === null ? (
             <form action={setTicket} className="stack">
               {hidden}
-              <p style={{ margin: 0, fontWeight: 700 }}>¿Tienes ya entrada?</p>
+              <p style={{ margin: 0, fontWeight: 700 }}>{t("plans.haveTicket")}</p>
               <div className="row">
-                <SubmitButton className="btn primary" name="has_ticket" value="true">Sí, ya la tengo</SubmitButton>
-                <SubmitButton className="btn" name="has_ticket" value="false">Todavía no</SubmitButton>
+                <SubmitButton className="btn primary" name="has_ticket" value="true">{t("plans.yes")}</SubmitButton>
+                <SubmitButton className="btn" name="has_ticket" value="false">{t("plans.notYet")}</SubmitButton>
               </div>
             </form>
           ) : plan.has_ticket ? (
             <form action={setTicket} className="row">
               {hidden}
-              <span className="status ok">Tienes entrada. ¡Nos vemos en la pista!</span>
-              <SubmitButton className="btn sm" name="has_ticket" value="reset">Cambiar</SubmitButton>
+              <span className="status ok">{t("plans.gotTicket")}</span>
+              <SubmitButton className="btn sm" name="has_ticket" value="reset">{t("plans.change")}</SubmitButton>
             </form>
           ) : (
             <form action={setTicket} className="row">
               {hidden}
-              <span className="status warn">Aún sin entrada</span>
-              {event.ticket_url && <a className="btn sm sun" href={event.ticket_url} target="_blank" rel="noopener noreferrer">Comprar entrada</a>}
-              <SubmitButton className="btn sm" name="has_ticket" value="true">Ya la tengo</SubmitButton>
+              <span className="status warn">{t("plans.noTicket")}</span>
+              {event.ticket_url && <a className="btn sm sun" href={event.ticket_url} target="_blank" rel="noopener noreferrer">{t("plans.buy")}</a>}
+              <SubmitButton className="btn sm" name="has_ticket" value="true">{t("plans.iHaveIt")}</SubmitButton>
             </form>
           )}
           <InviteFriend url={url} title={event.title} defaultText={inviteText(event)} presets={invitePresets(event)} compact eventId={event.id} loggedIn />
@@ -165,12 +172,12 @@ function EventGroup({ g }: { g: Group }) {
 
       {request && (
         <div className="action">
-          <h3>Lista</h3>
-          {request.status === "pending" && <span className="status warn">Solicitud recibida</span>}
-          {request.status === "confirmed" && <span className="status ok">Estás en la lista{event.guestlist_perk ? ` · ${event.guestlist_perk.toLowerCase()}` : ""}</span>}
-          {request.status === "rejected" && <span className="status danger">Solicitud no aceptada</span>}
+          <h3>{t("plans.list")}</h3>
+          {request.status === "pending" && <span className="status warn">{t("plans.listPending")}</span>}
+          {request.status === "confirmed" && <span className="status ok">{t("plans.listOk")}{event.guestlist_perk ? ` · ${event.guestlist_perk.toLowerCase()}` : ""}</span>}
+          {request.status === "rejected" && <span className="status danger">{t("plans.listRejected")}</span>}
           {event.guestlist_conditions && <p className="small pre muted" style={{ marginTop: 8 }}>{event.guestlist_conditions}</p>}
-          {!ended && event.starts_at && <p style={{ marginTop: 8, marginBottom: 0 }}><a className="btn sm" href={`/eventos/${event.slug}/calendario`}>Añadir al calendario</a></p>}
+          {!ended && event.starts_at && <p style={{ marginTop: 8, marginBottom: 0 }}><a className="btn sm" href={`/eventos/${event.slug}/calendario`}>{t("event.addCalendar")}</a></p>}
         </div>
       )}
 
@@ -179,7 +186,7 @@ function EventGroup({ g }: { g: Group }) {
       {plan && (
         <form action={removePlan} className="action">
           {hidden}
-          <SubmitButton className="btn sm" pendingText="Quitando…" confirm={`¿Quitar «${event.title}» de tus planes?`}>Quitar de mis planes</SubmitButton>
+          <SubmitButton className="btn sm" pendingText={t("plans.removing")} confirm={t("plans.removeConfirm", { title: event.title })}>{t("plans.remove")}</SubmitButton>
         </form>
       )}
     </section>

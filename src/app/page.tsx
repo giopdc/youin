@@ -5,6 +5,8 @@ import { WhatsAppJoin } from "@/components/WhatsAppJoin";
 import { Intro, INTRO_BOOT } from "@/components/Intro";
 import { isDateKey, todayKey } from "@/lib/calendar";
 import type { EventRow } from "@/lib/types";
+import { getI18n } from "@/i18n/server";
+import { localizeEvent } from "@/lib/localize";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +15,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   const { supabase, user } = await getSession();
   // Todas las fiestas publicadas: el calendario también enseña las pasadas del mes.
   const { data } = await supabase.from("events").select("*").eq("status", "published").order("starts_at", { ascending: true });
-  const events = ((data ?? []) as EventRow[]).filter((e) => e.starts_at);
+  const { locale } = await getI18n();
+  const events = ((data ?? []) as EventRow[]).filter((e) => e.starts_at).map((e) => localizeEvent(e, locale));
   let saved: string[] = [];
   if (user) {
     const { data: plans } = await supabase.from("saved_plans").select("event_id").eq("user_id", user.id);

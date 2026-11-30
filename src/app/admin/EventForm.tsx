@@ -82,6 +82,16 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
         </Field>
       </fieldset>
 
+      <details className="stack">
+        <summary>Textos en inglés (opcional)</summary>
+        <p className="small muted" style={{ margin: 0 }}>Para la versión en inglés de la web. Si los dejas vacíos, se muestra el texto en español.</p>
+        <Field label="Descripción (EN)"><textarea name="description_en" defaultValue={event?.description_en ?? ""} /></Field>
+        <Field label="Texto de la oferta (EN)"><input type="text" name="offer_text_en" maxLength={120} defaultValue={event?.offer_text_en ?? ""} /></Field>
+        <Field label="Condiciones de la oferta (EN)"><textarea name="offer_conditions_en" defaultValue={event?.offer_conditions_en ?? ""} /></Field>
+        <Field label="Antes de ir (EN)"><textarea name="access_conditions_en" defaultValue={event?.access_conditions_en ?? ""} /></Field>
+        <Field label="Por qué ir (EN)"><textarea name="recommendation_en" maxLength={400} defaultValue={event?.recommendation_en ?? ""} /></Field>
+      </details>
+
       <fieldset className="stack">
         <legend>Inscripción (eventos gratuitos)</legend>
         <label className="check"><input type="checkbox" name="rsvp_enabled" defaultChecked={Boolean(event?.rsvp_enabled)} /> Mostrar el formulario «Apúntate» en la ficha</label>

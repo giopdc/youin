@@ -1,4 +1,6 @@
 import type { EventRow } from "@/lib/types";
+import { translator } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locale";
 
 export type OfferType = NonNullable<EventRow["offer_type"]>;
 
@@ -39,40 +41,41 @@ export function ticketLink(e: Pick<EventRow, "offer_url" | "ticket_url">): strin
 const validUrl = (u: string | null | undefined) => (u && /^https:\/\//i.test(u) ? u : null);
 
 /** Nombre de la web a la que lleva el botón: «Fourvenues», «Xceed» o el dominio. */
-export function ticketerName(url: string): string {
+export function ticketerName(url: string, locale: Locale = "es"): string {
   try {
     const host = new URL(url).hostname.replace(/^www\./, "");
     if (/(^|\.)fourvenues\.com$/.test(host)) return "Fourvenues";
     if (/(^|\.)xceed\.me$/.test(host)) return "Xceed";
     return host;
   } catch {
-    return "la web de la fiesta";
+    return translator(locale)("offer.eventSite");
   }
 }
 
 /** Texto del botón que lleva a la ticketera. */
-export function ticketCta(e: OfferFields): string {
-  const o = offerOf(e);
-  return o?.url ? o.cta : "Comprar entradas";
+export function ticketCta(e: OfferFields, locale: Locale = "es"): string {
+  const o = offerOf(e, locale);
+  return o?.url ? o.cta : translator(locale)("common.buyTickets");
 }
 
 /**
  * Oferta para la comunidad, o null si no tiene. Solo cuenta lo que se escribe en
  * «Oferta para la comunidad»: las ventajas antiguas de la lista de la app no se muestran.
  */
-export function offerOf(e: OfferFields): Offer | null {
+export function offerOf(e: OfferFields, locale: Locale = "es"): Offer | null {
+  const t = translator(locale);
   const text = e.offer_text?.trim();
   if (text) {
     const type = e.offer_type ?? "otra";
     return {
       type,
-      label: OFFER_TYPES.find((t) => t.value === type)?.label ?? "Otra ventaja",
+      label: OFFER_TYPES.some((o) => o.value === type) ? t(`offer.${type}` as "offer.lista") : t("offer.otra"),
       text,
       conditions: e.offer_conditions?.trim() || null,
       // Una lista sin enlace propio (se pide en otra app o en puerta) no lleva botón:
       // «Apuntarme a la lista» no puede mandar a la venta de entradas.
       url: type === "lista" ? validUrl(e.offer_url) : ticketLink(e),
-      cta: CTA[type] ?? CTA.otra,
+      cta: CTA[type] ? t(`offer.cta.${type}` as "offer.cta.lista") : t("offer.cta.otra"),
     };
   }
   return null;

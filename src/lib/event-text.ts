@@ -51,46 +51,53 @@ export function parsePrices(text: string | null): Prices {
 }
 
 /** «A, B, C y 3 más» (máximo n nombres). */
-export function withArtists(e: Pick<EventRow, "artists">, n = 3): string | null {
+export function withArtists(e: Pick<EventRow, "artists">, n = 3, locale: "es" | "en" = "es"): string | null {
   const a = artistList(e);
   if (!a.length) return null;
   const shown = a.slice(0, n).map((x) => x.replace(/\s*\(.*\)$/, ""));
   const rest = a.length - shown.length;
-  if (rest > 0) return `${shown.join(", ")} y ${rest} más`;
-  return shown.length > 1 ? `${shown.slice(0, -1).join(", ")} y ${shown.at(-1)}` : shown[0];
+  const and = locale === "en" ? "and" : "y";
+  if (rest > 0) return `${shown.join(", ")} ${and} ${rest} ${locale === "en" ? "more" : "más"}`;
+  return shown.length > 1 ? `${shown.slice(0, -1).join(", ")} ${and} ${shown.at(-1)}` : shown[0];
 }
 
 export function placeLine(e: Pick<EventRow, "venue" | "city">): string {
   return [e.venue, e.city].filter(Boolean).join(" · ");
 }
 
-const dayOf = (e: EventRow) => formatEventDate(e.starts_at, e.ends_at)?.split(" · ")[0]?.toLowerCase() ?? null;
+type L = "es" | "en";
+const dayOf = (e: EventRow, l: L) => formatEventDate(e.starts_at, e.ends_at, undefined, l)?.split(" · ")[0] ?? null;
 // Solo la oferta para la comunidad (las ventajas antiguas de la lista de la app ya no se anuncian).
-const perkOpen = (e: EventRow) => offerOf(e)?.text ?? null;
+const perkOpen = (e: EventRow, l: L) => offerOf(e, l)?.text ?? null;
 
 /** Texto que se propone al invitar a un amigo (editable antes de enviar). */
-export function inviteText(e: EventRow): string {
-  const day = dayOf(e);
-  const perk = perkOpen(e);
-  return `¿Te vienes a ${e.title}${day ? ` el ${day}` : ""}${e.venue ? ` en ${e.venue}` : ""}?${perk ? ` Con You In: ${perk}.` : ""}`;
+export function inviteText(e: EventRow, l: L = "es"): string {
+  const day = dayOf(e, l);
+  const perk = perkOpen(e, l);
+  if (l === "en") return `You in for ${e.title}${day ? ` on ${day}` : ""}${e.venue ? ` at ${e.venue}` : ""}?${perk ? ` With You In: ${perk}.` : ""}`;
+  return `¿Te vienes a ${e.title}${day ? ` el ${day.toLowerCase()}` : ""}${e.venue ? ` en ${e.venue}` : ""}?${perk ? ` Con You In: ${perk}.` : ""}`;
 }
 
 /** Mensajes rápidos para invitar, construidos solo con datos de la fiesta. */
-export function invitePresets(e: EventRow): string[] {
-  const day = dayOf(e);
-  const perk = perkOpen(e);
-  const first = withArtists(e, 1);
-  const list = [
-    inviteText(e),
+export function invitePresets(e: EventRow, l: L = "es"): string[] {
+  const day = dayOf(e, l);
+  const perk = perkOpen(e, l);
+  const first = withArtists(e, 1, l);
+  const list = l === "en" ? [
+    inviteText(e, l),
+    perk ? `${e.title} has a perk for the community: ${perk}. Coming with me?` : `I'm going to ${e.title}. You in?`,
+    day ? `Plan for ${day}: ${e.title}${first ? ` with ${first}` : ""}. You in?` : null,
+  ] : [
+    inviteText(e, l),
     perk ? `${e.title} tiene oferta para la comunidad: ${perk}. ¿Te apuntas conmigo?` : `Yo voy a ${e.title}. ¿Te vienes?`,
-    day ? `Plan para el ${day}: ${e.title}${first ? ` con ${first}` : ""}. ¿You in?` : null,
+    day ? `Plan para el ${day.toLowerCase()}: ${e.title}${first ? ` con ${first}` : ""}. ¿You in?` : null,
   ];
   return list.filter((x): x is string => Boolean(x));
 }
 
 /** Descripción corta para la vista previa al compartir (WhatsApp, etc.). */
-export function shareDescription(e: EventRow): string {
-  const perk = perkOpen(e);
-  const parts = [perk ? `Oferta: ${perk}` : null, formatEventDate(e.starts_at, e.ends_at), placeLine(e), withArtists(e, 4)];
+export function shareDescription(e: EventRow, l: L = "es"): string {
+  const perk = perkOpen(e, l);
+  const parts = [perk ? `${l === "en" ? "Offer" : "Oferta"}: ${perk}` : null, formatEventDate(e.starts_at, e.ends_at, undefined, l), placeLine(e), withArtists(e, 4, l)];
   return parts.filter(Boolean).join(" · ");
 }

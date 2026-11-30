@@ -57,21 +57,26 @@ export function madridParts(iso: string | null): { date: string; time: string } 
   return { date: `${p.year}-${pad(p.month)}-${pad(p.day)}`, time: `${pad(p.hour)}:${pad(p.minute)}` };
 }
 
-const dateFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, weekday: "long", day: "numeric", month: "long" });
-const dateYearFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const timeFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit" });
-const shortFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+type Loc = "es" | "en";
+const tag = (l: Loc) => (l === "en" ? "en-GB" : "es-ES");
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+const fmt = (l: Loc, kind: string, o: Intl.DateTimeFormatOptions) => {
+  const k = `${l}|${kind}`;
+  if (!fmtCache.has(k)) fmtCache.set(k, new Intl.DateTimeFormat(tag(l), { timeZone: TIME_ZONE, ...o }));
+  return fmtCache.get(k)!;
+};
 
-export function formatEventDate(starts: string | null, ends: string | null, now = new Date()): string | null {
+export function formatEventDate(starts: string | null, ends: string | null, now = new Date(), locale: Loc = "es"): string | null {
   if (!starts) return null;
   const s = new Date(starts);
   const sameYear = madridParts(starts).date.slice(0, 4) === madridParts(now.toISOString()).date.slice(0, 4);
-  const day = (sameYear ? dateFmt : dateYearFmt).format(s);
+  const day = fmt(locale, sameYear ? "d" : "dy", { weekday: "long", day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }) }).format(s);
   const cap = day.charAt(0).toUpperCase() + day.slice(1);
-  const time = timeFmt.format(s) + (ends ? ` – ${timeFmt.format(new Date(ends))}` : "");
-  return `${cap} · ${time}`;
+  const time = fmt(locale, "t", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  return `${cap} · ${time.format(s)}${ends ? ` – ${time.format(new Date(ends))}` : ""}`;
 }
 
+const shortFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 export function formatShort(iso: string | null): string {
   return iso ? shortFmt.format(new Date(iso)) : "—";
 }
@@ -82,11 +87,9 @@ export function hasEnded(e: { starts_at: string | null; ends_at: string | null }
   return end < now;
 }
 
-const dayFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, day: "2-digit" });
-const monFmt = new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, month: "short" });
-/** Bloque de fecha para tarjetas: { day: "07", month: "dic" }. */
-export function dateBadge(iso: string | null): { day: string; month: string } | null {
+/** Bloque de fecha para tarjetas: { day: "07", month: "dic" } o, en inglés, { day: "07", month: "Dec" }. */
+export function dateBadge(iso: string | null, locale: Loc = "es"): { day: string; month: string } | null {
   if (!iso) return null;
   const d = new Date(iso);
-  return { day: dayFmt.format(d), month: monFmt.format(d).replace(".", "") };
+  return { day: fmt(locale, "dd", { day: "2-digit" }).format(d), month: fmt(locale, "mon", { month: "short" }).format(d).replace(".", "") };
 }

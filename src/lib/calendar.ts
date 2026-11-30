@@ -49,20 +49,26 @@ export function monthWeeks({ year, month }: YearMonth): Cell[][] {
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const monthFmt = new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", month: "long", year: "numeric" });
-const dayFmt = new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+const fmt = (l: "es" | "en", o: Intl.DateTimeFormatOptions) => {
+  const k = l + JSON.stringify(o);
+  if (!fmtCache.has(k)) fmtCache.set(k, new Intl.DateTimeFormat(l === "en" ? "en-GB" : "es-ES", { timeZone: "UTC", ...o }));
+  return fmtCache.get(k)!;
+};
 
-/** «Diciembre de 2026». */
-export function monthLabel({ year, month }: YearMonth): string {
-  return cap(monthFmt.format(new Date(Date.UTC(year, month - 1, 15))));
+/** «Diciembre de 2026» / «December 2026». */
+export function monthLabel({ year, month }: YearMonth, locale: "es" | "en" = "es"): string {
+  return cap(fmt(locale, { month: "long", year: "numeric" }).format(new Date(Date.UTC(year, month - 1, 15))));
 }
 
-/** «Lunes, 7 de diciembre». */
-export function dayLabel(key: string): string {
-  return cap(dayFmt.format(new Date(`${key}T12:00:00Z`)));
+/** «Lunes, 7 de diciembre» / «Monday 7 December». */
+export function dayLabel(key: string, locale: "es" | "en" = "es"): string {
+  return cap(fmt(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${key}T12:00:00Z`)));
 }
 
 export const WEEKDAYS = ["L", "M", "X", "J", "V", "S", "D"];
+export const WEEKDAYS_EN = ["M", "T", "W", "T", "F", "S", "S"];
+export const WEEKDAYS_LONG_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 export const WEEKDAYS_LONG = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
 
 /** Agrupa las fiestas por su fecha de inicio, en orden de hora. */

@@ -1,43 +1,45 @@
 import type { Metadata } from "next";
 import { CollectiveForm } from "./CollectiveForm";
+import { getI18n } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "¿Eres un colectivo?",
-  description: "Publica tu fiesta house en You In: aparecer es gratis y a cambio ofreces una lista o un descuento para la comunidad.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t("collab.title"), description: t("collab.metaDesc") };
+}
 
-export default function Collectives() {
+export default async function Collectives() {
+  const { t } = await getI18n();
   return (
     <div className="wrap wide collab">
-      <h1 className="hero-title">¿Eres un colectivo?</h1>
-      <p className="collab-lead">Publica tu fiesta en You In. Somos una comunidad de gente que sale de house en Valencia: tú pones una ventaja para la comunidad y nosotros se la hacemos llegar.</p>
+      <h1 className="hero-title">{t("collab.title")}</h1>
+      <p className="collab-lead">{t("collab.lead")}</p>
 
       <div className="collab-cols">
         <section aria-labelledby="c-recibe">
-          <h2 id="c-recibe" className="collab-h">Qué recibe tu fiesta</h2>
+          <h2 id="c-recibe" className="collab-h">{t("collab.getsTitle")}</h2>
           <ul className="collab-list">
-            <li>Un sitio en el calendario y en el listado, con tu cartel y tu line-up.</li>
-            <li>Una ficha con un botón directo a tu ticketera: Fourvenues, Xceed o la que uses.</li>
-            <li>El anuncio de tu ventaja en el grupo de WhatsApp de la comunidad.</li>
+            <li>{t("collab.gets1")}</li>
+            <li>{t("collab.gets2")}</li>
+            <li>{t("collab.gets3")}</li>
           </ul>
         </section>
         <section aria-labelledby="c-trato">
-          <h2 id="c-trato" className="collab-h">El trato</h2>
-          <p>Aparecer en You In es gratis. A cambio, cada fiesta trae una ventaja para la comunidad: una lista gratis, un descuento o una promoción. Tú decides cuál y con qué condiciones.</p>
+          <h2 id="c-trato" className="collab-h">{t("collab.dealTitle")}</h2>
+          <p>{t("collab.deal")}</p>
         </section>
       </div>
 
       <section aria-labelledby="c-pasos">
-        <h2 id="c-pasos" className="collab-h">Cómo funciona</h2>
+        <h2 id="c-pasos" className="collab-h">{t("collab.howTitle")}</h2>
         <ol className="collab-steps">
-          <li><b>Rellena el formulario</b><span>Con lo que tengas: no hace falta la fiesta cerrada.</span></li>
-          <li><b>Te escribimos</b><span>Cerramos juntos los datos de la fiesta y la ventaja.</span></li>
-          <li><b>La publicamos</b><span>Sale en el calendario y la anunciamos en el grupo.</span></li>
+          <li><b>{t("collab.step1")}</b><span>{t("collab.step1b")}</span></li>
+          <li><b>{t("collab.step2")}</b><span>{t("collab.step2b")}</span></li>
+          <li><b>{t("collab.step3")}</b><span>{t("collab.step3b")}</span></li>
         </ol>
       </section>
 
       <section aria-labelledby="c-form" className="collab-formwrap">
-        <h2 id="c-form" className="collab-h">Solicitud</h2>
+        <h2 id="c-form" className="collab-h">{t("collab.formTitle")}</h2>
         <CollectiveForm />
       </section>
     </div>

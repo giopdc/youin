@@ -1,4 +1,5 @@
 "use server";
+import { getI18n } from "@/i18n/server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -12,11 +13,11 @@ async function session() {
 
 export async function updateName(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
-  if (!name || name.length > 120) redirect("/perfil?err=" + encodeURIComponent("Escribe un nombre válido."));
+  if (!name || name.length > 120) redirect("/perfil?err=" + encodeURIComponent((await getI18n()).t("plans.nameInvalid")));
   const { supabase, user } = await session();
   const { error } = await supabase.from("profiles").update({ full_name: name }).eq("id", user.id);
   revalidatePath("/perfil");
-  redirect("/perfil?" + (error ? "err=" + encodeURIComponent("No se ha podido guardar.") : "msg=" + encodeURIComponent("Nombre actualizado.")));
+  redirect("/perfil?" + (error ? "err=" + encodeURIComponent((await getI18n()).t("plans.saveError")) : "msg=" + encodeURIComponent((await getI18n()).t("plans.nameUpdated"))));
 }
 
 export async function setTicket(formData: FormData) {
@@ -34,5 +35,5 @@ export async function removePlan(formData: FormData) {
   const { supabase } = await session();
   const { error } = await supabase.rpc("remove_plan", { p_event: eventId });
   revalidatePath("/perfil");
-  redirect("/perfil?" + (error ? "err=" + encodeURIComponent(error.message) : "msg=" + encodeURIComponent("Plan quitado.")));
+  redirect("/perfil?" + (error ? "err=" + encodeURIComponent(error.message) : "msg=" + encodeURIComponent((await getI18n()).t("plans.removed"))));
 }
