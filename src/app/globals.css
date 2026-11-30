@@ -997,3 +997,5 @@ header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
 }
 .ev-accent ::selection { background: var(--ev); color: var(--ev-on); }
 .ev-accent .btn.sun, .ev-accent .btn.primary, .ev-accent .loop-n, .ev-accent .clip-sound, .ev-accent .rsvp .btn.invite { color: var(--ev-on) !important; }
+/* Carteles: sin bandas claras si el cartel no llena el marco (fondo azul noche, el de la página) */
+.poster { background: transparent; }
