@@ -1047,3 +1047,8 @@ body { overflow-x: clip; }
 .cm-ask { margin: 10px 0 0; padding: 0 16px; text-align: center; font-size: .9rem; color: var(--lavender); }
 .cm-ask a { color: var(--orange-hi); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 #solicitud { scroll-margin-top: 16px; }
+
+/* Aviso encima de la fiesta destacada: deja claro que es el próximo evento, no parte de la web. */
+.spot-label { display: inline-flex; align-items: center; gap: 10px; margin: 8px 0 18px; padding: 8px 16px; border: 1.5px solid var(--orange); border-radius: 999px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 1rem; color: var(--snow); }
+.spot-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange-hi); box-shadow: 0 0 0 3px rgba(229,93,11,.25); }
+@media (min-width: 760px) { .spot-label { font-size: 1.1rem; margin-top: 16px; } }

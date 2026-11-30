@@ -112,6 +112,9 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title" className="hero-title">{t("home.title")}</h1>
         <p className="hero-sub">{t("home.sub")}</p>
+        {spotlight && spotOffer && (
+          <p className="spot-label"><span className="spot-dot" aria-hidden="true" />{t(spotlight.id === upcoming[0]?.id ? "home.nextEvent" : "home.nextOffer")}</p>
+        )}
         {spotlight && spotOffer ? (
           <div className="spot">
             <Link href={`/eventos/${spotlight.slug}`} className="spot-media" tabIndex={-1} aria-hidden="true">
