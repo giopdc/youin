@@ -91,7 +91,7 @@ export default async function EventPage({ params, searchParams }: Props) {
         </a>
       )}
       {/* Si la oferta lleva a una lista y además hay venta de entradas, ambas opciones. */}
-      {event.ticket_url && link !== event.ticket_url && (
+      {event.ticket_url && link !== event.ticket_url && event.offer_type !== "entradas" && (
         <a className="btn block" href={event.ticket_url} target="_blank" rel="noopener noreferrer">{t("common.buyTickets")}</a>
       )}
       <InviteFriend url={url} title={event.title} defaultText={inviteText(event, locale)} presets={invitePresets(event, locale)} compact

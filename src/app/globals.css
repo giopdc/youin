@@ -988,3 +988,12 @@ header.site nav .lang-switch { min-width: 44px; justify-content: center; border:
 header.site nav .lang-switch:hover { border-color: var(--orange-hi); color: var(--orange-hi); background: transparent; }
 @media (max-width: 560px) { header.site nav .lang-switch { min-height: 36px; } }
 header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
+
+/* Todo lo naranja de la ficha pasa al color del colectivo (botones, puntos, números, bordes, foco).
+   --acid y --coral se resuelven en :root, así que se redefinen aquí también. */
+.ev-accent {
+  --orange: var(--ev); --orange-hi: var(--ev); --acid: var(--ev); --coral: var(--ev);
+  --orange-soft: color-mix(in srgb, var(--ev) 12%, transparent);
+}
+.ev-accent ::selection { background: var(--ev); color: var(--ev-on); }
+.ev-accent .btn.sun, .ev-accent .btn.primary, .ev-accent .loop-n, .ev-accent .clip-sound, .ev-accent .rsvp .btn.invite { color: var(--ev-on) !important; }
