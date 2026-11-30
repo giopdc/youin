@@ -77,3 +77,8 @@ export function offerOf(e: OfferFields): Offer | null {
   }
   return null;
 }
+
+/** Atributos para abrir un enlace: los de fuera (ticketeras) en pestaña nueva; los de la propia web, en la misma. */
+export function linkTarget(url: string, site: string): { target?: string; rel?: string } {
+  return url.startsWith(site.replace(/\/$/, "") + "/") ? {} : { target: "_blank", rel: "noopener noreferrer" };
+}

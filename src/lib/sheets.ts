@@ -5,7 +5,7 @@
 // Si no están configuradas, no hace nada. Un fallo de la hoja nunca bloquea la inscripción.
 import { TIME_ZONE } from "@/config/site";
 
-export type SheetKind = "lista" | "mensajes";
+export type SheetKind = "lista" | "mensajes" | "inscripciones";
 
 const stamp = () =>
   new Intl.DateTimeFormat("es-ES", { timeZone: TIME_ZONE, dateStyle: "short", timeStyle: "medium" }).format(new Date());

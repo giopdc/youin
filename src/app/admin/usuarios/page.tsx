@@ -21,6 +21,7 @@ export default async function Users({ searchParams }: { searchParams: Promise<Re
     <div className="wrap wide">
       <nav className="tabs" aria-label="Administración">
         <Link href="/admin">Fiestas</Link>
+        <Link href="/admin/inscripciones">Inscripciones</Link>
         <Link href="/admin/colectivos">Colectivos</Link>
         <Link href="/admin/usuarios" aria-current="page">Usuarios</Link>
         <Link href="/admin/promotores">Ventas por perfil</Link>

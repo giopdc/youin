@@ -18,6 +18,7 @@ export default async function Promoters({ searchParams }: { searchParams: Promis
     <div className="wrap wide">
       <nav className="tabs" aria-label="Administración">
         <Link href="/admin">Fiestas</Link>
+        <Link href="/admin/inscripciones">Inscripciones</Link>
         <Link href="/admin/colectivos">Colectivos</Link>
         <Link href="/admin/usuarios">Usuarios</Link>
         <Link href="/admin/promotores" aria-current="page">Ventas por perfil</Link>

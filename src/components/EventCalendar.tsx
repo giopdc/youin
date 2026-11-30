@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EventRow } from "@/lib/types";
 import { addMonths, byStartDate, dayLabel, monthLabel, monthOf, monthWeeks, shortTitle, soonLabel, startDateKey, weekendKeys, WEEKDAYS, WEEKDAYS_LONG, type YearMonth } from "@/lib/calendar";
-import { offerOf } from "@/lib/offer";
+import { offerOf, linkTarget } from "@/lib/offer";
+import { siteUrl } from "@/config/site";
 import { formatEventDate, hasEnded } from "@/lib/time";
 import { EventRows } from "./EventRows";
 import { Countdown } from "./Countdown";
@@ -119,7 +120,7 @@ export function EventCalendar({ events, today, initialDay = null, saved = [], ch
               <p className="spot-when">{formatEventDate(spotlight.starts_at, spotlight.ends_at)}{spotlight.venue ? `, ${spotlight.venue}` : ""}</p>
               {spotlight.starts_at && <Countdown to={spotlight.starts_at} label={soonLabel(spotlight.starts_at, today) ? `${soonLabel(spotlight.starts_at, today)}. Empieza en` : "Empieza en"} inline />}
               <div className="spot-actions">
-                {spotOffer.url && <a className="btn invite big" href={spotOffer.url} target="_blank" rel="noopener noreferrer">{spotOffer.cta}</a>}
+                {spotOffer.url && <a className="btn invite big" href={spotOffer.url} {...linkTarget(spotOffer.url, siteUrl())}>{spotOffer.cta}</a>}
                 <WhatsAppButton className="big" />
               </div>
               <p className="spot-note">Entrar en el grupo es gratis y puedes salir cuando quieras.</p>

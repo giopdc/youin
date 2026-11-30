@@ -93,6 +93,7 @@ function parseEvent(fd: FormData): Parsed {
       min_age,
       access_conditions: opt(fd, "access_conditions"),
       ticket_url,
+      rsvp_enabled: on(fd, "rsvp_enabled"),
       guestlist_enabled: on(fd, "guestlist_enabled"),
       guestlist_open: on(fd, "guestlist_open"),
       guestlist_conditions: opt(fd, "guestlist_conditions"),

@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { siteUrl } from "@/config/site";
+import { linkTarget } from "@/lib/offer";
 
 // Móvil: cuando la fiesta destacada sale de la pantalla, una barra pequeña abajo
 // mantiene a mano el botón de la ventaja. Se esconde al volver arriba y al llegar al final.
@@ -25,7 +27,7 @@ export function StickyOffer({ title, offer, cta, url, watch, end }: {
         <b>{title}</b>
         <span>{offer}</span>
       </div>
-      <a className="btn invite" href={url} target="_blank" rel="noopener noreferrer">{cta}</a>
+      <a className="btn invite" href={url} {...linkTarget(url, siteUrl())}>{cta}</a>
     </div>
   );
 }

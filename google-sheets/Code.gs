@@ -1,10 +1,11 @@
 // You In → Google Sheets. Pega este código en Extensiones → Apps Script de la hoja.
-// Añade una fila en la pestaña «Lista» o «Mensajes» por cada envío de la web.
+// Añade una fila en la pestaña «Lista», «Mensajes» o «Inscripciones» por cada envío de la web.
 var COLUMNS = {
   lista: ["fecha", "fiesta", "fecha_fiesta", "nombre", "correo", "telefono", "acepta_contacto", "estado", "ventaja"],
   mensajes: ["fecha", "fiesta", "fecha_fiesta", "nombre", "correo", "canal", "mensaje"],
+  inscripciones: ["fecha", "evento", "fecha_evento", "nombre", "correo", "telefono", "hora_llegada", "cena_despues", "personas"],
 };
-var TABS = { lista: "Lista", mensajes: "Mensajes" };
+var TABS = { lista: "Lista", mensajes: "Mensajes", inscripciones: "Inscripciones" };
 // Clave compartida con la web. Puedes escribirla aquí o en Configuración del proyecto → Propiedades del script (TOKEN).
 var TOKEN = "";
 

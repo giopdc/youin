@@ -28,6 +28,7 @@ export default async function CollectiveRequests({ searchParams }: { searchParam
       <Flash msg={sp.msg} err={sp.err} />
       <nav className="tabs" aria-label="Administración">
         <Link href="/admin">Fiestas</Link>
+        <Link href="/admin/inscripciones">Inscripciones</Link>
         <Link href="/admin/colectivos" aria-current="page">Colectivos{count("nueva") ? ` (${count("nueva")})` : ""}</Link>
         <Link href="/admin/usuarios">Usuarios</Link>
         <Link href="/admin/promotores">Ventas por perfil</Link>

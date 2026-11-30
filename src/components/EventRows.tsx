@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import type { EventRow } from "@/lib/types";
 import { dateBadge, formatEventDate } from "@/lib/time";
 import { withArtists } from "@/lib/event-text";
-import { offerOf } from "@/lib/offer";
+import { offerOf, linkTarget } from "@/lib/offer";
+import { siteUrl } from "@/config/site";
 import { soonLabel } from "@/lib/calendar";
 import { Poster } from "./Poster";
 
@@ -59,7 +60,7 @@ export function EventRows({ events, saved, today }: { events: EventRow[]; saved:
                   {artists && <p className="ev-artists">{artists}</p>}
                   {offer?.conditions && <p className="ev-cond">{offer.conditions}</p>}
                   <div className="ev-actions">
-                    {offer?.url && <a className="btn invite" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>}
+                    {offer?.url && <a className="btn invite" href={offer.url} {...linkTarget(offer.url, siteUrl())}>{offer.cta}</a>}
                     <Link className="btn ghost" href={`/eventos/${e.slug}`}>Ver la fiesta</Link>
                   </div>
                 </div>

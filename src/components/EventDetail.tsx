@@ -1,7 +1,8 @@
 import type { EventRow } from "@/lib/types";
 import { formatEventDate } from "@/lib/time";
 import { lineupByStage } from "@/lib/event-text";
-import { offerOf, ticketerName } from "@/lib/offer";
+import { offerOf, ticketerName, linkTarget } from "@/lib/offer";
+import { siteUrl } from "@/config/site";
 import { HypeVideos } from "./HypeVideos";
 import { Poster } from "./Poster";
 
@@ -34,8 +35,8 @@ export function EventDetail({
             {offer.conditions && <p className="small pre">{offer.conditions}</p>}
             {offer.url && (
               <>
-                <a className="btn primary block big" href={offer.url} target="_blank" rel="noopener noreferrer">{offer.cta}</a>
-                <p className="offer-where">Te llevamos a {ticketerName(offer.url)} para completarlo.</p>
+                <a className="btn primary block big" href={offer.url} {...linkTarget(offer.url, siteUrl())}>{offer.cta}</a>
+                {!offer.url.startsWith(siteUrl()) && <p className="offer-where">Te llevamos a {ticketerName(offer.url)} para completarlo.</p>}
               </>
             )}
           </section>

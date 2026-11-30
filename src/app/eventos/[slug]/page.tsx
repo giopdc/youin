@@ -9,8 +9,10 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { InviteFriend } from "@/components/InviteFriend";
 import { AutoSavePlan } from "@/components/AutoSavePlan";
 import { WhatsAppJoin } from "@/components/WhatsAppJoin";
+import { RsvpForm } from "@/components/RsvpForm";
+import { arrivalSlots } from "@/lib/rsvp";
 import { hasEnded } from "@/lib/time";
-import { ticketCta, ticketLink } from "@/lib/offer";
+import { ticketCta, ticketLink, linkTarget } from "@/lib/offer";
 import { invitePresets, inviteText, shareDescription } from "@/lib/event-text";
 import { APP_NAME, siteUrl } from "@/config/site";
 import type { EventRow, SavedPlan } from "@/lib/types";
@@ -77,7 +79,7 @@ export default async function EventPage({ params, searchParams }: Props) {
       <h2 id="tu-plan" className="block-title">Tu plan</h2>
       {autoSave && <AutoSavePlan slug={slug} />}
       {link && (
-        <a className="btn sun block big" href={link} target="_blank" rel="noopener noreferrer">
+        <a className="btn sun block big" href={link} {...linkTarget(link, siteUrl())}>
           {ticketCta(event)}
         </a>
       )}
@@ -104,10 +106,18 @@ export default async function EventPage({ params, searchParams }: Props) {
     </section>
   );
 
+  // Evento gratuito con inscripción: el formulario va arriba, junto a la oferta.
+  const rsvp = event.rsvp_enabled && !ended ? (
+    <section className="card rsvp" id="apuntarse" aria-labelledby="h-apuntarse">
+      <h2 id="h-apuntarse" className="block-title">Apúntate</h2>
+      <RsvpForm slug={slug} slots={arrivalSlots(event.starts_at, event.ends_at)} />
+    </section>
+  ) : null;
+
   return (
     <div className="wrap wide">
       <Flash msg={sp.msg} err={sp.err} />
-      <EventDetail event={event} actions={actions} extra={<WhatsAppJoin />} />
+      <EventDetail event={event} actions={actions} extra={<WhatsAppJoin />} top={rsvp} />
     </div>
   );
 }

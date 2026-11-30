@@ -76,6 +76,12 @@ export function EventForm({ event, action, submitLabel }: { event?: EventRow; ac
       </fieldset>
 
       <fieldset className="stack">
+        <legend>Inscripción (eventos gratuitos)</legend>
+        <label className="check"><input type="checkbox" name="rsvp_enabled" defaultChecked={Boolean(event?.rsvp_enabled)} /> Mostrar el formulario «Apúntate» en la ficha</label>
+        <p className="small muted" style={{ margin: 0 }}>Pide nombre, móvil, correo, hora de llegada, si se quedan a cenar y cuántas personas vienen. Las respuestas, en Admin → Inscripciones.</p>
+      </fieldset>
+
+      <fieldset className="stack">
         <legend>Comprar entrada</legend>
         <Field label="Enlace oficial de venta de entradas" hint="La página de compra en Xceed, Fourvenues o la web de la sala (https://). Si lo dejas vacío no aparece el botón «Comprar entradas».">
           <input type="url" name="ticket_url" defaultValue={event?.ticket_url ?? ""} placeholder="https://" pattern="https://.+" title="Debe empezar por https://" />

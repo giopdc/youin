@@ -963,3 +963,7 @@ html.intro-hold .hero .spot-actions, html.intro-hold .hero .spot-note, html.intr
   .loop li:not(:last-child)::after { left: auto; right: -11px; top: 50%; bottom: auto; width: 10px; height: 2px; }
 }
 .wa-actions .share-group { min-height: 48px; }
+/* Inscripción a eventos gratuitos */
+.rsvp { scroll-margin-top: 16px; }
+.rsvp-form select { width: 100%; }
+.rsvp-form .btn.invite { color: var(--night); justify-self: start; }
