@@ -1013,21 +1013,26 @@ header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
 @media (min-width: 900px) { .ficha-media .poster-video { max-height: 640px; } }
 
 /* ==========================================================================
-   Franja de colectivos (lo primero de la portada): logos redondos que se deslizan, sin texto.
+   Franja de colaboradores (arriba de la portada): barra oscura con la frase y banda clara
+   a todo el ancho con logo, @ y nombre de cada colectivo, deslizándose en bucle.
    ========================================================================== */
-.cm { margin: 4px 0 28px; }
-.cm-viewport { overflow: hidden; margin: 0 -16px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.cm-track { list-style: none; margin: 0; padding: 6px 0; display: flex; width: max-content; animation: cm-roll 40s linear infinite; }
+.cm { width: 100vw; margin: 0 0 36px calc(50% - 50vw); }
+.cm-bar { margin: 0; padding: 9px 16px; text-align: center; background: #000; color: var(--snow); font-size: .95rem; font-style: italic; font-weight: 300; }
+.cm-viewport { overflow: hidden; background: var(--snow); }
+.cm-track { list-style: none; margin: 0; padding: 16px 0; display: flex; width: max-content; animation: cm-roll 45s linear infinite; }
 .cm-viewport:hover .cm-track, .cm-viewport:focus-within .cm-track { animation-play-state: paused; }
-@keyframes cm-roll { to { transform: translateX(-50%); } }
-.cm-item { flex: none; padding: 0 14px; }
-.cm-item a { display: block; border-radius: 50%; }
-.cm-item img { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(237,235,245,.16); transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
-.cm-item a:hover img, .cm-item a:focus-visible img { transform: scale(1.08); box-shadow: 0 0 0 2px var(--orange-hi); }
-.cm-item a:focus-visible { outline: 2px solid var(--orange-hi); outline-offset: 4px; }
-@media (min-width: 760px) { .cm-item { padding: 0 20px; } .cm-item img { width: 88px; height: 88px; } }
+@keyframes cm-roll { to { transform: translateX(-25%); } }
+.cm-item { flex: none; padding: 0 28px 0 16px; }
+.cm-item a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.cm-item img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(3,5,30,.12); }
+.cm-text { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+.cm-ig { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--night); }
+.cm-name { font-size: .95rem; color: #A8430A; }
+.cm-item a:hover .cm-ig, .cm-item a:focus-visible .cm-ig { text-decoration: underline; text-underline-offset: 3px; }
+.cm-item a:focus-visible { outline: 2px solid var(--night); outline-offset: 4px; border-radius: 8px; }
+@media (min-width: 760px) { .cm-item { padding: 0 44px 0 20px; } .cm-ig { font-size: 1.3rem; } .cm-item img { width: 48px; height: 48px; } }
 @media (prefers-reduced-motion: reduce) {
-  .cm-viewport { mask-image: none; -webkit-mask-image: none; margin: 0; }
-  .cm-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 16px; }
+  .cm-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 14px; }
   .cm-item[aria-hidden="true"] { display: none; }
 }
+body { overflow-x: clip; }

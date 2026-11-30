@@ -36,7 +36,7 @@ const es = {
   // Portada
   "home.title": "Estás en casa.",
   "home.sub": "Las fiestas house de Valencia en un solo calendario. Algunas, con lista o descuento.",
-  "home.scene": "Colectivos house de Valencia",
+  "home.scene": "Estos colectivos ya son parte de la familia.",
   "home.startsIn": "Empieza en",
   "home.tonight": "Esta noche",
   "home.tomorrow": "Mañana",
@@ -324,7 +324,7 @@ const en: Record<MessageKey, string> = {
 
   "home.title": "You're home.",
   "home.sub": "Valencia's house parties in one calendar. Some with a guest list or a discount.",
-  "home.scene": "Valencia house collectives",
+  "home.scene": "These collectives are already part of the family.",
   "home.startsIn": "Starts in",
   "home.tonight": "Tonight",
   "home.tomorrow": "Tomorrow",
