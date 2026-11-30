@@ -1037,3 +1037,8 @@ header.site nav { flex-wrap: nowrap; align-items: center; gap: 6px; }
   .cm-item[aria-hidden="true"] { display: none; }
 }
 body { overflow-x: clip; }
+
+/* Mensajes de confirmación y error: naranja de You In con texto azul noche y la tipografía de la web. */
+.notice { font-family: inherit; font-size: inherit; font-weight: 400; color: var(--night); }
+.notice.ok { background: var(--orange); border-color: var(--orange); color: var(--night); }
+.notice.ok a { color: var(--night); text-decoration: underline; }
