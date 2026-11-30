@@ -11,4 +11,5 @@ export const COLLECTIVES: Collective[] = [
   { slug: "nord-collective", name: "Nord Collective", instagram: "nordcollective_" },
   { slug: "coyote", name: "Coyote", instagram: "coyote.theride" },
   { slug: "siroco", name: "Siroco", instagram: "siroco.it" },
+  { slug: "parafernalia", name: "Parafernalia", instagram: "parafernaliaparties" },
 ];
