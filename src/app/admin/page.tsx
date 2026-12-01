@@ -10,11 +10,13 @@ export const metadata = { title: "Administración" };
 export default async function AdminHome({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
-  const [{ data: evs }, { data: reqs }, { data: parts }] = await Promise.all([
+  const [{ data: evs }, { data: reqs }, { data: parts }, { data: rsv }] = await Promise.all([
     supabase.from("events").select("*").order("starts_at", { ascending: false, nullsFirst: true }),
     supabase.from("guestlist_requests").select("event_id, status"),
     supabase.from("participation_summary").select("event_id, status, pending_invitations, needs_review"),
+    supabase.from("event_rsvps").select("event_id, party_size"),
   ]);
+  const rsvps = (rsv ?? []) as { event_id: string; party_size: number }[];
   const events = (evs ?? []) as EventRow[];
   const r = (reqs ?? []) as { event_id: string; status: string }[];
   const p = (parts ?? []) as { event_id: string; status: string; pending_invitations: number; needs_review: boolean }[];
@@ -56,6 +58,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
               </p>
               <div className="row">
                 <Link className="btn sm" href={`/admin/eventos/${e.id}`}>Editar</Link>
+                {e.rsvp_enabled && (() => {
+                  const mine = rsvps.filter((x) => x.event_id === e.id);
+                  const people = mine.reduce((n, x) => n + x.party_size, 0);
+                  return <Link className="btn sm primary" href={`/admin/inscripciones?evento=${e.slug}`}>Inscripciones: {mine.length} ({people} personas)</Link>;
+                })()}
                 <Link className="btn sm" href={`/admin/eventos/${e.id}/lista`}>Lista</Link>
                 <Link className="btn sm" href={`/admin/eventos/${e.id}/programa`}>Ventas y recompensas</Link>
               </div>
